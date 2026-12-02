@@ -1,0 +1,5320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة 01: كتاب الطهارة — شرح النظم الجلي في الفقه الحنبلي | مواد شرعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== هوية «صفاء الماء» — شرح النظم الجلي (كتاب الطهارة) ===== */
+:root{
+  --bg:#f6f4ee; --paper:#fffdf8; --ink:#1d2a36; --ink2:#4f5d6b; --line:#dfe4ea;
+  --navy:#12324a; --water:#1f6f9f; --foam:#e8f2f8; --sand:#efe7d6; --ihm:#c2410c; --ihm-bg:#fdf1ea;
+  --sem-aya:#23733f; --sem-hadith:#5b2d90; --sem-sahabi:#8a5a00; --sem-scholar:#8f1d21;
+  --c:#1f6f9f;
+}
+.s1{--c:#55657f}.s2{--c:#1f6f9f}.s3{--c:#7d6a45}.s4{--c:#8a5f3c}.s5{--c:#2f7d7a}.s6{--c:#55693a}.s7{--c:#5c6b7a}.s8{--c:#1d4e89}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:18px;line-height:1.95;text-align:right}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+a{color:var(--water)}
+h1,h2,h3,h4{font-family:'Reem Kufi','Cairo',sans-serif;color:var(--navy);line-height:1.5}
+h1{font-size:40px;margin:6px 0}
+h2{font-size:30px;margin:0}
+h3{font-size:23px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--c)}
+h4{font-size:19px;margin:22px 0 6px;color:var(--c)}
+p{margin:0 0 12px}
+b.k{color:var(--navy);font-weight:800}
+.ai-note{background:#fff7e6;border:1px solid #f0d9a8;color:#6b4b10;border-radius:12px;padding:10px 14px;font-size:15px;margin:18px 0 14px}
+
+/* ===== رأس الصفحة (خارج منطقة الهايلايت) ===== */
+.top{background:linear-gradient(160deg,#12324a 0%,#1f6f9f 100%);color:#fff;padding:26px 0 18px}
+.top h1{color:#fff}
+.top .series{font-size:15px;opacity:.85;font-weight:700}
+.top .sub{margin:2px 0 12px;opacity:.92;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;margin:0 -4px}
+.chips a{margin:4px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px}
+.part-note{margin:12px 0 0;font-size:14.5px;background:rgba(255,255,255,.13);border-radius:10px;padding:7px 12px}
+#ilm-completion-box{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);margin:0 0 14px;cursor:pointer}
+#ilm-completion-box input{width:20px;height:20px}
+.study-tip{background:var(--foam);border:1px solid #c9dfec;border-radius:12px;padding:8px 14px;font-size:15px;margin:0 0 14px;color:#24465f}
+
+/* ===== التوجيه والنظم الكامل ===== */
+.orient{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.o-h{font-family:'Reem Kufi','Cairo',sans-serif;font-size:19px;color:var(--navy);margin:0 0 6px}
+.o-row{font-size:16px;margin:0 0 10px}
+.lb{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:0 8px;margin-left:8px;line-height:1.9}
+.mindmap{display:flex;align-items:stretch;gap:12px}
+.mm-center{flex:0 0 150px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);color:#fff;font-weight:800;border-radius:14px;padding:10px}
+.mm-branches{flex:1;display:flex;flex-wrap:wrap;gap:8px;border-right:3px solid var(--water);padding-right:12px}
+.mm-node{display:inline-block;background:var(--foam);color:var(--navy);font-weight:700;text-decoration:none;border-radius:10px;padding:4px 12px;font-size:15px}
+.mm-more{margin:10px 0 0;font-size:15px;font-weight:700}
+.nazm-all{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin:0 0 24px}
+.nazm-all summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.nz-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin:10px 0}
+.nz-legend .lg-r{color:var(--ihm);font-weight:700}
+.nz-h{text-align:center;margin:14px 0 4px}
+.nz-h span{display:inline-block;font-family:'Reem Kufi','Cairo',sans-serif;color:var(--water);font-size:17px;border-bottom:1px solid #c9dfec;padding:0 14px 2px}
+
+/* ===== الأبيات ===== */
+.bayt{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:21px;line-height:2.1;margin:0;color:var(--navy)}
+.bayt .h{flex:1 1 240px;text-align:center;padding:0 8px}
+.bayt .vn{flex:0 0 auto;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:var(--water);padding:0 6px}
+.bayt.ihm,.bayt.ihm .vn{color:var(--ihm)}
+.nazm{background:var(--foam);border-right:4px solid var(--c);border-radius:12px;padding:8px 12px 10px;margin:12px 0 16px}
+.nazm .nz-lab{display:block;font-size:12.5px;font-weight:800;color:var(--c);margin:0 0 2px}
+.nazm-ihm{background:var(--ihm-bg);border-right-color:var(--ihm)}
+.nazm-ihm .nz-lab{color:var(--ihm)}
+
+/* ===== بطاقة المصدر والأقسام ===== */
+.src{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 16px;margin:0 0 20px;font-size:16px}
+.src .row{display:flex;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
+.src .row:last-child{border-bottom:0}
+.src .k{flex:0 0 96px;font-weight:800;color:var(--water)}
+.src .v{flex:1 1 300px}
+.sec{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;padding:18px 20px 10px;margin:0 0 30px}
+.sec-head h2{color:var(--c)}
+.sec-sub{font-size:14px;font-weight:700;color:var(--ink2);margin:0 0 10px}
+h3 .ln{display:inline-block;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:0 8px;margin-left:10px;vertical-align:3px}
+.where{background:var(--sand);border-radius:12px;padding:8px 12px;font-size:16px;margin:0 0 10px}
+ul.pts{margin:0 0 12px;padding-right:22px}
+ul.pts li{margin:0 0 6px}
+
+/* ===== البلوكات ===== */
+.defbox,.keypt,.warnbox,.editbox,.corrbox{border-radius:12px;padding:10px 14px;margin:12px 0;font-size:17px}
+.defbox{background:#eef4f9;border:1px solid #cfe0ec}
+.keypt{background:#f1f6ef;border-right:4px solid #55693a}
+.warnbox{background:#fdf6e7;border:1px solid #efd9a7}
+.warnbox .lb{background:#9a6a12}
+.editbox{background:#f4f4f4;border:1px dashed #a9a9a9;color:#333}
+.editbox .lb{background:#5f5f5f}
+.corrbox{background:#fff1e8;border:1px solid #f3c7a6}
+.corrbox .lb{background:#b45309}
+.evid{border:1px solid var(--line);border-right:4px solid var(--c);border-radius:12px;margin:12px 0;overflow:hidden}
+.ev-r{padding:9px 14px;font-size:17px}
+.ev-r.w{background:#f7f9fb;border-top:1px solid var(--line)}
+.rule{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.rule .rl{padding:9px 14px;font-size:17px}
+.rule .rl.ex{background:#fbf6ee;border-top:1px solid var(--line)}
+.rule .rl.ex .lb{background:#8a5f3c}
+.num-list{margin:10px 0 14px}
+.num{display:flex;align-items:flex-start;margin:0 0 8px}
+.num .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-left:10px;font-size:16px}
+.num>div{flex:1;font-size:17px}
+.cmp{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0 16px;font-size:16px}
+.cmp.c2{grid-template-columns:minmax(120px,1fr) 2fr}
+.cmp.c3{grid-template-columns:repeat(3,1fr)}
+.cmp .ch{background:var(--c);color:#fff;font-weight:800;padding:7px 10px}
+.cmp .cc{padding:8px 10px;border-top:1px solid var(--line);background:#fff}
+.cmp .cc.k{font-weight:800;color:var(--navy);background:#f6f8fb}
+.tree{margin:12px 0 16px;text-align:center}
+.t-root{display:inline-block;background:var(--navy);color:#fff;font-weight:800;border-radius:12px;padding:4px 22px}
+.t-kids{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;border-top:3px solid var(--c);padding-top:12px}
+.t-node{flex:1 1 200px;background:var(--foam);border-radius:12px;padding:8px 10px;text-align:right}
+.t-h{font-weight:800;color:var(--c)}
+.t-d{font-size:15.5px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0 16px}
+.chain .st{flex:1 1 160px;background:var(--foam);border-radius:12px;padding:8px 10px;font-size:16px;text-align:center}
+.chain .arw{flex:0 0 30px;text-align:center;color:var(--c);font-weight:800;font-size:22px}
+.takeaway{background:#f0f5f9;border:1px solid #cfe0ec;border-radius:16px;padding:12px 16px;margin:24px 0 14px}
+.tk-h{font-weight:800;color:var(--navy);margin:0 0 6px}
+.takeaway ul{margin:0;padding-right:22px}
+.takeaway li{margin:0 0 4px;font-size:16.5px}
+.aya{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.18em;color:var(--sem-aya)}
+
+/* ===== الأسئلة التفاعلية ===== */
+.quiz{background:#fff;border:1px solid #d6e3ee;border-radius:16px;padding:14px 16px;margin:20px 0;box-shadow:0 2px 0 #e4edf5}
+.quiz .qh{font-size:13px;font-weight:800;color:var(--water);margin:0 0 6px}
+.quiz .qq{font-weight:700;color:var(--navy);margin:0 0 10px;font-size:18px}
+.quiz .opts{display:flex;flex-direction:column;gap:8px}
+.quiz button.op{min-height:44px;text-align:right;font:inherit;font-size:17px;background:#f6f9fc;border:1px solid #d6e3ee;border-radius:12px;padding:8px 14px;cursor:pointer;color:var(--ink);white-space:normal}
+.quiz button.op:hover{border-color:var(--water)}
+.quiz button.op.ok{background:#e7f5ec;border-color:#5aa678;color:#174a2b;font-weight:700}
+.quiz button.op.no{background:#fbecec;border-color:#d99;color:#7a2020}
+.quiz .fb{display:none;margin:10px 0 0;padding:9px 12px;border-radius:10px;font-size:16px}
+.quiz .fb.show{display:block}
+.quiz .fb.ok{background:#e7f5ec;color:#174a2b}
+.quiz .fb.no{background:#fbecec;color:#7a2020}
+.quiz .retry{display:none;margin-top:8px;font:inherit;font-size:14px;background:none;border:0;color:var(--water);cursor:pointer;text-decoration:underline}
+.quiz.done-no .retry{display:inline-block}
+.score{display:inline-block;background:#fff;color:var(--navy);border-radius:8px;padding:1px 10px;font-weight:800;font-size:14px;margin-inline-start:8px}
+
+/* ===== بطاقات المراجعة ===== */
+.deck h2{margin:0 0 6px}
+.deck .note{font-size:15px;color:var(--ink2);margin:0 0 12px}
+.dk-filters{display:flex;flex-wrap:wrap;margin:0 -4px 12px}
+.dk-filters button{margin:4px;font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid #c9d6e3;background:#fff;cursor:pointer;color:var(--navy)}
+.dk-filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dk-stage{background:#fff;border:1px solid #dde3ee;border-radius:18px;padding:20px 22px;min-height:220px;cursor:pointer}
+.dk-stage .flip-hint{font-size:12.5px;color:#6f7a88;margin-top:12px;text-align:center}
+.dk-back{margin-top:16px;padding-top:16px;border-top:1px solid #e1e0d8}
+.dk-ctrl{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;gap:8px;flex-wrap:wrap}
+.dk-ctrl button{font:inherit;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid #c9d6e3;background:#fff;cursor:pointer;color:var(--navy);font-weight:700}
+.dk-ctrl .pos{font-weight:800;color:var(--ink2)}
+.dk-dl{display:block;width:100%;margin:14px 0 0;font:inherit;font-weight:800;min-height:48px;border-radius:14px;border:0;background:var(--water);color:#fff;cursor:pointer}
+.dk-err{color:#7a2020;font-size:14px;margin-top:8px}
+
+/* الطبقة الدلالية (5-ب) */
+.sem-aya{color:var(--sem-aya)}
+.sem-hadith{color:var(--sem-hadith)}
+.sem-name{color:var(--sem-scholar)}
+.sem-sahabi{color:var(--sem-sahabi);font-weight:700}
+.sem-scholar{color:var(--sem-scholar);font-weight:700}
+
+/* عناصر مستثناة من الهايلايت: تُلغى عنها تنسيقات لوحة التصدير التي يحقنها ilm-highlight.js */
+.ilm-export-section.nohl{max-width:none;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;font-family:inherit}
+.study-tip.nohl{background:var(--foam);border:1px solid #c9dfec;border-radius:12px;padding:8px 14px;margin:0 0 14px}
+.orient.nohl{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.nazm-all.nohl{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin:0 0 24px}
+.deck.nohl{background:#eef2f6;border-radius:20px;padding:18px;margin:46px 0 0}
+
+/* ===== الخريطة الذهنية الختامية — iframe لعارض التطبيق mindmap.html، خارج الهايلايت ===== */
+.cmap.nohl{max-width:1100px;margin:46px auto 0;padding:20px 18px 22px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.cmap h2{margin:0 0 4px}
+.cmap .cm-sub{font-size:15px;color:var(--ink2);margin:0 0 12px;line-height:1.8}
+.cm-frame{position:relative;height:min(76vh,760px);min-height:420px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#eef3f6}
+.cm-frame iframe{display:block;width:100%;height:100%;border:0}
+.cm-touch{display:none;z-index:2;position:absolute;inset:auto 0 0 0;margin:0 auto 14px;width:max-content;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:800;color:#fff;background:rgba(18,50,74,.9);border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+.cm-frame:not(.live)::after{content:"";position:absolute;inset:46px 0 0 0;display:none}
+.cm-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.cm-full{font-size:14px;font-weight:800;text-decoration:none;background:var(--navy);color:#fff;border-radius:10px;padding:4px 14px}
+@media (pointer:coarse){.cm-frame:not(.live) .cm-touch{display:flex}.cm-frame:not(.live)::after{display:block}}
+.cm-frame.live{outline:3px solid var(--water);outline-offset:-3px}
+.foot{margin:40px 0 30px;font-size:14px;color:var(--ink2);text-align:center}
+
+@media (max-width:580px){
+  body{font-size:17px}
+  h1{font-size:30px} h2{font-size:25px} h3{font-size:20px}
+  .sec{padding:14px 12px 6px}
+  .bayt{font-size:19px}
+  .bayt .h{flex-basis:100%}
+  .mindmap{flex-direction:column}
+  .mm-center{flex-basis:auto}
+  .mm-branches{border-right:0;padding-right:0}
+  .cmp{font-size:14.5px}
+  .cmp .ch,.cmp .cc{padding:6px 7px}
+  .cmp.c2{grid-template-columns:minmax(96px,1fr) 1.6fr}
+  .chain .arw{flex-basis:100%;transform:rotate(-90deg)}
+  .src .k{flex-basis:100%}
+  .cmap.nohl{margin:36px 0 0;padding:16px 10px 18px}.cm-frame{height:72vh}
+}
+@media print{.top .chips,#ilm-completion-box,.quiz,.deck,.cmap{display:none}}
+
+</style>
+<style id="anki-card-css">
+/* ===== anki/final.css — قسم mz- (آلية العمل 5.11 — 9-م و9-ص) =====
+   منسوخ حرفيًا من «reference_cards_5.11» في مشروع تلخيص المحاضرات.
+   هذا هو التنسيق الذي تعرض به صفحاتُ المحاضرات البطاقاتِ المولَّدة بـ ilm-anki.js،
+   وهو نفسه ما يُلصق في نوع الملاحظة «أساسي» في Anki بعد قسم legacy.
+   قسم legacy (bm2/bm3) يعيش في نوع الملاحظة ولا تحتاجه الصفحات. لا يُعدَّل هنا إلا مع المرجع. */
+.mz-calm{--mz-title:#293c35;--mz-ink:#33423c;--mz-accent:#296257;--mz-sub:#66766f;--mz-line:#e1e0d8;--mz-b1:#e9f3ef;--mz-b1bd:#cfe3da;--mz-b2:#f5f5f1;--mz-b2bd:#e1e0d8;--mz-b2lab:#7d6338;--mz-alert:#f5f0e4;--mz-alertbd:#e6dcc4;--mz-alertlab:#7d6338;--mz-icon:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%2019.5A2.5%202.5%200%200%201%206.5%2017H20%22/%3E%3Cpath%20d=%22M6.5%202H20v20H6.5A2.5%202.5%200%200%201%204%2019.5v-15A2.5%202.5%200%200%201%206.5%202z%22/%3E%3C/svg%3E");--mz-warn:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10.3%203.9%201.8%2018a2%202%200%200%200%201.7%203h17a2%202%200%200%200%201.7-3L13.7%203.9a2%202%200%200%200-3.4%200z%22/%3E%3Cpath%20d=%22M12%209v4M12%2017h.01%22/%3E%3C/svg%3E");--mz-aya:#edf5ed;--mz-ayabar:#2f7a4f;--mz-ayaink:#23733f;--mz-ayalab:#2c6a43;--mz-had:#f1ecf8;--mz-hadbar:#7d52b5;--mz-hadink:#5b2d90;--mz-hadlab:#5b2d90}
+.mz-compare{--mz-title:#273e5d;--mz-ink:#2f3f55;--mz-accent:#47668c;--mz-sub:#62748b;--mz-line:#d8e1ec;--mz-b1:#e9f1ed;--mz-b1bd:#c9dcd2;--mz-b1lab:#2c6a55;--mz-b2:#f5eee7;--mz-b2bd:#e5d6c6;--mz-b2lab:#9a5a2a;--mz-alert:#eff3f9;--mz-alertbd:#d3dded;--mz-alertlab:#273e5d;--mz-icon:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203v18M6%2021h12M5%206h14%22/%3E%3Cpath%20d=%22M5%206l-3%207a3%203%200%200%200%206%200L5%206zM19%206l-3%207a3%203%200%200%200%206%200l-3-7z%22/%3E%3C/svg%3E");--mz-warn:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10.3%203.9%201.8%2018a2%202%200%200%200%201.7%203h17a2%202%200%200%200%201.7-3L13.7%203.9a2%202%200%200%200-3.4%200z%22/%3E%3Cpath%20d=%22M12%209v4M12%2017h.01%22/%3E%3C/svg%3E");--mz-aya:#edf5ed;--mz-ayabar:#2f7a4f;--mz-ayaink:#23733f;--mz-ayalab:#2c6a43;--mz-had:#f1ecf8;--mz-hadbar:#7d52b5;--mz-hadink:#5b2d90;--mz-hadlab:#5b2d90}
+.mz-quran{--mz-title:#3a3426;--mz-ink:#3a3426;--mz-accent:#7a6030;--mz-sub:#7a7060;--mz-line:#dfd9c8;--mz-b1:#f0ede5;--mz-b1bd:#dfd9c8;--mz-b2:#f0ede5;--mz-b2bd:#dfd9c8;--mz-b2lab:#7a6030;--mz-alert:#f6f1e2;--mz-alertbd:#e6dcc0;--mz-alertlab:#7a6030;--mz-icon:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M2%203h6a4%204%200%200%201%204%204v14a3%203%200%200%200-3-3H2z%22/%3E%3Cpath%20d=%22M22%203h-6a4%204%200%200%200-4%204v14a3%203%200%200%201%203-3h7z%22/%3E%3C/svg%3E");--mz-warn:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10.3%203.9%201.8%2018a2%202%200%200%200%201.7%203h17a2%202%200%200%200%201.7-3L13.7%203.9a2%202%200%200%200-3.4%200z%22/%3E%3Cpath%20d=%22M12%209v4M12%2017h.01%22/%3E%3C/svg%3E");--mz-aya:#edf5ed;--mz-ayabar:#2f7a4f;--mz-ayaink:#23733f;--mz-ayalab:#2c6a43;--mz-had:#f1ecf8;--mz-hadbar:#7d52b5;--mz-hadink:#5b2d90;--mz-hadlab:#5b2d90}
+.mz-method{--mz-title:#332d49;--mz-ink:#3a3550;--mz-accent:#605785;--mz-sub:#6e6890;--mz-line:#e0dcec;--mz-b1:#f2f0f9;--mz-b1bd:#e0dcec;--mz-b2:#e8e5f4;--mz-b2bd:#d5cfe8;--mz-b2lab:#605785;--mz-alert:#f4f0e6;--mz-alertbd:#e6dcc0;--mz-alertlab:#7a6030;--mz-step:#e8e5f4;--mz-conn:#9891b4;--mz-num:#605785;--mz-numink:#ffffff;--mz-err:#f7ebe5;--mz-errbd:#ecd2c3;--mz-errlab:#995531;--mz-ex:#f5f3fb;--mz-exbd:#e0dcec;--mz-res:#2c6a55;--mz-icon:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpolygon%20points=%2212%202%202%207%2012%2012%2022%207%2012%202%22/%3E%3Cpolyline%20points=%222%2017%2012%2022%2022%2017%22/%3E%3Cpolyline%20points=%222%2012%2012%2017%2022%2012%22/%3E%3C/svg%3E");--mz-warn:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10.3%203.9%201.8%2018a2%202%200%200%200%201.7%203h17a2%202%200%200%200%201.7-3L13.7%203.9a2%202%200%200%200-3.4%200z%22/%3E%3Cpath%20d=%22M12%209v4M12%2017h.01%22/%3E%3C/svg%3E");--mz-aya:#edf5ed;--mz-ayabar:#2f7a4f;--mz-ayaink:#23733f;--mz-ayalab:#2c6a43;--mz-had:#f1ecf8;--mz-hadbar:#7d52b5;--mz-hadink:#5b2d90;--mz-hadlab:#5b2d90}
+.sem-aya{color:#23733f}
+.sem-hadith{color:#5b2d90}
+.sem-sahabi{color:#8a5a00;font-weight:700}
+.sem-scholar{color:#8f1d21;font-weight:700}
+.sem-name{color:#8f1d21}
+
+.mz-v{font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;font-weight:700;font-size:1.15em;line-height:2}
+.mz-ref{font-weight:400;font-size:.8em;opacity:.85}
+.sem-aya,.sem-hadith{font-weight:700}
+
+/* ---- frame-level helpers (scoped to mz- content only; the legacy frame is untouched) ---- */
+.mz-face,.mz-ans{direction:rtl;text-align:right;font-family:'Cairo','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;color:var(--mz-ink);line-height:1.95;font-size:18px;overflow-wrap:break-word;word-break:normal;white-space:normal}
+.mz-face *,.mz-ans *{box-sizing:border-box}
+.mz-face p,.mz-ans p{margin:0}
+
+/* ---- head: subject (with icon) on one side, lecture on the other, thin divider ---- */
+.mz-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 0 12px;margin:0 0 16px;border-bottom:1px solid var(--mz-line)}
+.mz-subject{display:flex;align-items:center;font-size:14.5px;font-weight:800;color:var(--mz-accent);line-height:1.5}
+.mz-kicker{font-size:12.5px;font-weight:600;color:var(--mz-sub);line-height:1.5}
+.mz-ico{display:inline-block;width:22px;height:22px;margin-left:9px;flex:0 0 22px}
+@supports ((-webkit-mask-image:url(x)) or (mask-image:url(x))){
+  .mz-ico{background-color:var(--mz-accent);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-image:var(--mz-icon);mask-image:var(--mz-icon)}
+}
+
+/* ---- question ---- */
+.mz-label{font-size:12.5px;font-weight:700;color:var(--mz-sub);margin:0 0 4px;line-height:1.6}
+.mz-q{font-size:22px;line-height:1.95;font-weight:700;color:var(--mz-title);margin:0}
+.mz-q .mz-qt{margin:0 0 4px}
+.mz-quran .mz-q,.mz-quran.mz-ans{text-align:right}
+
+/* ---- boxes ---- */
+.mz-ans{margin:0}
+.mz-box{margin:0 0 12px;padding:13px 18px 14px;border:1px solid var(--mz-b1bd);border-radius:14px;background:var(--mz-b1);font-weight:400}
+.mz-box:last-child{margin-bottom:0}
+.mz-box[data-label]:before{content:attr(data-label);display:block;font-size:13px;font-weight:800;color:var(--mz-accent);margin:0 0 4px;line-height:1.7}
+.mz-b-excl,.mz-b-wajh{background:var(--mz-b2);border-color:var(--mz-b2bd)}
+.mz-b-excl[data-label]:before,.mz-b-wajh[data-label]:before{color:var(--mz-b2lab)}
+.mz-q .mz-box{margin:8px 0 10px;font-size:18px;color:var(--mz-ink)}
+.mz-em{font-weight:800;color:var(--mz-title)}
+
+/* alert-like boxes: the label is an inline lead ("تنبيه مهم:") */
+.mz-b-alert,.mz-b-exc{background:var(--mz-alert);border-color:var(--mz-alertbd)}
+.mz-b-alert[data-label]:before,.mz-b-exc[data-label]:before{display:inline;margin:0;font-size:inherit;color:var(--mz-alertlab);content:attr(data-label) ": "}
+.mz-b-exc[data-label]:before{content:attr(data-label) ": "}
+.mz-b-err{background:var(--mz-err);border-color:var(--mz-errbd)}
+.mz-b-err[data-label]:before{color:var(--mz-errlab);display:inline;margin:0;font-size:inherit;content:attr(data-label) ": "}
+.mz-b-nolabel[data-label]:before{display:none}
+@supports ((-webkit-mask-image:url(x)) or (mask-image:url(x))){
+  .mz-b-err.mz-b-nolabel[data-label]:before{content:"";display:inline-block;width:18px;height:18px;margin:0 0 0 8px;vertical-align:-3px;background-color:var(--mz-errlab);-webkit-mask:var(--mz-warn) center/contain no-repeat;mask:var(--mz-warn) center/contain no-repeat}
+}
+
+/* ---- Quran / hadith boxes ---- */
+.mz-b-aya,.mz-b-hadith{text-align:center;padding:12px 18px 14px}
+.mz-b-aya{background:var(--mz-aya);border-color:var(--mz-aya);border-right:4px solid var(--mz-ayabar)}
+.mz-b-hadith{background:var(--mz-had);border-color:var(--mz-had);border-right:4px solid var(--mz-hadbar)}
+.mz-b-aya[data-label]:before{color:var(--mz-ayalab);text-align:right}
+.mz-b-hadith[data-label]:before{color:var(--mz-hadlab);text-align:right}
+.mz-lead{display:block;font-size:16px;font-weight:600;color:var(--mz-ink);text-align:right;margin:0 0 2px;line-height:1.8}
+.mz-aya,.mz-had{display:block;font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;font-size:26px;line-height:2.05;font-weight:400;text-align:center}
+.mz-aya{color:var(--mz-ayaink)}
+.mz-had{color:var(--mz-hadink);font-size:23px}
+.mz-ref{display:block;font-size:13px;color:var(--mz-sub);margin-top:2px}
+
+/* ---- comparison columns (flex-wrap, no gap for old WebView) ---- */
+.mz-cols{display:flex;flex-wrap:wrap;margin:0 -6px 6px}
+.mz-col{flex:1 1 220px;min-width:0;margin:0 6px 12px;padding:13px 16px 14px;border:1px solid var(--mz-b1bd);border-radius:14px;background:var(--mz-b1)}
+.mz-col2{background:var(--mz-b2);border-color:var(--mz-b2bd)}
+.mz-col[data-label]:before{content:attr(data-label);display:block;font-size:14.5px;font-weight:800;padding:0 0 7px;margin:0 0 8px;color:var(--mz-b1lab);border-bottom:1px solid var(--mz-b1bd)}
+.mz-col2[data-label]:before{color:var(--mz-b2lab);border-bottom-color:var(--mz-b2bd)}
+
+/* ---- numbered path (steps / stages) ---- */
+.mz-steps{margin:0 0 12px;padding:0}
+.mz-steps-cap{font-size:13px;font-weight:800;color:var(--mz-accent);margin:0 0 8px}
+.mz-step{display:flex;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--mz-step);border:1px solid var(--mz-b2bd)}
+.mz-step-n{flex:0 0 34px;width:34px;height:34px;margin-left:12px;border-radius:50%;background:var(--mz-num);color:var(--mz-numink);font-weight:800;font-size:16px;line-height:34px;text-align:center}
+.mz-step-b{flex:1 1 auto;min-width:0}
+.mz-step-t{font-weight:800;color:var(--mz-title);line-height:1.8}
+.mz-step-d{margin-top:2px;line-height:1.9}
+.mz-steps-list{counter-reset:mzstep}
+.mz-steps-list .mz-step{counter-increment:mzstep;margin:0 0 10px}
+.mz-steps-list .mz-step:last-child{margin-bottom:0}
+.mz-steps-list .mz-step-n:before{content:counter(mzstep)}
+.mz-arrow{height:20px;padding:5px 15px 0 0;line-height:0}
+.mz-arrow:before{content:"";display:inline-block;width:0;height:0;border-right:6px solid transparent;border-left:6px solid transparent;border-top:9px solid var(--mz-conn);margin-right:5px}
+
+/* ---- application rows ---- */
+.mz-ex-intro{font-size:16px;font-weight:600;color:var(--mz-ink);margin:2px 0 8px}
+.mz-ex-intro[data-label]:before{content:attr(data-label);display:block;font-size:13px;font-weight:800;color:var(--mz-accent);margin:0 0 2px}
+.mz-ex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 8px;padding:10px 16px;border-radius:14px;background:var(--mz-ex);border:1px solid var(--mz-exbd)}
+.mz-ex-s{flex:1 1 200px;min-width:0;padding-left:12px}
+.mz-ex-r{flex:0 0 auto;font-weight:800;color:var(--mz-res);text-align:left}
+.mz-conj{opacity:.65}
+
+/* ---- phones ---- */
+@media (max-width:580px){
+  .mz-q{font-size:20px}
+  .mz-face,.mz-ans{font-size:17px}
+  .mz-box{padding:12px 14px 13px}
+  .mz-aya{font-size:23px}
+  .mz-had{font-size:21px}
+  .mz-col{flex-basis:100%}
+}
+
+/* ---- 5.10–5.11: محور السؤال، والجواب المباشر، والإضافة التحريرية، ورابط المصدر (anki/anki-css-5.11.css) ---- */
+.mz-focus{color:var(--mz-accent);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.mz-box.mz-core{font-weight:700;color:var(--mz-title)}
+.mz-corelead{font-weight:800;color:var(--mz-title)}
+.mz-b-edit{background:#f4f4f4;border:1px dashed #b9b9b9}
+.mz-b-edit[data-label]:before{color:#5f5f5f}
+.mz-srcl{margin-top:10px;text-align:left;font-size:12.5px}
+.mz-srcl a{color:var(--mz-sub);text-decoration:none;border-bottom:1px dotted var(--mz-sub)}
+
+</style>
+</head>
+<body data-lecture-id="moad_nazm-jali_01">
+
+<header class="top">
+  <div class="wrap">
+    <div class="series">مواد شرعية · الفقه الحنبلي · شرح «النظم الجلي»</div>
+    <h1>المحاضرة 01: كتاب الطهارة</h1>
+    <p class="sub">شرح «النظم الجلي في الفقه الحنبلي مع الإحمرار» — دروس كتاب الطهارة المسجّلة (1–30) مجموعة في ملف واحد</p>
+    <nav class="chips" aria-label="أقسام المحاضرة"><a href="#nazm-all">النظم</a><a href="#s1">١· المقدمة</a><a href="#s2">٢· المياه</a><a href="#s3">٣· الآنية</a><a href="#s4">٤· النجاسات</a><a href="#s5">٥· التطهير</a><a href="#s6">٦· قضاء الحاجة</a><a href="#s7">٧· الاستجمار</a><a href="#s8">٨· الوضوء</a><a href="#cmap">الخريطة</a><a href="#deck">البطاقات</a></nav>
+    <div class="part-note" id="part-note">📌 الجزء الأول (الدروس 1–17: من المقدمة إلى سنن الوضوء). الجزء الثاني (المسح على الخفين ← النواقض ← الغسل ← التيمم ← الحيض والنفاس والاستحاضة) لم يُضف بعد.</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="ai-note">⚠️ أُعدّ هذا المحتوى بمساعدة الذكاء الاصطناعي، وقد يحتوي أخطاء، ويُرجى مراجعته.</div>
+
+  <label id="ilm-completion-box">
+    <input type="checkbox" data-lecture-id="moad_nazm-jali_01">
+    <span>تحديد هذا الدرس كمكتمل</span>
+  </label>
+
+  <div class="study-tip ilm-export-section nohl">طريقة المذاكرة المقترحة: اسمع الدروس أولًا بلا الملف، ثم اقرأ الملف، ثم حُلّ الأسئلة، ثم راجع البطاقات بعد يومين. واحفظ الأبيات: «من حفظ المتون حاز الفنون».</div>
+
+  <div class="orient ilm-export-section nohl" id="orient">
+    <div class="o-h">لوحة التوجيه</div>
+    <div class="o-row"><span class="lb">المحاور</span>الماء الذي نتطهر به ← ما نحفظه فيه ← النجاسات وكيف تُزال ← آداب قضاء الحاجة والاستجمار ← الوضوء: تعريفه وشروطه وفروضه وسننه.</div>
+    <div class="mindmap" id="mindmap"></div>
+    <div class="mm-more"><a href="#cmap">🧠 الخريطة الذهنية التفصيلية ↓</a></div>
+  </div>
+
+  <details class="nazm-all ilm-export-section nohl" id="nazm-all">
+    <summary>📜 أبيات الجزء الأول كاملةً للحفظ (الأبيات 1–49 وأبيات الإحمرار [١]–[٤])</summary>
+    <div class="nz-legend"><span class="lg-o">الأصل: نظم الشيخ أنور الفضفري</span><span class="lg-r">[الإحمرار]: زيادة الشيخ عامر بهجت</span></div>
+    <div class="nz-h"><span>الْمُقَدِّمَةُ</span></div><div class="bayt"><span class="h">بِحَمْدِ رَبِّي أَبْدَأُ الْكَلَامَا</span><span class="vn">(١)</span><span class="h">مُصَلِّيًا مُسَلِّمًا دَوَامَا</span></div><div class="bayt"><span class="h">عَلَى النَّبِيِّ سَيِّدِ الْأَنَامِ</span><span class="vn">(٢)</span><span class="h">وَآلِهِ وَصَحْبِهِ الْكِرَامِ</span></div><div class="bayt"><span class="h">وَهَذِهِ أُرْجُوزَةٌ مَحْوِيَّهْ</span><span class="vn">(٣)</span><span class="h">فِي مُعْظَمِ الْفَوَائِدِ الْفِقْهِيَّهْ</span></div><div class="bayt"><span class="h">مِثْلُ حُدُودٍ وَفُرُوضٍ سُنَنِ</span><span class="vn">(٤)</span><span class="h">وَوَاجِبَاتٍ وَشُرُوطٍ فَاعْتَنِ</span></div><div class="bayt"><span class="h">وَذِكْرِ أَقْسَامٍ وَتَقْدِيرَاتِ</span><span class="vn">(٥)</span><span class="h">وَبَعْضِ أَحْكَامٍ كَأُمَّهَاتِ</span></div><div class="bayt"><span class="h">مُقْتَصِرًا بِمَا يُرَى مُعْتَمَدَا</span><span class="vn">(٦)</span><span class="h">فِي مَذْهَبِ الْحَبْرِ الْإِمَامِ أَحْمَدَا</span></div><div class="bayt"><span class="h">مِنْ دُونِ تَطْوِيلٍ وَلَا إِخْلَالِ</span><span class="vn">(٧)</span><span class="h">أَوْ عَرْضِ تَفْصِيلٍ مِنَ الْأَقْوَالِ</span></div><div class="bayt"><span class="h">وَاللهَ أَدْعُو أَنْ تَكُونَ نَافِعَهْ</span><span class="vn">(٨)</span><span class="h">لِرَائِدِي الْفِقْهِ كَعَيْنٍ نَابِعَهْ</span></div><div class="nz-h"><span>كِتَابُ الطَّهَارَةِ — الْمِيَاهُ</span></div><div class="bayt"><span class="h">الْمَاءُ أَنْوَاعٌ: طَهُورٌ وَهْوَ مَا</span><span class="vn">(٩)</span><span class="h">يَبْقَى عَلَى الْأَصْلِ الَّذِي تَقَوَّمَا</span></div><div class="bayt"><span class="h">لَا يَحْصُلُ الطُّهْرُ مِنَ الْأَحْدَاثِ</span><span class="vn">(١٠)</span><span class="h">إِلَّا بِهِ كَذَاكَ مِنْ أَخْبَاثِ</span></div><div class="bayt"><span class="h">وَفَضْلُ مَرْأَةٍ خَلَتْ بِالطُّهْرِ لَا</span><span class="vn">(١١)</span><span class="h">يَرْفَعُ أَحْدَاثَ الرِّجَالِ فَاعْقِلَا</span></div><div class="bayt"><span class="h">وَطَاهِرٌ وَهْوَ الَّذِي تَغَيَّرَا</span><span class="vn">(١٢)</span><span class="h">مِنْ خَلْطِ طَاهِرٍ بِهِ فَأَثَّرَا</span></div><div class="bayt"><span class="h">وَمِنْهُ مَا اسْتُعْمِلَ فِي فَرْضٍ لَدَى</span><span class="vn">(١٣)</span><span class="h">جُمْهُورِ أَهْلِ الْعِلْمِ مِمَّنْ يُقْتَدَى</span></div><div class="bayt"><span class="h">قَلِيلَ مَغْمُوسٍ لِكَفِّ مُسْلِمِ</span><span class="vn">(١٤)</span><span class="h">عَنْ نَوْمِ لَيْلٍ نَاقِضٍ بِهِ سِمِ</span></div><div class="bayt"><span class="h">وَثَالِثُ الْأَقْسَامِ مَا تَنَجَّسَا</span><span class="vn">(١٥)</span><span class="h">قَلِيلُهُ حَيْثُ يُلَاقِي نَجَسَا</span></div><div class="bayt"><span class="h">أَوْ بِتَغَيُّرٍ وَلَوْ يَسِيرَا</span><span class="vn">(١٦)</span><span class="h">حَيْثُ يَكُونُ مَاؤُهُ كَثِيرَا</span></div><div class="bayt"><span class="h">يَنْجُسُ مَاءٌ مُطْلَقًا فِي قَوْلِ</span><span class="vn">(١٧)</span><span class="h">بِغَائِطِ الْإِنْسَانِ أَوْ بِبَوْلِ</span></div><div class="bayt ihm"><span class="h">قُلْتُ: الْكَثِيرُ قَدْرُ قُلَّتَيْنِ</span><span class="vn">[١]</span><span class="h">وَدُونَهُ الْيَسِيرُ دُونَ مَيْنِ</span></div><div class="nz-h"><span>الْآنِيَةُ</span></div><div class="bayt"><span class="h">كُلُّ إِنَاءٍ طَاهِرٍ مُبَاحُ</span><span class="vn">(١٨)</span><span class="h">إِلَّا مِنَ النَّقْدَيْنِ لَكِنْ بَاحُوا</span></div><div class="bayt"><span class="h">بِحِلِّ ضَبَّةٍ يَسِيرَةٍ مِنَ الْـ</span><span class="vn">(١٩)</span><span class="h">ـفِضَّةِ حَيْثُ غَرَضٌ لَهَا حَصَلْ</span></div><div class="bayt ihm"><span class="h">وَالْأَصْلُ فِي آنِيَةِ الْكُفَّارِ</span><span class="vn">[٢]</span><span class="h">طَهَارَةٌ حِلٌّ عَلَى الْمُخْتَارِ</span></div><div class="nz-h"><span>النَّجَاسَةُ</span></div><div class="bayt"><span class="h">بَوْلٌ وَغَائِطٌ لِمَا لَا يُؤْكَلُ</span><span class="vn">(٢٠)</span><span class="h">وَالدَّمُ وَالْمَيْتُ وَقَيْءٌ يَحْصُلُ</span></div><div class="bayt"><span class="h">مِنْ مِعْدَةٍ وَالْمَذْيُ وَالْوَدْيُ وَمَا</span><span class="vn">(٢١)</span><span class="h">يَفُوقُ قِطًّا خِلْقَةً مُحَرَّمَا</span></div><div class="bayt"><span class="h">وَمَائِعٌ مِنْ مُسْكِرٍ لَا شَعَرُ</span><span class="vn">(٢٢)</span><span class="h">مَيْتٍ وَلَا حُوتٌ جَرَادٌ بَشَرُ</span></div><div class="bayt"><span class="h">وَكُلُّ أَنْجَاسٍ فَلَا تُطَهَّرُ</span><span class="vn">(٢٣)</span><span class="h">إِلَّا تَخَلُّلٌ لِمَا يُخَمَّرُ</span></div><div class="bayt"><span class="h">مَدْبُوغُ جِلْدِ الْمَيْتِ رِجْسٌ فَيَضُرّْ</span><span class="vn">(٢٤)</span><span class="h">وَاعْمِلْهُ فِي الْيَابِسِ إِنْ حَيًّا طَهُرْ</span></div><div class="bayt ihm"><span class="h">فِي يَابِسٍ يُعْفَى يَسِيرٌ مِنْ دَمِ</span><span class="vn">[٣]</span><span class="h">مِنْ طَاهِرِ الْحَيْوَانِ لَا فِي مَطْعَمِ</span></div><div class="nz-h"><span>التَّطْهِيرُ</span></div><div class="bayt"><span class="h">مَا غَارَ فِي أَرْضٍ فَغَسْلَةٌ وَفِي</span><span class="vn">(٢٥)</span><span class="h">كَلْبٍ وَخِنْزِيرٍ لَسَبْعٍ تَقْتَفِي</span></div><div class="bayt"><span class="h">بِشَرْطِ تَتْرِيبٍ بِإِحْدَاهَا وَفِي</span><span class="vn">(٢٦)</span><span class="h">بَوْلِ الْغُلَامِ الرَّشُّ بِالْمَاءِ اكْتُفِ</span></div><div class="bayt"><span class="h">فِي غَيْرِ هَذِهِ فَسَبْعٌ قُرِّرَتْ</span><span class="vn">(٢٧)</span><span class="h">مِنْ غَيْرِ تَتْرِيبٍ كَذَا قَدْ حُرِّرَتْ</span></div><div class="nz-h"><span>آدَابُ قَضَاءِ الْحَاجَةِ</span></div><div class="bayt"><span class="h">تَسْمِيَةٌ تَعَوُّذٌ بِمَا عُهِدْ</span><span class="vn">(٢٨)</span><span class="h">تَقْدِيمُكَ الْيُسْرَى دُخُولًا وَابْتَعِدْ</span></div><div class="bayt"><span class="h">كَذَا انْتَعِلْ وَقَدِّمِ الْيُمْنَى لَدَى الْـ</span><span class="vn">(٢٩)</span><span class="h">ـخُرُوجِ وَاسْتَغْفِرْ بِحَمْدِ اللهِ جَلّْ</span></div><div class="bayt"><span class="h">وَيُكْرَهُ اسْتِصْحَابُ شَيْءٍ مُحْتَرَمْ</span><span class="vn">(٣٠)</span><span class="h">كَالذِّكْرِ غَيْرَ مُصْحَفٍ فَذَا حَرُمْ</span></div><div class="bayt"><span class="h">كَذَا كَلَامٌ وَاشْتِغَالُ الْيُمْنَى</span><span class="vn">(٣١)</span><span class="h">مَسًّا وَتَطْهِيرًا كَذَا أَنْ يُعْنَى</span></div><div class="bayt"><span class="h">بِالْبَوْلِ فِي شَقٍّ وَنَحْوِهِ وَفِي</span><span class="vn">(٣٢)</span><span class="h">نَحْوِ إِنَاءٍ دُونَ حَاجَةٍ تَفِي</span></div><div class="bayt"><span class="h">وَيَحْرُمُ اسْتِدْبَارٌ اسْتِقْبَالُ</span><span class="vn">(٣٣)</span><span class="h">لِقِبْلَةٍ إِلَّا إِذَا يُحَالُ</span></div><div class="bayt"><span class="h">بِحَائِلٍ وَتَحْتَ مُثْمِرٍ طُرُقْ</span><span class="vn">(٣٤)</span><span class="h">أَوْ مُتَحَدَّثٍ وَظِلٍّ يُرْتَفَقْ</span></div><div class="nz-h"><span>الِاسْتِجْمَارُ</span></div><div class="bayt"><span class="h">وَكَوْنُ مَا اسْتَجْمَرْتَ مِنْهُ طَاهِرَا</span><span class="vn">(٣٥)</span><span class="h">مُنَقِّيًا شَرْطًا يُرَى بِلَا مِرَا</span></div><div class="bayt ihm"><span class="h">وَلَمْ يُجَاوِزْ خَارِجٌ مَحَلَّهُ</span><span class="vn">[٤]</span><span class="h">وَمَا يُجَاوِزْ أَوْجِبَنَّ غَسْلَهُ</span></div><div class="bayt"><span class="h">لَا يُجْزِئُ الرَّوْثُ وَلَا الْعِظَامُ</span><span class="vn">(٣٦)</span><span class="h">وَلَا مُعَظَّمٌ وَلَا طَعَامُ</span></div><div class="bayt"><span class="h">وَاشْتُرِطَ الثَّلَاثُ مِنْ مَرَّاتِ</span><span class="vn">(٣٧)</span><span class="h">وَسُنَّ أَنْ يُوتَرَ بِالْمَسَحَاتِ</span></div><div class="nz-h"><span>الْوُضُوءُ</span></div><div class="bayt"><span class="h">وَحَدُّهُ اسْتِعْمَالُ مَاءٍ قَدْ طَهُرْ</span><span class="vn">(٣٨)</span><span class="h">بِنِيَّةٍ فِي كُلِّ عُضْوٍ قَدْ شُهِرْ</span></div><div class="bayt"><span class="h">فِي آيَةِ الْوُضُوءِ عَلَى مَا بَيَّنُوا</span><span class="vn">(٣٩)</span><span class="h">لَهُ شُرُوطٌ وَفُرُوضٌ سُنَنُ</span></div><div class="bayt"><span class="h">شُرُوطُهُ الْإِسْلَامُ ثُمَّ الْعَقْلُ</span><span class="vn">(٤٠)</span><span class="h">طَهَارَةُ الْمَاءِ كَذَاكَ الْحِلُّ</span></div><div class="bayt"><span class="h">وَعَدَمُ الْمَانِعِ فِي الْأَعْضَاءِ</span><span class="vn">(٤١)</span><span class="h">كَذَا فَرَاغُهُ مِنِ اسْتِنْجَاءِ</span></div><div class="bayt"><span class="h">وَنِيَّةٌ ثُمَّ لِدَائِمِ الْحَدَثْ</span><span class="vn">(٤٢)</span><span class="h">دُخُولُ وَقْتِ فَرْضِهِ شَرْطٌ حَدَثْ</span></div><div class="bayt"><span class="h">فُرُوضُهُ الْأَغْسَالُ وَالْمَسْحُ مَعَ الْـ</span><span class="vn">(٤٣)</span><span class="h">ـوِلَاءِ وَالتَّرْتِيبِ تُحْسِنِ الْعَمَلْ</span></div><div class="bayt"><span class="h">وَاجِبُهُ تَسْمِيَةٌ فِي أَوَّلِ</span><span class="vn">(٤٤)</span><span class="h">أَيْ: غَسْلِ كَفَّيْهِ عَلَى الْقَوْلِ الْجَلِيّْ</span></div><div class="bayt"><span class="h">وَالْفَمُ وَالْأَنْفُ لَدَيْهِمْ دَخَلَا</span><span class="vn">(٤٥)</span><span class="h">فِي الْوَجْهِ، ثُمَّ الْأُذْنَ فِي الرَّأْسِ اجْعَلَا</span></div><div class="bayt"><span class="h">فَهْيَ مِنَ الْفُرُوضِ لَكِنْ قَدْ نُدِبْ</span><span class="vn">(٤٦)</span><span class="h">تَقْدِيمُ هَذَيْنِ عَلَى الْوَجْهِ تُصِبْ</span></div><div class="bayt"><span class="h">كَذَا السِّوَاكُ غَسْلُكَ الْكَفَّيْنِ</span><span class="vn">(٤٧)</span><span class="h">وَالْبَدْءُ بِالْيُمْنَى كَذَاكَ تَعْنِي</span></div><div class="bayt"><span class="h">إِطَالَةُ الْغُرَّةِ وَالتَّحْجِيلِ</span><span class="vn">(٤٨)</span><span class="h">وَصُحْبَةُ النِّيَّةِ لِلتَّكْمِيلِ</span></div><div class="bayt"><span class="h">وَالدَّلْكُ وَالتَّثْلِيثُ وَالتَّخْلِيلُ لِلْـ</span><span class="vn">(٤٩)</span><span class="h">ـمَغْسُولِ ثُمَّ الذِّكْرَ بَعْدَهُ فَنِلْ</span></div>
+  </details>
+
+<main data-ilm-highlight-zone>
+
+  <div class="src" id="about">
+    <div class="row"><div class="k">المتن</div><div class="v">«النظم الجلي في الفقه الحنبلي» — أرجوزة على المعتمد في مذهب الإمام <span class="sem-name sem-scholar">أحمد</span>، نظم فضيلة الشيخ <span class="sem-name sem-scholar">أنور عبد الله بن عبد الرحمن الفضفري</span></div></div>
+    <div class="row"><div class="k">الإحمرار</div><div class="v">زيادات الشيخ <span class="sem-name sem-scholar">عامر بن محمد فداء بهجت</span> على النظم، وهو الذي قدّم له وراجعه. وقدّم له أيضًا الشيخ <span class="sem-name sem-scholar">عبد الله بن عبد العزيز بن عقيل</span> رحمه الله</div></div>
+    <div class="row"><div class="k">الشرح</div><div class="v">دروس مسجّلة قصيرة (ثلاثة أبيات في كل درس) للشيخ <span class="sem-name sem-scholar">عامر بهجت</span>. والشرح للأبيات الأصلية؛ أما أبيات الإحمرار فلم يرد شرحها في الدروس، فشرحها هنا إضافة تحريرية مميّزة.</div></div>
+    <div class="row"><div class="k">هذا الجزء</div><div class="v">الدروس 1–17، والأبيات 1–49 وأبيات الإحمرار [١]–[٤]. والنص المعتمد للأبيات من نسخة «النظم الجلي مع الإحمرار» (قراءة ضبط وتصحيح سنة 1441هـ).</div></div>
+  </div>
+
+<section class="sec s1" id="s1"><div class="sec-head"><h2>١· المقدمة ووصف النظم</h2><div class="sec-sub">الدروس 1–3 · الأبيات 1–8</div></div>
+<div class="where"><span class="lb">أين نحن</span>بدأ الناظم بمقدمة من ثمانية أبيات: حمدٌ وصلاة وسلام، ثم وصفٌ للنظم يبيّن ماذا يحوي وعلى أيّ قولٍ يقتصر، ثم دعاء.</div>
+<h3 id="s1-a"><span class="ln">الدرس 1</span>الناظم والنظم، وافتتاح المقدمة</h3>
+<p>هذا شرح «النظم الجلي في الفقه الحنبلي» لناظمه فضيلة الشيخ <span class="sem-name sem-scholar">أنور الفضفري</span>، وهو عالم من علماء الهند له عدة مصنفات. قدّم للنظم وأثنى عليه عدد من العلماء، منهم الشيخ <span class="sem-name sem-scholar">عبد الله بن عقيل</span> رحمه الله، والشيخ الدكتور <span class="sem-name sem-scholar">سعد الخثلان</span>. والشرح موجز مختصر، يحاول تقريب المعلومات قدر الإمكان.</p>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v1"><span class="h">بِحَمْدِ رَبِّي أَبْدَأُ الْكَلَامَا</span><span class="vn">(١)</span><span class="h">مُصَلِّيًا مُسَلِّمًا دَوَامَا</span></p><p class="bayt" id="v2"><span class="h">عَلَى النَّبِيِّ سَيِّدِ الْأَنَامِ</span><span class="vn">(٢)</span><span class="h">وَآلِهِ وَصَحْبِهِ الْكِرَامِ</span></p><p class="bayt" id="v3"><span class="h">وَهَذِهِ أُرْجُوزَةٌ مَحْوِيَّهْ</span><span class="vn">(٣)</span><span class="h">فِي مُعْظَمِ الْفَوَائِدِ الْفِقْهِيَّهْ</span></p></div>
+<p>تضمّنت هذه المقدمة ثلاثة أمور:</p>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>حمد الله سبحانه وتعالى:</b> في قوله «بحمد ربي أبدأ الكلاما».</div></div><div class="num"><span class="n">٢</span><div><b>الصلاة والسلام على النبي ﷺ وآله وصحبه:</b> في قوله «مصليًا مسلمًا دواما، على النبي سيد الأنام، وآله وصحبه الكرام».</div></div><div class="num"><span class="n">٣</span><div><b>وصف المنظومة:</b> في قوله «وهذه أرجوزة محويّه في معظم الفوائد الفقهيّه».</div></div></div>
+<h4>لماذا بدأ بالحمد؟</h4>
+<p>بدأ بحمد الله عز وجل <b class="k">اقتداءً بكتاب الله</b>، فإن كتاب الله مبدوء بحمده سبحانه، و<b class="k">بالنبي ﷺ</b> فقد كان يبدأ خطبه بحمد الله. وورد في ذلك حديث: «كل أمر ذي بال لا يُبدأ فيه بالحمد لله فهو أبتر»، وله روايات، وفيه كلام من جهة رتبته.</p>
+<h4>لماذا جمع بين الصلاة والسلام؟</h4>
+<p>لم يقتصر على الصلاة، بل ثنّى بالسلام؛ لأن الله عز وجل يقول: <span class="aya sem-aya">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾</span>، فقال: «مصليًا مسلمًا». وقوله «دَوَامَا» يعني أنها صلاة وسلام دائمان غير منقطعين.</p>
+<p>وقرن بالصلاة والسلام على النبي ﷺ الصلاةَ والسلام على آله وصحابته رضوان الله عليهم، فجمع بين <b class="k">الآل</b> و<b class="k">الصحب</b>، ولكلٍّ منهم فضل: فآل النبي ﷺ لهم فضائل ويُصلّى عليهم ويُسلَّم، وكذلك صحبه رضوان الله تعالى عليهم أجمعين.</p>
+<div class="defbox"><span class="lb">التعريف</span><b>الأرجوزة:</b> المنظومة المكتوبة على بحر الرَّجَز.</div>
+<div class="quiz-slot" data-q="q01"></div>
+<h3 id="s1-b"><span class="ln">الدرس 2</span>ما الذي يحويه النظم؟</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v4"><span class="h">مِثْلُ حُدُودٍ وَفُرُوضٍ سُنَنِ</span><span class="vn">(٤)</span><span class="h">وَوَاجِبَاتٍ وَشُرُوطٍ فَاعْتَنِ</span></p><p class="bayt" id="v5"><span class="h">وَذِكْرِ أَقْسَامٍ وَتَقْدِيرَاتِ</span><span class="vn">(٥)</span><span class="h">وَبَعْضِ أَحْكَامٍ كَأُمَّهَاتِ</span></p><p class="bayt" id="v6"><span class="h">مُقْتَصِرًا بِمَا يُرَى مُعْتَمَدَا</span><span class="vn">(٦)</span><span class="h">فِي مَذْهَبِ الْحَبْرِ الْإِمَامِ أَحْمَدَا</span></p></div>
+<p>ذكر الناظم أن هذا النظم يحوي معظم الفوائد الفقهية، ثم عدّدها:</p>
+<div class="cmp c2"><div class="ch">الفائدة في النظم</div><div class="ch">معناها كما شرحه الشيخ</div><div class="cc k">الحدود</div><div class="cc">التعريفات؛ فإذا ذكر الوضوء مثلًا عرّفه.</div><div class="cc k">الفروض</div><div class="cc">الأركان الأساسية في كل عبادة أو معاملة مما سيذكره.</div><div class="cc k">السنن</div><div class="cc">ما يُثاب الإنسان إذا فعله، ولا يُعاقب إذا تركه، ولا تبطل العبادة ولا المعاملة بتركه.</div><div class="cc k">الواجبات</div><div class="cc">ما يُثاب على فعله ويُعاقب على تركه.</div><div class="cc k">الشروط</div><div class="cc">ما إذا تركه الإنسان لم تصحّ العبادة أو المعاملة؛ فلا بد من وجوده للصحة، ولا يلزم من وجوده الصحة.</div><div class="cc k">الأقسام</div><div class="cc">يذكر في كل باب ما يتعلق بالأقسام، مثل أقسام المياه.</div><div class="cc k">التقديرات</div><div class="cc">ما يُحتاج فيه إلى تقدير، مثل نصاب الذهب أو نصاب الفضة.</div><div class="cc k">بعض الأحكام كالأمهات</div><div class="cc">أمهات المسائل في كل باب، لا تفاصيل المسائل وفروعها.</div></div>
+<h4>الفرق بين الفرض والواجب</h4>
+<p>سؤال: ذكر الفروض ثم الواجبات، فما الفرق؟ الفرق <b class="k">في كل باب بحسبه</b>، لكنه في الجملة:</p>
+<div class="rule"><div class="rl"><span class="lb">الفروض</span>لا تسقط عن المكلف بحال من الأحوال.</div><div class="rl"><span class="lb">الواجبات</span>قد تسقط في حال السهو، أو تُجبر، أو نحو ذلك، على ما سيأتي كلُّ شيء في بابه.</div></div>
+<h4>الشرط بمثال</h4>
+<p><b class="k">الشرط</b> لا بد من وجوده للصحة، فإذا انعدم انعدمت الصحة، ولكن لا يلزم من وجوده الصحة. مثاله: <b class="k">الطهارة شرط لصحة الصلاة</b>؛ فإذا انعدمت الطهارة انعدمت صحة الصلاة.</p>
+<p>وقوله «فَاعْتَنِ» يعني: اعتنِ بها، واحرص على ضبطها.</p>
+<div class="quiz-slot" data-q="q02,q03"></div>
+<h4>على أيّ قول يقتصر؟</h4>
+<p>ذكر في صفة النظم أنه <b class="k">يقتصر على قول واحد</b>، وهو <b class="k">القول المعتمد في مذهب الإمام <span class="sem-name sem-scholar">أحمد</span> رحمه الله</b>: «مقتصرًا بما يُرى معتمدا، في مذهب الحبر الإمام أحمدا». ومعنى «ما يُرى معتمدًا» أن مذهب الإمام أحمد قد يكون فيه أحيانًا عدة روايات، فيذكر الناظم <b class="k">الرواية المعتمدة</b>.</p>
+<p>وذكر أيضًا أن النظم <b class="k">مختصر</b>، وهذا في البيت التالي.</p>
+<h3 id="s1-c"><span class="ln">الدرس 3</span>نظمٌ مختصر بلا إخلال، ودعاءٌ بالنفع</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v7"><span class="h">مِنْ دُونِ تَطْوِيلٍ وَلَا إِخْلَالِ</span><span class="vn">(٧)</span><span class="h">أَوْ عَرْضِ تَفْصِيلٍ مِنَ الْأَقْوَالِ</span></p><p class="bayt" id="v8"><span class="h">وَاللهَ أَدْعُو أَنْ تَكُونَ نَافِعَهْ</span><span class="vn">(٨)</span><span class="h">لِرَائِدِي الْفِقْهِ كَعَيْنٍ نَابِعَهْ</span></p></div>
+<p>أكمل الناظم وصف النظم بأنه مختصر: «من دون تطويل ولا إخلال، أو عرض تفصيل من الأقوال»؛ أي <b class="k">ليس فيه تطويل</b>، وهذا الاختصار <b class="k">ليس اختصارًا مُخِلًّا</b>، ولا يعرض تفصيل الأقوال.</p>
+<p>ثم دعا أن ينفع الله عز وجل بهذا النظم: «والله أدعو أن تكون نافعه، لرائدي الفقه كعين نابعه».</p>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s1">—</span></div><ul><li>افتتح الناظم بالحمد اقتداءً بالقرآن وبخطب النبي ﷺ، وجمع الصلاة والسلام لآية الأحزاب.</li><li>الأرجوزة منظومة على بحر الرجز.</li><li>يحوي النظم: الحدود (التعريفات)، والفروض (الأركان)، والسنن، والواجبات، والشروط، والأقسام، والتقديرات، وأمهات المسائل.</li><li>الفرض لا يسقط بحال، والواجب قد يسقط بالسهو أو يُجبر — في الجملة، وكل باب بحسبه.</li><li>يقتصر على القول المعتمد في مذهب الإمام أحمد، باختصار غير مخلّ.</li></ul></div>
+</section>
+<section class="sec s2" id="s2"><div class="sec-head"><h2>٢· المياه</h2><div class="sec-sub">الدروس 3–6 · الأبيات 9–17 والإحمرار [١]</div></div>
+<div class="where"><span class="lb">أين نحن</span>بعد المقدمة بدأ الناظم «كتاب الطهارة» بباب المياه. والمياه ثلاثة أنواع: طهور، وطاهر، ونجس.</div>
+<h3 id="s2-a"><span class="ln">الدرس 3</span>النوع الأول: الماء الطهور</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v9"><span class="h">الْمَاءُ أَنْوَاعٌ: طَهُورٌ وَهْوَ مَا</span><span class="vn">(٩)</span><span class="h">يَبْقَى عَلَى الْأَصْلِ الَّذِي تَقَوَّمَا</span></p></div>
+<div class="defbox"><span class="lb">التعريف</span><b>الماء الطهور:</b> الباقي على خلقته؛ أي الباقي على أصل خلقته التي خلقه الله عز وجل عليها.</div>
+<p>والنوع الثاني من المياه <b class="k">الماء الطاهر</b>، والثالث <b class="k">الماء النجس</b>.</p>
+<div class="tree"><div class="t-root">الماء</div><div class="t-kids"><div class="t-node"><div class="t-h">١· طهور</div><div class="t-d">الباقي على أصل خلقته</div></div><div class="t-node"><div class="t-h">٢· طاهر</div><div class="t-d">• تغيّر بمخالطة طاهر<br>• المستعمل في فرض<br>• قليلٌ غمس فيه يدَه قائمٌ من نوم ليل ناقض</div></div><div class="t-node"><div class="t-h">٣· نجس</div><div class="t-d">• قليلٌ لاقى نجاسة<br>• كثيرٌ تغيّر بالنجاسة</div></div></div></div>
+<div class="keypt"><b class="k">قاعدة:</b> الأصل في الماء أنه طهور. فإذا رأينا ماءً ولم نعرف: هل هو طهور أو طاهر أو نجس؟ نقول: الأصل أنه طهور.</div>
+<h3 id="s2-b"><span class="ln">الدرس 4</span>حكم الطهور، وفضل المرأة، والماء الطاهر</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v10"><span class="h">لَا يَحْصُلُ الطُّهْرُ مِنَ الْأَحْدَاثِ</span><span class="vn">(١٠)</span><span class="h">إِلَّا بِهِ كَذَاكَ مِنْ أَخْبَاثِ</span></p><p class="bayt" id="v11"><span class="h">وَفَضْلُ مَرْأَةٍ خَلَتْ بِالطُّهْرِ لَا</span><span class="vn">(١١)</span><span class="h">يَرْفَعُ أَحْدَاثَ الرِّجَالِ فَاعْقِلَا</span></p><p class="bayt" id="v12"><span class="h">وَطَاهِرٌ وَهْوَ الَّذِي تَغَيَّرَا</span><span class="vn">(١٢)</span><span class="h">مِنْ خَلْطِ طَاهِرٍ بِهِ فَأَثَّرَا</span></p></div>
+<h4>حكم الماء الطهور</h4>
+<p>بعد أن عرّف الطهور بيّن حكمه: <b class="k">لا يرفع الحدث ولا يزيل النجاسة إلا الماء الطهور</b>. فالطهور يرفع الحدث (الأصغر والأكبر) ويزيل النجس، و<b class="k">هذا الحكم مختص به</b>.</p>
+<p>وبه تعرف أن الماء إذا لم يكن طهورًا لا يرتفع به الحدث: فلو توضأت به لا يصح وضوؤك، ولو اغتسلت به من الجنابة لا يصح الغسل. ولو وقعت نجاسة على الثوب فإنك تغسلها <b class="k">بالماء الطهور فقط</b>.</p>
+<h4>الاستثناء: فضل المرأة التي خلت بالطهر</h4>
+<div class="rule"><div class="rl"><span class="lb">القاعدة</span>الماء الطهور يرفع الحدث.</div><div class="rl ex"><span class="lb">الاستثناء</span>الماء الذي خلت به المرأة: إذا أخذت ماءً وتوضأت به وخلت بذلك، فالماء المتبقي لا يصح للرجل أن يتوضأ به ولا أن يغتسل به.</div></div>
+<p>هذا هو <b class="k">المذهب عند الحنابلة</b>، والمسألة فيها خلاف طويل بين أهل العلم، والشرح قرّر ألا يشير إلى الخلاف كثيرًا؛ لأن الهدف الاختصار والتسهيل. وقد استدلوا عليها <b class="k">بآثار الصحابة وببعض الأحاديث</b>، والإمام <span class="sem-name sem-scholar">أحمد</span> يقول: إن أكثر أصحاب النبي ﷺ يرون ذلك. وهو <b class="k">حكم تعبدي</b>.</p>
+<p>ولمّا قال إن هذا الماء لا يستعمله الرجل <b class="k">في رفع الحدث</b>، عُلم أن الرجل <b class="k">يمكن أن يستعمله في إزالة النجاسة</b>.</p>
+<div class="quiz-slot" data-q="q04,q05"></div>
+<h4>النوع الثاني: الماء الطاهر</h4>
+<p><b class="k">الطاهر</b> هو «الذي تغيّر من خلط طاهر به فأثّر»؛ أي ماء كان طهورًا ثم وقع فيه شيء طاهر فغيّره. مثاله: وضعنا فيه الشاي فتغيّر لونه وصار بلون الشاي، فهذا ماء <b class="k">طاهر لا طهور</b>: لا يصح أن يُتوضأ به، لكن يجوز أن يُشرب. والنوع الثالث (النجس) يأتي.</p>
+<h3 id="s2-c"><span class="ln">الدرس 5</span>بقية أنواع الطاهر، وبداية النجس</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v13"><span class="h">وَمِنْهُ مَا اسْتُعْمِلَ فِي فَرْضٍ لَدَى</span><span class="vn">(١٣)</span><span class="h">جُمْهُورِ أَهْلِ الْعِلْمِ مِمَّنْ يُقْتَدَى</span></p><p class="bayt" id="v14"><span class="h">قَلِيلَ مَغْمُوسٍ لِكَفِّ مُسْلِمِ</span><span class="vn">(١٤)</span><span class="h">عَنْ نَوْمِ لَيْلٍ نَاقِضٍ بِهِ سِمِ</span></p><p class="bayt" id="v15"><span class="h">وَثَالِثُ الْأَقْسَامِ مَا تَنَجَّسَا</span><span class="vn">(١٥)</span><span class="h">قَلِيلُهُ حَيْثُ يُلَاقِي نَجَسَا</span></p></div>
+<h4>من الطاهر: المستعمل في فرض</h4>
+<p>إذا توضأت وضوء فرض، أي وضوءًا ترفع به الحدث، فالماء الذي <b class="k">انفصل عن أعضاء الوضوء</b> (الذي يتقاطر منها) ماء مستعمل في الفرض، وهو <b class="k">طاهر لا طهور عند جمهور العلماء</b>؛ ولهذا قال: «لدى جمهور أهل العلم ممن يُقتدى»، أي ممن يُقتدى بهم.</p>
+<h4>من الطاهر: ما غمس فيه القائمُ من نوم الليل يدَه</h4>
+<div class="evid"><div class="ev-r"><span class="lb">الحديث</span>قال النبي ﷺ: «إذا استيقظ أحدكم من نومه فلا يغمس يده في الإناء حتى يغسلها ثلاثًا».</div><div class="ev-r w"><span class="lb">وجه الدلالة</span>فلو غمس يده في الإناء قبل أن يغسلها ثلاثًا صار الماء الذي في الإناء طاهرًا لا طهورًا، بدليل هذا الحديث.</div></div>
+<p>وله ثلاثة قيود من كلام الناظم «قليلَ مغموسٍ لكفِّ مسلمِ، عن نوم ليلٍ ناقضٍ به سِمِ»:</p>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>أن يكون الماء قليلًا:</b> والقليل ما دون القلتين، والفرق بين القليل والكثير يأتي. فلو غمس يده في البحر أو في ماء كثير لا يؤثر.</div></div><div class="num"><span class="n">٢</span><div><b>أن يكون القيام من نوم الليل:</b> فلو نام الظهر فقام وغمس يده لا يؤثر؛ لأن في الحديث: «فإن أحدكم لا يدري أين باتت يده»، والبيتوتة إنما تكون في الليل، والنوم في النهار لا يسمى بيتوتة.</div></div><div class="num"><span class="n">٣</span><div><b>أن يكون نومًا حقيقيًّا ينقض الوضوء:</b> فالنوم اليسير من القاعد أو القائم لا ينقض الوضوء؛ فلو نام في الليل قائمًا نومًا يسيرًا ثم غمس يده لا يؤثر أيضًا.</div></div></div>
+<div class="quiz-slot" data-q="q06,q07"></div>
+<h4>النوع الثالث: الماء النجس — القليل</h4>
+<p>بماذا يتنجس الماء ويخرج عن كونه طهورًا؟ <b class="k">الماء القليل يتنجس بمجرد ملاقاة النجاسة</b>، وهذا معنى قوله «وثالث الأقسام ما تنجّسا، قليلُه حيث يلاقي نجسا»: فالقليل إذا لاقى شيئًا نجسًا صار نجسًا <b class="k">ولو لم يتغيّر</b>؛ لأنه قليل. أما الكثير فلا يتنجس إلا إذا تغيّر، ويأتي.</p>
+<h3 id="s2-d"><span class="ln">الدرس 6</span>الماء الكثير، ورواية بول الآدمي</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v16"><span class="h">أَوْ بِتَغَيُّرٍ وَلَوْ يَسِيرَا</span><span class="vn">(١٦)</span><span class="h">حَيْثُ يَكُونُ مَاؤُهُ كَثِيرَا</span></p></div>
+<p><b class="k">الماء الكثير لا يتنجس إلا بالتغيّر</b>، وهذا معنى قوله «أو بتغيّر ولو يسيرا، حيث يكون ماؤه كثيرا»: فإذا كان الماء كثيرًا يتنجس بالتغيّر <b class="k">ولو كان التغيّر يسيرًا</b>.</p>
+<div class="cmp c3"><div class="ch">النجاسة وقعت في الماء</div><div class="ch">الماء القليل</div><div class="ch">الماء الكثير</div><div class="cc k">غيّرته</div><div class="cc">يتنجس</div><div class="cc">يتنجس (ولو كان التغيّر يسيرًا)</div><div class="cc k">لم تغيّره</div><div class="cc">يتنجس بمجرد الملاقاة</div><div class="cc">لا يتنجس بمجرد وقوعها، بل لا بد من التغيّر</div></div>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v17"><span class="h">يَنْجُسُ مَاءٌ مُطْلَقًا فِي قَوْلِ</span><span class="vn">(١٧)</span><span class="h">بِغَائِطِ الْإِنْسَانِ أَوْ بِبَوْلِ</span></p></div>
+<p>ثم ذكر الناظم <b class="k">روايةً في المذهب</b>، وهي <b class="k">رواية منصوصة عن الإمام <span class="sem-name sem-scholar">أحمد</span></b>، و<b class="k">مذهب أكثر المتقدمين</b>: أن <b class="k">بول الإنسان وغائطه</b> إذا وقعا في الماء نجّساه <b class="k">ولو كان الماء كثيرًا</b>، حتى لو لم يتغيّر.</p>
+<ul class="pts"><li>الغائط هنا ليس الغائط مطلقًا، وإنما <b class="k">العذرة المائعة</b> (السائلة).</li><li>وهذا خاص ببول الإنسان وغائطه المائع.</li><li>ما لم تبلغ كثرة الماء حدَّ <b class="k">الماء المستبحر الذي يشق نزحه</b>، كماء البحر والنهر، فهذا لا يتنجس إلا بالتغيّر، ويصعب أن يتغيّر.</li><li>مثال ما تشمله الرواية: 300 أو 500 أو 600 لتر في خزان وقع فيها بول الإنسان: الرواية تقول يتنجس حتى لو لم يتغيّر.</li></ul>
+<div class="warnbox"><span class="lb">تنبيه</span>لم توضع هذه الرواية في التشجير؛ لأن <b class="k">أكثر المتأخرين على خلافها</b>.</div>
+<div class="nazm nazm-ihm"><span class="nz-lab">من الإحمرار — زيادة الشيخ عامر بهجت</span><p class="bayt ihm" id="vR1"><span class="h">قُلْتُ: الْكَثِيرُ قَدْرُ قُلَّتَيْنِ</span><span class="vn">[١]</span><span class="h">وَدُونَهُ الْيَسِيرُ دُونَ مَيْنِ</span></p></div>
+<div class="editbox"><span class="lb">إضافة تحريرية (من إعداد الذكاء الاصطناعي)</span><b class="k">بيت الإحمرار [١] — زيادة الشيخ عامر بهجت، ولم يرد شرحه في الدروس المسجّلة.</b> يحدّد الحدّ الفاصل بين الكثير والقليل: الكثير ما بلغ <b class="k">قلّتين</b>، وما دونهما يسير، و«دون مَيْن» أي بلا كذب ولا شك. وهو موافق لقول الشيخ في الدرس 5: «الماء القليل هو ما دون القلتين».</div>
+<div class="quiz-slot" data-q="q08,q09"></div>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s2">—</span></div><ul><li>المياه ثلاثة: طهور (باقٍ على خلقته)، وطاهر، ونجس؛ والأصل في الماء أنه طهور.</li><li>لا يرفع الحدث ولا يزيل النجاسة إلا الطهور، ويُستثنى فضل المرأة التي خلت به: لا يرفع حدث الرجل (حكم تعبدي)، ويزيل به النجاسة.</li><li>الطاهر: ما غيّره طاهر، والمستعمل في فرض، والقليل الذي غمس فيه القائم من نوم ليل ناقض يدَه.</li><li>القليل ينجس بمجرد الملاقاة، والكثير لا ينجس إلا بالتغيّر ولو يسيرًا.</li><li>رواية بول الآدمي وعذرته المائعة تنجّس الكثير، وأكثر المتأخرين على خلافها.</li></ul></div>
+</section>
+<section class="sec s3" id="s3"><div class="sec-head"><h2>٣· الآنية</h2><div class="sec-sub">الدرسان 6–7 · البيتان 18–19 والإحمرار [٢]</div></div>
+<div class="where"><span class="lb">أين نحن</span>انتقل الناظم من الماء إلى ما يوضع فيه الماء: الآنية.</div>
+<h3 id="s3-a"><span class="ln">الدرس 6</span>الأصل في الآنية</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v18"><span class="h">كُلُّ إِنَاءٍ طَاهِرٍ مُبَاحُ</span><span class="vn">(١٨)</span><span class="h">إِلَّا مِنَ النَّقْدَيْنِ لَكِنْ بَاحُوا</span></p></div>
+<p>الآنية نوعان:</p>
+<div class="rule"><div class="rl"><span class="lb">القاعدة</span>آنية مباحة، وهي الأصل: «كل إناء طاهر مباح».</div><div class="rl ex"><span class="lb">الاستثناء</span>آنية محرّمة: آنية الذهب والفضة، ولهذا ذكرها على صيغة الاستثناء: «إلا من النقدين»، والنقدان هما الذهب والفضة.</div></div>
+<h3 id="s3-b"><span class="ln">الدرس 7</span>استثناء الاستثناء: الضبة اليسيرة من الفضة</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v19"><span class="h">بِحِلِّ ضَبَّةٍ يَسِيرَةٍ مِنَ الْـ</span><span class="vn">(١٩)</span><span class="h">ـفِضَّةِ حَيْثُ غَرَضٌ لَهَا حَصَلْ</span></p></div>
+<p>قرّر الناظم أن آنية الذهب والفضة الأصل فيها التحريم، ثم استثنى فقال: «لكن باحوا»، أي: لكن العلماء أعلنوا وأظهروا استثناءً، وهو <b class="k">الضبة اليسيرة من الفضة لحاجة</b>.</p>
+<div class="defbox"><span class="lb">التعريف</span><b>الضبة:</b> إناء انكسر، فاحتاج صاحبه أن يضع شيئًا يجبر به كسر الإناء ويلحمه، فهذا يسمى ضبة.</div>
+<p>فهل تجوز الضبة؟ تجوز بهذه الشروط:</p>
+<div class="num-list"><div class="num"><span class="n">١</span><div>أن تكون <b>ضبة</b>.</div></div><div class="num"><span class="n">٢</span><div>أن تكون <b>يسيرة</b>: قطعة صغيرة لا كبيرة.</div></div><div class="num"><span class="n">٣</span><div>أن تكون <b>من فضة</b> لا من ذهب.</div></div><div class="num"><span class="n">٤</span><div>أن تكون <b>لحاجة</b> ولأجل الكسر، لا لأجل الزينة، وهذا معنى قوله «حيث غرضٌ لها حصل». فإذا وُضعت للزينة لا تجوز.</div></div></div>
+<div class="nazm nazm-ihm"><span class="nz-lab">من الإحمرار — زيادة الشيخ عامر بهجت</span><p class="bayt ihm" id="vR2"><span class="h">وَالْأَصْلُ فِي آنِيَةِ الْكُفَّارِ</span><span class="vn">[٢]</span><span class="h">طَهَارَةٌ حِلٌّ عَلَى الْمُخْتَارِ</span></p></div>
+<div class="editbox"><span class="lb">إضافة تحريرية (من إعداد الذكاء الاصطناعي)</span><b class="k">بيت الإحمرار [٢] — زيادة الشيخ عامر بهجت، ولم يرد شرحه في الدروس المسجّلة.</b> معناه الظاهر: الأصل في آنية الكفار <b class="k">الطهارة والحِلّ</b> على القول المختار، فتُستعمل ما لم تُعلم نجاستها.</div>
+<div class="quiz-slot" data-q="q10,q11"></div>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s3">—</span></div><ul><li>الأصل في الآنية الطاهرة الإباحة، ويُستثنى آنية الذهب والفضة (النقدين) فتحرم.</li><li>ويُستثنى من التحريم الضبة: يسيرة، من فضة لا ذهب، لحاجة لا لزينة.</li><li>الضبة: ما يُجبر به كسر الإناء ويُلحم.</li></ul></div>
+</section>
+<section class="sec s4" id="s4"><div class="sec-head"><h2>٤· النجاسات</h2><div class="sec-sub">الدرسان 7–8 · الأبيات 20–24 والإحمرار [٣]</div></div>
+<div class="where"><span class="lb">أين نحن</span>بعد المياه والآنية عدّد الناظم الأعيان النجسة، ثم ما يُستثنى منها، ثم قاعدة أن النجس لا يطهر، ثم حكم جلد الميتة.</div>
+<h3 id="s4-a"><span class="ln">الدرس 7</span>ثماني نجاسات</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v20"><span class="h">بَوْلٌ وَغَائِطٌ لِمَا لَا يُؤْكَلُ</span><span class="vn">(٢٠)</span><span class="h">وَالدَّمُ وَالْمَيْتُ وَقَيْءٌ يَحْصُلُ</span></p><p class="bayt" id="v21"><span class="h">مِنْ مِعْدَةٍ وَالْمَذْيُ وَالْوَدْيُ وَمَا</span><span class="vn">(٢١)</span><span class="h">يَفُوقُ قِطًّا خِلْقَةً مُحَرَّمَا</span></p></div>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>بول ما لا يؤكل لحمه</b> من الحيوان، مثل الكلب والخنزير (أجلّكم الله) والذئب والقرد: ما يخرج منها من بول نجس.</div></div><div class="num"><span class="n">٢</span><div><b>غائط ما لا يؤكل لحمه</b>، كالبول تمامًا.</div></div><div class="num"><span class="n">٣</span><div><b>الدم</b> المعروف، لكنه يُعفى عن يسيره.</div></div><div class="num"><span class="n">٤</span><div><b>الميتة</b>: الأصل في كل ميتة أنها نجسة، ويُستثنى منها أشياء تأتي.</div></div><div class="num"><span class="n">٥</span><div><b>القيء</b> الذي يخرج من المعدة: «وقيءٌ يحصل من معدة».</div></div><div class="num"><span class="n">٦</span><div><b>المذي</b>: سائل رقيق يخرج في مبادئ الشهوة.</div></div><div class="num"><span class="n">٧</span><div><b>الودي</b>: سائل قد يخرج عقب البول، فيه شبه بالمني. وليس بالضرورة أن يخرج بعد كل بول.</div></div><div class="num"><span class="n">٨</span><div><b>الحيوان الذي يحرم أكله إذا كان أكبر من الهرة</b> خِلقةً: «وما يفوق قطًّا خلقةً محرّما».</div></div></div>
+<h4>مفهوم المخالفة في البول والغائط</h4>
+<p>صرّح الناظم بأن بول ما لا يؤكل نجس، فنفهم بمفهوم المخالفة (عكس الكلام) أن <b class="k">بول ما يؤكل لحمه طاهر</b>، كالإبل والبقر والغنم، وكذلك غائطه.</p>
+<div class="evid"><div class="ev-r"><span class="lb">الدليل</span>أمر النبي ﷺ العُرَنيين أن يشربوا من أبوال إبل الصدقة.</div><div class="ev-r w"><span class="lb">وجه الدلالة</span>فدلّ على أن بول مأكول اللحم طاهر.</div></div>
+<h4>الدم يُعفى عن يسيره</h4>
+<div class="rule"><div class="rl"><span class="lb">القاعدة</span>الأصل في النجاسات أنه لا يُعفى عن يسيرها.</div><div class="rl ex"><span class="lb">الاستثناء</span>الدم يُعفى عن يسيره. (وقال الشيخ: لعله يأتي هذا التنبيه مرة أخرى.)</div></div>
+<h4>الحيوانات نوعان</h4>
+<div class="cmp c2"><div class="ch">الحيوان</div><div class="ch">حكم بدنه حال الحياة</div><div class="cc k">ما يؤكل لحمه</div><div class="cc">طاهر (أما ميتته فنجسة كما سبق)</div><div class="cc k">لا يؤكل، وأكبر من الهرة خِلقة</div><div class="cc">نجس</div><div class="cc k">لا يؤكل، مثل الهرة أو أصغر منها كالفأر</div><div class="cc">طاهر</div></div>
+<div class="evid"><div class="ev-r"><span class="lb">الدليل</span>قال النبي ﷺ عن الهرة: «إنها ليست بنجس».</div><div class="ev-r w"><span class="lb">وجه الدلالة</span>فيُقاس عليها ما كان أصغر منها، وأما ما كان أكبر منها فيكون نجسًا.</div></div>
+<div class="quiz-slot" data-q="q12,q13"></div>
+<h3 id="s4-b"><span class="ln">الدرس 8</span>التاسعة: الخمر، ثم المستثنيات</h3>
+<p>بدأ الشيخ الدرس بالحثّ على <b class="k">الحفظ المتقن</b>: فالحفظ أساس في بناء طالب العلم، أما من يقتصر على الاستماع فالمعلومات قد تتفلّت منه بسرعة.</p>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v22"><span class="h">وَمَائِعٌ مِنْ مُسْكِرٍ لَا شَعَرُ</span><span class="vn">(٢٢)</span><span class="h">مَيْتٍ وَلَا حُوتٌ جَرَادٌ بَشَرُ</span></p></div>
+<p><b class="k">التاسعة من النجاسات: المائع المسكر</b>، وهو <b class="k">الخمر شرعًا</b>. و<b class="k">المائع</b> إذا قرأته في كتب الفقه فالمراد به <b class="k">السائل</b>. فإذا وقع على الإنسان خمر فإنه يتنجس، ويجب أن يغسله قبل أن يصلي.</p>
+<h4>ما يُستثنى من نجاسة الميتة</h4>
+<p>ذكرنا أن الميتة نجسة، وليس هذا على الإطلاق، بل يُستثنى:</p>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>شعر الميتة</b> ليس بنجس: «لا شعرُ ميتٍ».</div></div><div class="num"><span class="n">٢</span><div><b>حيوان الماء</b> الذي لا يعيش إلا في الماء، كالسمك والحوت ونحوها: ميتته طاهرة. «ولا حوتٌ».</div></div><div class="num"><span class="n">٣</span><div><b>الجراد</b>، وفي حكمه كل ما لا نفس له سائلة: كل حيوان ليس له دم يسيل (يجري) كالذباب.</div></div><div class="num"><span class="n">٤</span><div><b>الإنسان</b>: ميتته طاهرة؛ فالإنسان لا يتنجس بموته. «بشرُ».</div></div></div>
+<div class="evid"><div class="ev-r"><span class="lb">الحديث</span>«أُحلّت لنا ميتتان ودمان: أما الميتتان فالحوت والجراد».</div><div class="ev-r w"><span class="lb">وجه الدلالة</span>و«الحوت» يُقصد به جميع حيوان البحر.</div></div>
+<div class="quiz-slot" data-q="q14"></div>
+<h3 id="s4-c"><span class="ln">الدرس 8</span>النجس لا يطهر إلا الخمر إذا تخلّلت</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v23"><span class="h">وَكُلُّ أَنْجَاسٍ فَلَا تُطَهَّرُ</span><span class="vn">(٢٣)</span><span class="h">إِلَّا تَخَلُّلٌ لِمَا يُخَمَّرُ</span></p></div>
+<p>الأصل في <b class="k">النجاسة العينية</b> أنها <b class="k">لا تطهر</b>: الكلب نفسه لو غسلته مليون مرة لا يصير طاهرًا. نعم، إذا نجّس الكلبُ شيئًا يمكن أن نزيل النجاسة عن ذلك الشيء، لكن <b class="k">النجس بعينه لا يتحول إلى طاهر</b>.</p>
+<div class="rule"><div class="rl"><span class="lb">القاعدة</span>كل الأنجاس لا تطهر بعينها.</div><div class="rl ex"><span class="lb">الاستثناء</span>الخمر إذا بقيت مدة بعد تخمّرها فانقلبت خلًّا وزالت عنها صفة الإسكار، تصير طاهرة: «إلا تخلّلٌ لما يُخمّر».</div></div>
+<h3 id="s4-d"><span class="ln">الدرس 8</span>جلد الميتة المدبوغ</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v24"><span class="h">مَدْبُوغُ جِلْدِ الْمَيْتِ رِجْسٌ فَيَضُرّْ</span><span class="vn">(٢٤)</span><span class="h">وَاعْمِلْهُ فِي الْيَابِسِ إِنْ حَيًّا طَهُرْ</span></p></div>
+<p>الأصل أن النجس لا يُستعمل، فهل جلد الميتة كذلك؟ فيه تفصيل:</p>
+<ul class="pts"><li><b class="k">أولًا — هل يطهر بالدبغ؟</b> جلد الميتة نجس، و<b class="k">المذهب عند الإمام أحمد أنه لا يطهر بالدبغ</b>: «مدبوغ جلد الميت رجسٌ».</li><li><b class="k">ثانيًا — هل يجوز استعماله مع كونه نجسًا؟</b> على حالين:</li></ul>
+<div class="cmp c3"><div class="ch">جلد الميتة المدبوغ</div><div class="ch">هل يطهر بالدبغ؟</div><div class="ch">هل يجوز استعماله؟</div><div class="cc k">من حيوان طاهر في الحياة (الهرة فما دونها خلقةً، ومأكول اللحم كالغنم والإبل والبقر)</div><div class="cc">لا يطهر</div><div class="cc">يجوز في اليابسات فقط: كحفظ الأشياء والمحافظ، لا في السوائل كالماء واللبن والعصير.</div><div class="cc k">من حيوان نجس في الحياة (الكلب والخنزير والذئب والقرد وغير المأكول الأكبر من الهرة)</div><div class="cc">لا يطهر</div><div class="cc">لا يجوز استعماله أصلًا.</div></div>
+<p>وهذا معنى قوله: «واعمِلْه في اليابس إن حيًّا طَهُر»، أي: إن كان طاهرًا في حياته فاستعمله في اليابسات دون المائعات.</p>
+<div class="nazm nazm-ihm"><span class="nz-lab">من الإحمرار — زيادة الشيخ عامر بهجت</span><p class="bayt ihm" id="vR3"><span class="h">فِي يَابِسٍ يُعْفَى يَسِيرٌ مِنْ دَمِ</span><span class="vn">[٣]</span><span class="h">مِنْ طَاهِرِ الْحَيْوَانِ لَا فِي مَطْعَمِ</span></p></div>
+<div class="editbox"><span class="lb">إضافة تحريرية (من إعداد الذكاء الاصطناعي)</span><b class="k">بيت الإحمرار [٣] — زيادة الشيخ عامر بهجت، ولم يرد شرحه في الدروس المسجّلة.</b> يقيّد ما سبق في الدرس 7 من أن الدم يُعفى عن يسيره: فالعفو عن <b class="k">يسير الدم</b> إنما هو إذا كان <b class="k">من حيوان طاهر</b>، وكان <b class="k">في غير مائع وغير مطعوم</b> («في يابس... لا في مطعم»).</div>
+<div class="quiz-slot" data-q="q15,q16"></div>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s4">—</span></div><ul><li>النجاسات تسع: بول وغائط ما لا يؤكل، والدم، والميتة، والقيء، والمذي، والودي، والمحرم الأكبر من الهرة، والمائع المسكر.</li><li>بول وروث مأكول اللحم طاهر لحديث العرنيين، والهرة فما دونها طاهرة لحديث «إنها ليست بنجس».</li><li>يُستثنى من الميتة: الشعر، وحيوان الماء، والجراد وما لا دم له يسيل، والإنسان.</li><li>النجس بعينه لا يطهر إلا الخمر إذا انقلبت خلًّا.</li><li>جلد الميتة لا يطهر بالدبغ، ويُستعمل في اليابس فقط إن كان من حيوان طاهر في الحياة.</li></ul></div>
+</section>
+<section class="sec s5" id="s5"><div class="sec-head"><h2>٥· التطهير</h2><div class="sec-sub">الدرس 9 · الأبيات 25–27</div></div>
+<div class="where"><span class="lb">أين نحن</span>بعد معرفة النجاسات: كيف تُطهَّر؟ أربع طرق.</div>
+<h3 id="s5-a"><span class="ln">الدرس 9</span>أربع طرق لتطهير النجاسة</h3>
+<p>هذا الدرس من شرح النظم الجلي لناظمه الشيخ <span class="sem-name sem-scholar">أنور الفضفري</span>، وفيه أحكام التطهير.</p>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v25"><span class="h">مَا غَارَ فِي أَرْضٍ فَغَسْلَةٌ وَفِي</span><span class="vn">(٢٥)</span><span class="h">كَلْبٍ وَخِنْزِيرٍ لَسَبْعٍ تَقْتَفِي</span></p><p class="bayt" id="v26"><span class="h">بِشَرْطِ تَتْرِيبٍ بِإِحْدَاهَا وَفِي</span><span class="vn">(٢٦)</span><span class="h">بَوْلِ الْغُلَامِ الرَّشُّ بِالْمَاءِ اكْتُفِ</span></p><p class="bayt" id="v27"><span class="h">فِي غَيْرِ هَذِهِ فَسَبْعٌ قُرِّرَتْ</span><span class="vn">(٢٧)</span><span class="h">مِنْ غَيْرِ تَتْرِيبٍ كَذَا قَدْ حُرِّرَتْ</span></p></div>
+<div class="cmp c3"><div class="ch">الطريقة</div><div class="ch">النجاسة</div><div class="ch">من النظم</div><div class="cc k">١· غسلة واحدة</div><div class="cc">النجاسة التي على الأرض</div><div class="cc">«ما غار في أرضٍ فغسلةٌ»</div><div class="cc k">٢· سبع غسلات إحداها بالتراب</div><div class="cc">نجاسة الكلب والخنزير</div><div class="cc">«وفي كلب وخنزير لسبعٍ تقتفي، بشرط تتريب بإحداها»</div><div class="cc k">٣· الرش بالماء</div><div class="cc">بول الغلام الذي لم يأكل الطعام</div><div class="cc">«وفي بول الغلام الرشُّ بالماء اكتُفِ»</div><div class="cc k">٤· سبع غسلات بلا تراب</div><div class="cc">سائر النجاسات</div><div class="cc">«في غير هذه فسبعٌ قُرّرت من غير تتريب»</div></div>
+<h4>الطريقة الأولى: غسلة واحدة</h4>
+<p>ومقصوده بقوله «ما غار في الأرض» ما كان على الأرض. وأصل مادة «غار» تُطلق على ما انخفض، لكن المراد هنا ما كان منخفضًا على الأرض.</p>
+<h4>الطريقة الثانية: سبع غسلات مع التراب</h4>
+<p><b class="k">التتريب</b> استعمال التراب. وبيّن الناظم أنه يكون في <b class="k">إحدى</b> الغسلات، و<b class="k">لا يُشترط أن يكون في الأولى ولا في الثانية</b>. أما الكلب فقد جاء ذكره في الحديث، وأما الخنزير فثبت <b class="k">بالقياس على الكلب</b>.</p>
+<h4>الطريقة الثالثة: الرش</h4>
+<p><b class="k">الغسل</b>: إذا وقعت النجاسة على الثوب فغسلها يكون بوضع الماء ثم العصر ونحو ذلك. أما <b class="k">الرش</b> فيكفي أن ترشّ الماء عليه رشًّا. والاكتفاء بالرش إنما يكون في نجاسة <b class="k">بول الغلام الذي لم يأكل الطعام</b>، والمقصود: لم يأكل الطعام <b class="k">بشهوة</b> (لم يشتهِه)، ويقتصر في غذائه الأساس على لبن أمه.</p>
+<h4>الطريقة الرابعة: سبع غسلات بلا تراب</h4>
+<p>ما عدا ما سبق (النجاسة على الأرض، ونجاسة الكلب والخنزير، وبول الغلام): مثاله وقع على الثوب دم أو بول، فلا بد فيه من <b class="k">سبع غسلات بالماء</b>، ولا يُشترط فيها التراب. «قُرّرت» أي قرّرها أهل العلم من الحنابلة رحمهم الله، و«كذا قد حُرّرت» أي حُرّرت هذه المسألة وضُبطت عند علماء المذهب.</p>
+<div class="warnbox"><span class="lb">تنبيه</span>هذه المسألة مما اختلف فيه العلماء رحمهم الله، فبعضهم يشترط سبع غسلات، وهو مذهب الإمام <span class="sem-name sem-scholar">أحمد</span> رحمه الله، ولهم في ذلك أدلة ليس هذا محل بسطها.</div>
+<div class="quiz-slot" data-q="q17,q18"></div>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s5">—</span></div><ul><li>غسلة واحدة للنجاسة على الأرض.</li><li>سبع غسلات إحداها بالتراب (في أيّ غسلة) لنجاسة الكلب (بالحديث) والخنزير (بالقياس).</li><li>الرش لبول الغلام الذي لم يأكل الطعام بشهوة.</li><li>سبع غسلات بلا تراب لسائر النجاسات في المذهب.</li></ul></div>
+</section>
+<section class="sec s6" id="s6"><div class="sec-head"><h2>٦· آداب قضاء الحاجة</h2><div class="sec-sub">الدروس 10–12 · الأبيات 28–34</div></div>
+<div class="where"><span class="lb">أين نحن</span>فصل في آداب قضاء الحاجة: فيه سنن، ومكروهات، ومحرّمات.</div>
+<h3 id="s6-a"><span class="ln">الدرس 10</span>سنن قضاء الحاجة</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v28"><span class="h">تَسْمِيَةٌ تَعَوُّذٌ بِمَا عُهِدْ</span><span class="vn">(٢٨)</span><span class="h">تَقْدِيمُكَ الْيُسْرَى دُخُولًا وَابْتَعِدْ</span></p><p class="bayt" id="v29"><span class="h">كَذَا انْتَعِلْ وَقَدِّمِ الْيُمْنَى لَدَى الْـ</span><span class="vn">(٢٩)</span><span class="h">ـخُرُوجِ وَاسْتَغْفِرْ بِحَمْدِ اللهِ جَلّْ</span></p></div>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>التسمية والتعوّذ عند الدخول</b> «بما عُهد»، أي بما عُهد قوله في هذا المقام عن النبي ﷺ: «بسم الله، أعوذ بالله من الخبث والخبائث».</div></div><div class="num"><span class="n">٢</span><div><b>تقديم الرجل اليسرى عند الدخول</b>: «تقديمك اليسرى دخولًا».</div></div><div class="num"><span class="n">٣</span><div><b>الابتعاد في الفضاء</b> (في صحراء أو خلاء) عن الناس: «وابتعد».</div></div><div class="num"><span class="n">٤</span><div><b>الانتعال</b>: أن يلبس في قدمه نعلًا (ما يسمى شبشب أو نعل).</div></div><div class="num"><span class="n">٥</span><div><b>تقديم اليمنى عند الخروج</b>.</div></div><div class="num"><span class="n">٦</span><div><b>الاستغفار والحمد عند الخروج</b>: «غفرانك»، و«الحمد لله الذي أذهب عني الأذى وعافاني».</div></div></div>
+<h4>علل السنن</h4>
+<ul class="pts"><li><b class="k">الابتعاد</b> لأمرين: أنه أستر لعورته (وستر العورة واجب، لكن الابتعاد مستحب)، وأن فيه بُعدًا عن إيذاء الناس بالرائحة والصوت ونحوه. وقد جاء في الحديث أنه ﷺ «كان إذا ذهب المذهب أبعد».</li><li><b class="k">الانتعال</b> أفضل من جهة المحافظة على النظافة والطهارة، وجاء فيه حديث في إسناده مقال.</li><li><b class="k">تقديم اليمنى خروجًا</b>؛ لأن اليمنى تُقدَّم إلى الأشياء المكرّمة، واليسرى إلى خلاف ذلك.</li></ul>
+<h4>ذكر الخروج</h4>
+<p>«واستغفرْ بحمد الله جلّ»: الاستغفار هو قول «غفرانك»، و«بحمد الله جلّ» هو قول «الحمد لله الذي أذهب عني الأذى وعافاني».</p>
+<div class="cmp c2"><div class="ch">الذكر</div><div class="ch">درجته</div><div class="cc k">«غفرانك»</div><div class="cc">ثابت في الأحاديث.</div><div class="cc k">«الحمد لله الذي أذهب عني الأذى وعافاني»</div><div class="cc">حديثه فيه ضعف، لكن العلماء يتسهّلون في الضعيف في مثل هذا من الأدعية والأذكار، فلا حرج أن يقوله.</div></div>
+<p>وقد قال الشيخ <span class="sem-name sem-scholar">عبد الرحمن بن قاسم</span> لما ذكر هذا الدعاء: ولا خلاف في مشروعية مثل هذه الأدعية.</p>
+<div class="quiz-slot" data-q="q19"></div>
+<h4>المكروه الأول والمحرّم الأول</h4>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v30"><span class="h">وَيُكْرَهُ اسْتِصْحَابُ شَيْءٍ مُحْتَرَمْ</span><span class="vn">(٣٠)</span><span class="h">كَالذِّكْرِ غَيْرَ مُصْحَفٍ فَذَا حَرُمْ</span></p></div>
+<div class="cmp c2"><div class="ch">يُكره</div><div class="ch">يحرم</div><div class="cc">دخول الخلاء بما فيه ذكر لله تعالى أو شيء محترم، ككتاب أو كُتيّب فيه أذكار. <b>إلا إذا وُجدت حاجة فتسقط الكراهة.</b></div><div class="cc">دخول الخلاء بالمصحف؛ لأن تعظيم المصحف متعيّن وواجب، ولا يجوز إدخاله الخلاء: «غيرَ مصحفٍ فذا حَرُم».</div></div>
+<p>قال الشيخ <span class="sem-name sem-scholar">علاء الدين المرداوي</span> في «الإنصاف»: ولا يُشكّ في تحريمه — يعني دخول الخلاء بالمصحف — <b class="k">ولا يشك في تحريمه عاقل</b>. فينبغي للإنسان أن يعظّم المصحف.</p>
+<div class="quiz-slot" data-q="q20"></div>
+<h3 id="s6-b"><span class="ln">الدرس 11</span>بقية المكروهات، واستقبال القبلة</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v31"><span class="h">كَذَا كَلَامٌ وَاشْتِغَالُ الْيُمْنَى</span><span class="vn">(٣١)</span><span class="h">مَسًّا وَتَطْهِيرًا كَذَا أَنْ يُعْنَى</span></p><p class="bayt" id="v32"><span class="h">بِالْبَوْلِ فِي شَقٍّ وَنَحْوِهِ وَفِي</span><span class="vn">(٣٢)</span><span class="h">نَحْوِ إِنَاءٍ دُونَ حَاجَةٍ تَفِي</span></p></div>
+<div class="num-list"><div class="num"><span class="n">٢</span><div><b>الكلام</b> أثناء قضاء الحاجة، لما ورد في الخبر.</div></div><div class="num"><span class="n">٣</span><div><b>مسّ الفرج باليمين</b> حال قضاء الحاجة.</div></div><div class="num"><span class="n">٤</span><div><b>التطهير باليمين</b>: تطهير الذكر باليد اليمنى.</div></div><div class="num"><span class="n">٥</span><div><b>البول في شَقّ ونحوه</b>: كحفرة في الصحراء، فيكره أن يعمد إليها، وإنما يقضي حاجته في مكان رِخو غيرها؛ خشية أن تكون فيها حيوانات أو دواب.</div></div><div class="num"><span class="n">٦</span><div><b>البول في إناء ونحوه من غير حاجة</b>؛ فإذا وُجدت الحاجة فلا كراهة.</div></div></div>
+<p>سؤال: كيف يكون التطهير باليمين، أليس يستلزم المسّ؟ الجواب: لا؛ قد يُمسك الإنسان <b class="k">الحجر بيمينه</b> فلا يمسّ الذكر باليمين، لكنه يستعمله في مسح الذكر. فإن استطاع أن يستنجي من غير استعمال اليمنى فهذا المطلوب، وإن لم يستطع فإن <b class="k">الحاجة ترفع الكراهة</b> في مثل هذا.</p>
+<h4>المحرّم الثاني: استقبال القبلة واستدبارها</h4>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v33"><span class="h">وَيَحْرُمُ اسْتِدْبَارٌ اسْتِقْبَالُ</span><span class="vn">(٣٣)</span><span class="h">لِقِبْلَةٍ إِلَّا إِذَا يُحَالُ</span></p></div>
+<p>لا يجوز شرعًا لمن أراد قضاء حاجته أن يتجه <b class="k">إلى القبلة</b>، ولا <b class="k">عكس اتجاهها</b>؛ فيبقى أن يتجه يمينًا أو يسارًا عن القبلة، وقد جاء النهي عن ذلك في الحديث. «إلا إذا يُحال بحائل»: إذا كان هناك حائل يحول بينه وبين القبلة فلا يحرم.</p>
+<div class="rule"><div class="rl"><span class="lb">القاعدة</span>يحرم استقبال القبلة واستدبارها عند قضاء الحاجة.</div><div class="rl ex"><span class="lb">الاستثناء</span>إذا وُجد حائل قريب بينه وبين القبلة: كالبنيان ودورات المياه داخل البيوت، أو في الصحراء صخرة قريبة أو سيارة قريبة يستقبلها فتحول بينه وبين القبلة.</div></div>
+<div class="evid"><div class="ev-r"><span class="lb">الدليل على الجواز في البنيان</span>فعل النبي ﷺ: قضى حاجته في البنيان مستدبرَ الكعبة.</div><div class="ev-r w"><span class="lb">وجه الدلالة</span>فدلّ على أن البنيان حائل يرفع التحريم.</div></div>
+<div class="warnbox"><span class="lb">تنبيه</span>هذه المسألة <b class="k">من رؤوس المسائل الخلافية</b>، أي مما اختلف فيه العلماء رحمهم الله اختلافًا مشهورًا.</div>
+<div class="quiz-slot" data-q="q21,q22"></div>
+<h3 id="s6-c"><span class="ln">الدرس 12</span>بقية المحرّمات</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v34"><span class="h">بِحَائِلٍ وَتَحْتَ مُثْمِرٍ طُرُقْ</span><span class="vn">(٣٤)</span><span class="h">أَوْ مُتَحَدَّثٍ وَظِلٍّ يُرْتَفَقْ</span></p></div>
+<div class="num-list"><div class="num"><span class="n">٣</span><div><b>البول تحت شجرة مثمرة</b>: «وتحتَ مُثمرٍ».</div></div><div class="num"><span class="n">٤</span><div><b>البول في الطريق</b>: «طُرُقْ».</div></div><div class="num"><span class="n">٥</span><div><b>البول في مكان يجلس فيه الناس ويتحدثون</b>: «أو مُتحدَّثٍ».</div></div><div class="num"><span class="n">٦</span><div><b>البول في الظل النافع</b> الذي ينتفع الناس به ويجلسون فيه: «وظلٍّ يُرتفق».</div></div></div>
+<div class="corrbox"><span class="lb">تصحيح</span>«مُتَحَدَّث» بفتح الدال (مكان جلوس الناس للحديث)، لا بكسرها كما وقع في النسخة التي قرأها الشيخ. والنسخة المعتمدة هنا مضبوطة بالفتح.</div>
+<p>وقد جاء ذلك في الأحاديث عن النبي ﷺ؛ <b class="k">لما في ذلك من أذية للناس</b>.</p>
+<div class="quiz-slot" data-q="q23"></div>
+<div class="cmp c3"><div class="ch">السنن</div><div class="ch">المكروهات</div><div class="ch">المحرّمات</div><div class="cc">التسمية والتعوّذ<br>تقديم اليسرى دخولًا<br>الابتعاد في الفضاء<br>الانتعال<br>تقديم اليمنى خروجًا<br>غفرانك والحمد عند الخروج</div><div class="cc">استصحاب ما فيه ذكر الله<br>الكلام<br>مسّ الفرج باليمين<br>التطهير باليمين<br>البول في شَقّ ونحوه<br>البول في إناء بلا حاجة</div><div class="cc">دخول الخلاء بمصحف<br>استقبال القبلة واستدبارها بلا حائل<br>تحت شجرة مثمرة<br>في الطريق<br>في متحدَّث الناس<br>في الظل النافع</div></div>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s6">—</span></div><ul><li>للدخول: التسمية والتعوّذ وتقديم اليسرى، وللخروج: تقديم اليمنى و«غفرانك» والحمد.</li><li>يُكره ما فيه ذكر الله إلا لحاجة، ويحرم المصحف.</li><li>يُكره الكلام، واستعمال اليمين مسًّا وتطهيرًا، والبول في شق، وفي إناء بلا حاجة؛ والحاجة ترفع الكراهة.</li><li>يحرم استقبال القبلة واستدبارها إلا بحائل قريب كالبنيان.</li><li>ويحرم البول تحت مثمر، وفي الطريق، والمتحدَّث، والظل النافع؛ لأذية الناس.</li></ul></div>
+</section>
+<section class="sec s7" id="s7"><div class="sec-head"><h2>٧· الاستجمار</h2><div class="sec-sub">الدرسان 12–13 · الأبيات 35–37 والإحمرار [٤]</div></div>
+<div class="where"><span class="lb">أين نحن</span>بعد آداب قضاء الحاجة: كيف يُزال الخارج من السبيل بغير الماء؟ شروط المستجمَر به، ثم عدد المسحات.</div>
+<h3 id="s7-a"><span class="ln">الدرس 12</span>شروط المستجمَر به</h3>
+<div class="defbox"><span class="lb">التعريف</span><b>المستجمَر به:</b> الحجر أو المناديل أو الخِرَق التي تُستعمل في مسح الخارج من السبيل؛ كأن يبول الإنسان فيبقى بول على رأس الذكر فيمسحه بمنديل أو خرقة أو حجر.</div>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v35"><span class="h">وَكَوْنُ مَا اسْتَجْمَرْتَ مِنْهُ طَاهِرَا</span><span class="vn">(٣٥)</span><span class="h">مُنَقِّيًا شَرْطًا يُرَى بِلَا مِرَا</span></p></div>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>أن يكون طاهرًا</b>: فلا يصح استعمال شيء نجس في إزالة الخارج من السبيل.</div></div><div class="num"><span class="n">٢</span><div><b>أن يكون منقيًا</b>: يزيل الخارج حتى يبقى أثر لا يزيله إلا الماء، وهذا الأثر معفوّ عنه. فلا يجوز الاستجمار بالشيء الأملس الذي لا ينقي المحل، كالزجاج الأملس.</div></div><div class="num"><span class="n">٣</span><div><b>أن يكون غير منهيّ عنه</b>: فما جاء النهي عنه لا يُجزئ ولا يزيل حكم النجاسة (البيت 36).</div></div></div>
+<p>وقوله «شرطًا يُرى بلا مِرا» يعني: كونه طاهرًا منقيًا <b class="k">شرطٌ من الشروط، وليس أمرًا مستحبًّا فقط</b>؛ و«بلا مِرا» أي بغير مراء ولا جدال؛ فلا تمارِ ولا تجادل فيه، لأنه أمر ثبت الدليل والبرهان عليه.</p>
+<div class="nazm nazm-ihm"><span class="nz-lab">من الإحمرار — زيادة الشيخ عامر بهجت</span><p class="bayt ihm" id="vR4"><span class="h">وَلَمْ يُجَاوِزْ خَارِجٌ مَحَلَّهُ</span><span class="vn">[٤]</span><span class="h">وَمَا يُجَاوِزْ أَوْجِبَنَّ غَسْلَهُ</span></p></div>
+<div class="editbox"><span class="lb">إضافة تحريرية (من إعداد الذكاء الاصطناعي)</span><b class="k">بيت الإحمرار [٤] — زيادة الشيخ عامر بهجت، ولم يرد شرحه في الدروس المسجّلة.</b> يضيف شرطًا: ألّا يتجاوز الخارجُ محلَّه المعتاد، فإن تجاوزه وجب غسل ما جاوز (بالماء)، ولا يكفي فيه الاستجمار.</div>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v36"><span class="h">لَا يُجْزِئُ الرَّوْثُ وَلَا الْعِظَامُ</span><span class="vn">(٣٦)</span><span class="h">وَلَا مُعَظَّمٌ وَلَا طَعَامُ</span></p></div>
+<div class="cmp c2"><div class="ch">لا يُجزئ الاستجمار به</div><div class="ch">تفصيله</div><div class="cc k">الروث</div><div class="cc">فضلات الحيوان: لا يصح سواء كان من حيوان يؤكل لحمه أو لا يؤكل.</div><div class="cc k">العظام</div><div class="cc">عظم الميتة نجس، وعظم الدابة المذكّاة ليس بنجس، لكن لا يصح الاستجمار بها كلها.</div><div class="cc k">المعظَّم</div><div class="cc">الشيء المحترم، كورقة فيها ذكر لله عز وجل أو علوم نافعة.</div><div class="cc k">الطعام</div><div class="cc">لما له من الحرمة والكرامة.</div></div>
+<p>إشكال: اشترطنا أن يكون المستجمر به طاهرًا، والروث ليس بطاهر، فلماذا ذُكر؟ الجواب: الروث إذا كان من حيوان مأكول اللحم فهو <b class="k">طاهر</b> كما سبق، ومع ذلك <b class="k">لا يصح الاستجمار به</b>؛ لأنه <b class="k">جاء النهي عن الروث والعظام</b>.</p>
+<div class="quiz-slot" data-q="q24,q25"></div>
+<h3 id="s7-b"><span class="ln">الدرس 13</span>عدد المسحات</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v37"><span class="h">وَاشْتُرِطَ الثَّلَاثُ مِنْ مَرَّاتِ</span><span class="vn">(٣٧)</span><span class="h">وَسُنَّ أَنْ يُوتَرَ بِالْمَسَحَاتِ</span></p></div>
+<div class="chain"><div class="st"><b>٣ مسحات</b><br>مشترطة، ويحصل بها الإنقاء</div><div class="arw">←</div><div class="st"><b>لم تُنقِ الثلاث؟</b><br>يجب أن يزيد رابعة</div><div class="arw">←</div><div class="st"><b>أنقت الرابعة؟</b><br>يُستحب أن يزيد خامسة، ليقطع على وتر</div></div>
+<p><b class="k">الإنقاء</b> في الاستجمار (المسح بالأحجار أو المناديل أو الخرق): أن تزيل الأثر كاملًا، إلا الأثر الذي لا يمكن إزالته إلا بالماء فهو معفو عنه؛ ولهذا يقول الفقهاء: «هو أن يبقى أثر لا يزيله إلا الماء».</p>
+<p>وهذا معنى «وسُنّ أن يُوتر بالمسحات»: أن تكون المسحات <b class="k">وترًا</b> (عكس الشفع)، أي بالتعبير الرياضي <b class="k">عددًا فرديًّا</b>: ثلاثًا أو خمسًا أو سبعًا. فإذا حصل الإنقاء بست استُحب أن يزيد سابعة، وهكذا.</p>
+<div class="keypt">سؤال: والواحدة؟ <b class="k">الواحدة لا يحصل بها الإجزاء</b> وإن كانت وترًا؛ لأن أقل شيء ثلاث مرات.</div>
+<div class="quiz-slot" data-q="q26"></div>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s7">—</span></div><ul><li>المستجمَر به: حجر أو منديل أو خرقة يُمسح بها الخارج من السبيل.</li><li>شروطه: طاهر، منقٍ (يبقى أثر لا يزيله إلا الماء)، غير منهي عنه — شرط لا استحباب.</li><li>لا يجزئ: الروث (ولو طاهرًا)، والعظام، والمعظَّم، والطعام.</li><li>أقل المسحات ثلاث، فإن لم تُنقِ زاد وجوبًا، ويُسنّ القطع على وتر.</li></ul></div>
+</section>
+<section class="sec s8" id="s8"><div class="sec-head"><h2>٨· الوضوء: تعريفه وشروطه وفروضه وسننه</h2><div class="sec-sub">الدروس 13–17 · الأبيات 38–49</div></div>
+<div class="where"><span class="lb">أين نحن</span>انتقل الناظم إلى أحكام الوضوء: تعريفه، ثم شروطه، ثم فروضه وواجبه، ثم سننه.</div>
+<h3 id="s8-a"><span class="ln">الدرس 13</span>تعريف الوضوء، والفرق بين الشرط والفرض والسنة</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v38"><span class="h">وَحَدُّهُ اسْتِعْمَالُ مَاءٍ قَدْ طَهُرْ</span><span class="vn">(٣٨)</span><span class="h">بِنِيَّةٍ فِي كُلِّ عُضْوٍ قَدْ شُهِرْ</span></p><p class="bayt" id="v39"><span class="h">فِي آيَةِ الْوُضُوءِ عَلَى مَا بَيَّنُوا</span><span class="vn">(٣٩)</span><span class="h">لَهُ شُرُوطٌ وَفُرُوضٌ سُنَنُ</span></p></div>
+<p>«وحدُّه»: <b class="k">الحدّ هو التعريف</b>؛ فإذا قرأت في كتب أهل العلم «وحدُّه» فالمعنى: وتعريفه.</p>
+<div class="defbox"><span class="lb">التعريف</span><b>الوضوء:</b> استعمال ماء طهور بنية في أعضاء الوضوء الأربعة.</div>
+<p><b class="k">أعضاء الوضوء الأربعة</b> أشار إليها بقوله «في كل عضو قد شُهر في آية الوضوء»، وهي التي ذُكرت في آية الوضوء واشتهرت بها: <b class="k">الوجه، واليدان، والرأس، والرجلان</b>.</p>
+<p>ثم قال: «له شروط وفروض سنن»، أي سيبيّن في هذا الباب شروط الوضوء، ثم فروضه، ثم سننه:</p>
+<div class="cmp c3"><div class="ch">الشروط</div><div class="ch">الفروض</div><div class="ch">السنن</div><div class="cc">أمور تتوقف صحة الوضوء على وجودها: إذا انعدمت لم يصح، وإذا وُجدت لا يلزم أن يصح. مثاله: كون الماء طهورًا.</div><div class="cc">الأجزاء التي يتكوّن منها الوضوء: غسل الوجه واليدين والرجلين… إلى آخره.</div><div class="cc">أمور مستحبة مرغّب فيها: يُثاب فاعلها، ولا يأثم تاركها، ولا يبطل الوضوء بتركها.</div></div>
+<div class="quiz-slot" data-q="q27"></div>
+<h3 id="s8-b"><span class="ln">الدرس 14</span>شروط الوضوء الثمانية</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v40"><span class="h">شُرُوطُهُ الْإِسْلَامُ ثُمَّ الْعَقْلُ</span><span class="vn">(٤٠)</span><span class="h">طَهَارَةُ الْمَاءِ كَذَاكَ الْحِلُّ</span></p><p class="bayt" id="v41"><span class="h">وَعَدَمُ الْمَانِعِ فِي الْأَعْضَاءِ</span><span class="vn">(٤١)</span><span class="h">كَذَا فَرَاغُهُ مِنِ اسْتِنْجَاءِ</span></p><p class="bayt" id="v42"><span class="h">وَنِيَّةٌ ثُمَّ لِدَائِمِ الْحَدَثْ</span><span class="vn">(٤٢)</span><span class="h">دُخُولُ وَقْتِ فَرْضِهِ شَرْطٌ حَدَثْ</span></p></div>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>الإسلام</b>: لا يصح الوضوء من الكافر؛ لأن نيته باطلة، ولأن العمل لا يُقبل إلا من المسلم؛ فالإسلام شرط لقبول جميع الأعمال.</div></div><div class="num"><span class="n">٢</span><div><b>العقل</b>: المجنون لا تصح منه العبادات، لا الوضوء ولا غيره.</div></div><div class="num"><span class="n">٣</span><div><b>طهورية الماء</b>: أن يكون الماء طهورًا؛ فخرج الطاهر والنجس.</div></div><div class="num"><span class="n">٤</span><div><b>إباحة الماء</b>: «كذاك الحِلّ».</div></div><div class="num"><span class="n">٥</span><div><b>عدم المانع</b>: عدم ما يمنع وصول الماء إلى البشرة.</div></div><div class="num"><span class="n">٦</span><div><b>الفراغ من الاستنجاء أو الاستجمار</b>.</div></div><div class="num"><span class="n">٧</span><div><b>النية</b>.</div></div><div class="num"><span class="n">٨</span><div><b>دخول الوقت لدائم الحدث</b>.</div></div></div>
+<h4>«طهارة الماء» يعني طهوريته</h4>
+<p>مراد الناظم بـ«طهارة الماء» <b class="k">كونه طهورًا لا كونه طاهرًا</b>؛ فكون الماء طاهرًا ليس شرطًا لصحة الوضوء، بل إن الوضوء لا يصح بالماء الطاهر، وإنما يصح بالطهور فقط. ويبيّن ذلك كلامُ الناظم في أول الأبواب عن أقسام المياه.</p>
+<p>والماء الطاهر طاهر في نفسه غير مطهِّر لغيره: لا يجوز استعماله في الغسل أو الوضوء، لكن يجوز شربه، ولا يتنجس به الثوب لو وقع عليه. أما النجس فإنه ينجّس، ولا يصح الوضوء به.</p>
+<h4>إباحة الماء بمثال</h4>
+<p>كيف يكون الماء غير مباح؟ مثل أن يسرق ماءً من غيره، أو يأخذه بغير إذنه: دخل البقالة فأخذ قارورة ماء وهرب ثم توضأ بها، فالوضوء <b class="k">غير صحيح</b>؛ لأنه يُشترط أن يكون الماء مباحًا.</p>
+<h4>عدم المانع بأمثلة</h4>
+<p>أحيانًا يكون على أظفار المرأة <b class="k">مناكير</b>، أو على جلد الإنسان <b class="k">لصق</b> أو <b class="k">دهان</b> أو <b class="k">بويا</b>، أو شيء مما يمنع وصول الماء إلى البشرة، فلا يصح الوضوء مع وجود هذه الموانع.</p>
+<div class="quiz-slot" data-q="q28"></div>
+<h4>الفراغ من الاستنجاء: ما المقصود؟</h4>
+<div class="cmp c2"><div class="ch">ليس المقصود</div><div class="ch">المقصود</div><div class="cc">أن يذهب الإنسان قبل كل وضوء إلى دورة المياه ليستنجي.</div><div class="cc">أن من قضى حاجته لا يجوز له أن يخرج من مكان قضاء الحاجة ويتوضأ مباشرة قبل أن يستنجي أو يستجمر؛ فلو قضى الحاجة ولم يمسح المكان ولم يغسله ثم توضأ فوضوؤه غير صحيح. وهذا يتكرر مع كل خارج من السبيلين، لا مع كل وضوء.</div></div>
+<h4>النية بمثال</h4>
+<p>قال ﷺ: «إنما الأعمال بالنيات». مثال الوضوء بلا نية: استيقظ من النوم فذهب مباشرة إلى المغسلة، فغسل يديه ووجهه <b class="k">لتنشيط نفسه وتنظيف وجهه</b>، لا لأجل الوضوء ولا الصلاة، ثم تسوّك بالمعجون فتمضمض، واستنشق لينظف أنفه، ولم يضع في باله أصلًا أنه يريد الوضوء ولا الصلاة؛ فوضوؤه <b class="k">غير صحيح</b> لعدم النية.</p>
+<h4>دخول الوقت لدائم الحدث</h4>
+<p>«ثم لدائم الحدث دخول وقت فرضه شرطٌ حدث»: أي هناك <b class="k">شرط حدث ووُجد</b> فقط للشخص الذي حدثه دائم، وهو <b class="k">دخول وقت فرضه</b>.</p>
+<ul class="pts"><li><b class="k">أمثلة دائم الحدث:</b> المبتلى بسلس البول (بوله مستمر الخروج في جميع الأوقات ولا يملك حبسه)، والمستحاضة (الدم مستمر عندها)، ومن به سلس ريح، ومن به جرح ينزف لا يرقأ — والدم الكثير إذا خرج من البدن ينقض الوضوء على المذهب.</li><li><b class="k">حكمه:</b> يجب عليه أن يتوضأ لكل وقت صلاة، فلا يصح أن يتوضأ للظهر إلا بعد دخول وقت الظهر، ولا للمغرب إلا بعد دخول وقت المغرب.</li><li><b class="k">ثم</b> يصلي بقية الوقت، ولا يضره ما خرج منه بعد ذلك من غير إرادة.</li></ul>
+<div class="quiz-slot" data-q="q29,q30"></div>
+<h3 id="s8-c"><span class="ln">الدرس 15</span>فروض الوضوء، وواجبه</h3>
+<p>بدأ الشيخ هذا الدرس بتحية الطلاب على الجدّ والاجتهاد والمواصلة في حفظ المتن والتفقّه في الدين، وذكّر بقول النبي ﷺ: «من يرد الله به خيرًا يفقهه في الدين»، وحذّر من أن يتطرق إليهم الملل والكسل، واستشهد بأبيات منها: «لا تحسبنّ المجد تمرًا أنت آكله، لن تبلغ المجد حتى تلعق الصَّبِرا». فالدرس خمس دقائق إلى سبع في اليوم، تسمعه وتحفظ ثلاثة أبيات، و«عند الصباح يحمد القوم السُّرى».</p>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v43"><span class="h">فُرُوضُهُ الْأَغْسَالُ وَالْمَسْحُ مَعَ الْـ</span><span class="vn">(٤٣)</span><span class="h">ـوِلَاءِ وَالتَّرْتِيبِ تُحْسِنِ الْعَمَلْ</span></p><p class="bayt" id="v44"><span class="h">وَاجِبُهُ تَسْمِيَةٌ فِي أَوَّلِ</span><span class="vn">(٤٤)</span><span class="h">أَيْ: غَسْلِ كَفَّيْهِ عَلَى الْقَوْلِ الْجَلِيّْ</span></p><p class="bayt" id="v45"><span class="h">وَالْفَمُ وَالْأَنْفُ لَدَيْهِمْ دَخَلَا</span><span class="vn">(٤٥)</span><span class="h">فِي الْوَجْهِ، ثُمَّ الْأُذْنَ فِي الرَّأْسِ اجْعَلَا</span></p></div>
+<p>ذكر الناظم في هذه الأبيات <b class="k">ما يجب في الوضوء</b>، وهو نوعان:</p>
+<div class="cmp c2"><div class="ch">الفروض</div><div class="ch">الواجبات</div><div class="cc">لا تسقط سهوًا ولا عمدًا.</div><div class="cc">تسقط في حال السهو، لكنها لا تسقط في حال العمد. (وفي الوضوء: التسمية)</div></div>
+<h4>الفروض الستة</h4>
+<p>«فروضه الأغسال»: كلمة <b class="k">الأغسال</b> يدخل تحتها ثلاثة فروض (غسل الوجه، وغسل اليدين مع المرفقين، وغسل الرجلين)، و«<b class="k">والمسح</b>» يدخل فيه مسح الرأس؛ فهذه أربعة، ثم «<b class="k">مع الولاء والترتيب</b>» فتمّت ستة. و«تُحسنِ العمل» أي إذا فعلت هذه الفروض فأنت محسن للعمل.</p>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>غسل الوجه</b>: قال تعالى <span class="aya sem-aya">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ﴾</span>. والوجه ما تحصل به المواجهة: طولًا من منابت شعر الرأس من الأعلى إلى الأسفل، حتى يقول الفقهاء: لو كان له لحية غسل ظاهرها ولو كانت مسترسلة؛ وعرضًا من الأذن إلى الأذن.</div></div><div class="num"><span class="n">٢</span><div><b>غسل اليدين مع المرفقين</b>: من أطراف الأصابع إلى المرفقين، والمرفق داخل لا بد من غسله.</div></div><div class="num"><span class="n">٣</span><div><b>مسح الرأس</b>: مسح جميع الرأس.</div></div><div class="num"><span class="n">٤</span><div><b>غسل الرجلين مع الكعبين</b>.</div></div><div class="num"><span class="n">٥</span><div><b>الموالاة</b>: أن يحصل التوالي بين أعضاء الوضوء، فلا يؤخّر بعضها عن بعض.</div></div><div class="num"><span class="n">٦</span><div><b>الترتيب</b>: غسل الوجه، ثم اليدين من أطراف الأصابع إلى المرفقين، ثم مسح الرأس، ثم غسل الرجلين.</div></div></div>
+<div class="corrbox"><span class="lb">تصحيح</span>المِرفق هو الذي يعتمد عليه الإنسان، ويسمّيه بعض الناس «كوعًا»، لكنه <b class="k">في اللغة لا يسمى كوعًا</b>.</div>
+<h4>ضابط الموالاة</h4>
+<p>مثال انقطاعها: يغسل وجهه ثم ينشغل بشيء ويرجع بعد خمس دقائق فيغسل يديه؛ هنا انقطع التوالي بين الأعضاء.</p>
+<div class="keypt"><b class="k">ضابط الموالاة في المذهب:</b> ألّا يؤخّر غسل العضو حتى ينشف الذي قبله. فلو أخّر غسل اليدين حتى جفّ الماء الذي على الوجه، لزمه أن يعيد الوضوء من أوله.</div>
+<p>وفي <b class="k">الترتيب</b>: لا يقدّم فيقول: سأمسح رأسي أولًا، أو أغسل رجليّ أولًا. فلو بدأ بالرجلين لا يصح، بل لا بد أن يرتّب.</p>
+<div class="quiz-slot" data-q="q31,q32"></div>
+<h4>الواجب: التسمية</h4>
+<p>الواجب في الوضوء <b class="k">التسمية في أوله</b>، أي <b class="k">قبل أول الواجبات</b>:</p>
+<div class="rule"><div class="rl"><span class="lb">القاعدة</span>يسمّي قبل أن يغسل وجهه، لا قبل غسل كفّيه؛ لأن غسل الكفين ثلاثًا قبل الوجه سنة لا واجب، فلا يجب أن يسمّي قبله.</div><div class="rl ex"><span class="lb">الاستثناء</span>القائم من نوم الليل الناقض للوضوء (ولو استيقظ في الليل نفسه): يجب عليه غسل كفّيه ثلاثًا، فيجب أن يقدّم التسمية قبل غسل الكفين.</div></div>
+<p>وهذا معنى «أي: غسلِ كفّيه على القول الجليّ»: يعني غسل الكفين إذا كان قائمًا من نوم الليل الناقض للوضوء، <b class="k">على القول الجلي</b> الذي هو مذهب الإمام <span class="sem-name sem-scholar">أحمد</span>: أنه يجب غسلهما ثلاثًا في حق من يقوم من نوم الليل.</p>
+<h4>ما يدخل في الوجه والرأس</h4>
+<div class="cmp c2"><div class="ch">يدخل في غسل الوجه</div><div class="ch">يدخل في مسح الرأس</div><div class="cc"><b>المضمضة</b>: إدخال الماء الفم وتحريكه فيه ثم لفظه (غسل داخل الفم)، و<b>الاستنشاق</b> (غسل الأنف). فهما جزء من غسل الوجه، فرض من الفروض في المذهب.</div><div class="cc"><b>مسح الأذنين</b>؛ فإن الأذنين من الرأس كما جاء في بعض الأحاديث، فيجب بعد مسح رأسه أن يمسح أذنيه.</div></div>
+<p>وهذا معنى «والفم والأنف لديهم دخلا في الوجه»، أي لدى فقهاء الحنابلة، و«ثم الأذنَ في الرأس اجعلا»، أي اجعل الأذن في مسح الرأس.</p>
+<div class="quiz-slot" data-q="q33"></div>
+<h3 id="s8-d"><span class="ln">الدرس 16</span>سنن الوضوء (١)</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v46"><span class="h">فَهْيَ مِنَ الْفُرُوضِ لَكِنْ قَدْ نُدِبْ</span><span class="vn">(٤٦)</span><span class="h">تَقْدِيمُ هَذَيْنِ عَلَى الْوَجْهِ تُصِبْ</span></p><p class="bayt" id="v47"><span class="h">كَذَا السِّوَاكُ غَسْلُكَ الْكَفَّيْنِ</span><span class="vn">(٤٧)</span><span class="h">وَالْبَدْءُ بِالْيُمْنَى كَذَاكَ تَعْنِي</span></p><p class="bayt" id="v48"><span class="h">إِطَالَةُ الْغُرَّةِ وَالتَّحْجِيلِ</span><span class="vn">(٤٨)</span><span class="h">وَصُحْبَةُ النِّيَّةِ لِلتَّكْمِيلِ</span></p></div>
+<p>«فهي من الفروض»: أي إن مسح الأذنين من الفروض. «لكن قد نُدب»: <b class="k">نُدب</b> يعني سُنّ؛ فالمندوب هو المسنون، والندب هو السنة؛ أي: لكن قد استُحب لك أيها المتوضئ:</p>
+<div class="num-list"><div class="num"><span class="n">١</span><div><b>تقديم المضمضة والاستنشاق على غسل الوجه</b>: «تقديمُ هذين على الوجه تُصِب».</div></div><div class="num"><span class="n">٢</span><div><b>السواك</b>: يتسوّك عند المضمضة في وضوئه.</div></div><div class="num"><span class="n">٣</span><div><b>غسل الكفين ثلاثًا</b> قبل أن يشرع في الوضوء (لم يذكر الناظم العدد)، ويكون واجبًا في القائم من نوم الليل.</div></div><div class="num"><span class="n">٤</span><div><b>التيامن</b>: البدء باليد اليمنى قبل اليسرى، وبالرجل اليمنى قبل اليسرى.</div></div><div class="num"><span class="n">٥</span><div><b>مجاوزة محل الفرض</b>، وهي إطالة الغرة والتحجيل.</div></div><div class="num"><span class="n">٦</span><div><b>استصحاب ذكر النية</b> إلى اكتمال الوضوء: «وصحبة النية للتكميل».</div></div></div>
+<h4>لماذا تقديم المضمضة سنة والترتيب فرض؟</h4>
+<p>ذكرنا أن من فروض الوضوء الترتيب، فهل الترتيب بين المضمضة والاستنشاق والوجه فرض أيضًا؟ لا؛ لأن المضمضة والاستنشاق <b class="k">جزء من الوجه</b>، فليس هناك عضو وعضو آخر، بل <b class="k">الوجه كله عضو واحد</b>؛ فتقديم جزء منه مستحب وليس من الفروض.</p>
+<h4>إطالة الغرة والتحجيل</h4>
+<p>معناها: إذا غسل يديه استُحب أن يزيد بعد المرفق، وإذا غسل رجليه استُحب أن يزيد بعد الكعب. وجاء في الحديث: «تبلغ الحلية من المؤمن حيث يبلغ الوضوء». فالمقصود أنه <b class="k">يستحب</b> له الزيادة، لكن <b class="k">لا يجب</b> عليه.</p>
+<h4>استصحاب النية: ذِكرها وحكمها</h4>
+<p>النية شرط من شروط الوضوء، فهل معنى ذلك أنه لا بد أن يكون مستحضرًا للتعبد في جميع لحظات الوضوء؟ لا؛ <b class="k">الواجب والشرط أن ينوي في أوله</b>، فلو انشغل ذهنه عن النية في أثناء الوضوء لا يضر، لكن <b class="k">الأكمل</b> أن يستحضرها إلى أن يكمل.</p>
+<div class="cmp c2"><div class="ch">استصحاب ذكر النية</div><div class="ch">استصحاب حكم النية</div><div class="cc">أن يستحضر النية حتى يكمل الوضوء.<br><b>مستحب.</b></div><div class="cc">أن ينوي في الأول ولا ينوي قطعها بعد ذلك.<br><b>شرط</b> (سبق في شروط الوضوء).</div></div>
+<div class="quiz-slot" data-q="q34,q35"></div>
+<h3 id="s8-e"><span class="ln">الدرس 17</span>سنن الوضوء (٢)</h3>
+<div class="nazm"><span class="nz-lab">من النظم</span><p class="bayt" id="v49"><span class="h">وَالدَّلْكُ وَالتَّثْلِيثُ وَالتَّخْلِيلُ لِلْـ</span><span class="vn">(٤٩)</span><span class="h">ـمَغْسُولِ ثُمَّ الذِّكْرَ بَعْدَهُ فَنِلْ</span></p></div>
+<div class="num-list"><div class="num"><span class="n">٧</span><div><b>الدلك</b>: إذا غسل يديه أو وضعهما في الماء فجرى الماء على العضو فهذا كافٍ ومجزئ، لكن المستحب أن يزيد عليه بأن يدلك العضو.</div></div><div class="num"><span class="n">٨</span><div><b>التثليث للمغسول</b>: أن يغسل العضو ثلاث مرات: الوجه، والمضمضة، والاستنشاق، واليدين.</div></div><div class="num"><span class="n">٩</span><div><b>التخليل للمغسول</b>: تخليل الشعر، وتخليل الأصابع.</div></div><div class="num"><span class="n">١٠</span><div><b>الذكر بعد الوضوء</b>.</div></div></div>
+<div class="rule"><div class="rl"><span class="lb">القاعدة</span>التثليث إنما يكون في المغسولات.</div><div class="rl ex"><span class="lb">الاستثناء</span>الممسوحات لا تُثلَّث: فالرأس يُمسح مرة واحدة، وكذلك المسح على الخفين ونحوها.</div></div>
+<h4>التخليل: الشعر والأصابع</h4>
+<p>المقصود بالتخليل <b class="k">إيصال الماء من خلال الأصابع</b>، أو <b class="k">من خلال الشعر</b> إلى البشرة. والشعر الذي يكون على البدن مثل اللحية على نوعين:</p>
+<div class="cmp c3"><div class="ch">اللحية</div><div class="ch">غسل ظاهرها</div><div class="ch">إيصال الماء إلى البشرة (التخليل)</div><div class="cc k">خفيفة تظهر البشرة من ورائها</div><div class="cc">واجب</div><div class="cc"><b>واجب</b>؛ لأن البشرة هنا مكشوفة ظاهرة.</div><div class="cc k">كثيفة</div><div class="cc">واجب</div><div class="cc"><b>مستحب</b> وليس بواجب.</div></div>
+<p>قال الشيخ: انتبهوا لهذا الفرق بين المسألتين، ومن لم يفهم مسألة فليُعِد الدرس المسجّل مرة واثنتين وثلاثًا، وإن أشكل شيء فليسأل.</p>
+<h4>الذكر بعد الوضوء</h4>
+<div class="evid"><div class="ev-r"><span class="lb">الذكر</span>«أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله» — ورد في الصحيح. «اللهم اجعلني من التوّابين، واجعلني من المتطهّرين» — ورد في السنن.</div><div class="ev-r w"><span class="lb">وجه الدلالة</span>وفضله الوارد في الحديث: «فُتحت له أبواب الجنة الثمانية».</div></div>
+<div class="quiz-slot" data-q="q36,q37"></div>
+<div class="takeaway"><div class="tk-h">خلاصة القسم <span class="score" data-sec="s8">—</span></div><ul><li>الوضوء: استعمال ماء طهور بنية في الأعضاء الأربعة المذكورة في آية الوضوء.</li><li>شروطه ثمانية: الإسلام، والعقل، وطهورية الماء، وإباحته، وعدم المانع، والفراغ من الاستنجاء، والنية، ودخول الوقت لدائم الحدث.</li><li>فروضه ستة: غسل الوجه (ومنه المضمضة والاستنشاق)، واليدين مع المرفقين، ومسح الرأس (ومنه الأذنان)، وغسل الرجلين، والموالاة (ألا ينشف العضو قبله)، والترتيب.</li><li>واجبه: التسمية قبل أول الواجبات، وتسقط سهوًا.</li><li>سننه: تقديم المضمضة والاستنشاق، والسواك، وغسل الكفين ثلاثًا، والتيامن، وإطالة الغرة والتحجيل، واستصحاب ذكر النية، والدلك، والتثليث للمغسول، والتخليل، والذكر بعده.</li></ul></div>
+</section>
+
+</main>
+
+  <!-- ================= الخريطة الذهنية التفصيلية (خارج منطقة الهايلايت) ================= -->
+  <section class="cmap ilm-export-section nohl" id="cmap">
+    <h2>الخريطة الذهنية للمحاضرة</h2>
+    <div class="cm-sub">خريطة منطقية من اليمين للشمال: اضغط على أي عنوان يظهر شرحه ومثاله، وعلى الرقم اللي جنبه لطيّ الفرع أو فتحه. للتكبير: Ctrl مع عجلة الماوس، أو صباعين على الموبايل.</div>
+    <div class="cm-frame" id="cm-frame"><iframe src="../../mindmap.html?id=moad_nazm-jali_01&amp;embed=1" title="الخريطة الذهنية للمحاضرة" loading="lazy"></iframe><button type="button" class="cm-touch" id="cm-touch">👆 اضغط هنا لتحريك الخريطة</button></div>
+    <div class="cm-tools"><a class="cm-full" href="../../mindmap.html?id=moad_nazm-jali_01">⛶ افتح الخريطة بملء الشاشة</a></div>
+  </section>
+
+  <!-- ================= بطاقات المراجعة (خارج منطقة الهايلايت) ================= -->
+  <section class="deck ilm-export-section nohl" id="deck">
+    <h2>بطاقات المراجعة (Anki)</h2>
+    <p class="note">اضغط على البطاقة لقلبها. والتحميل يُصدِّر ملف TSV جاهزًا للاستيراد في Anki: كل بطاقة تنزل في رزمة أولويتها، ومعها وسم المحاضرة تلقائيًّا. في شاشة الاستيراد اختر نوع الملاحظة «أساسي»، واترك خانة «وسم كل الملحوظات» فارغة.</p>
+    <div class="dk-filters" id="dk-filters"></div>
+    <div class="dk-stage" id="dk-stage" tabindex="0" role="button" aria-label="اقلب البطاقة"></div>
+    <div class="dk-ctrl">
+      <button type="button" id="dk-prev">→ السابقة</button>
+      <span class="pos" id="dk-pos"></span>
+      <button type="button" id="dk-next">التالية ←</button>
+    </div>
+    <button type="button" class="dk-dl" id="dk-dl">⬇ تحميل بطاقات المحاضرة لـ Anki</button>
+    <div class="dk-err" id="dk-err"></div>
+  </section>
+
+  <div class="foot">مواد شرعية · شرح النظم الجلي · المحاضرة 01 (كتاب الطهارة) — أُعدّ بمساعدة الذكاء الاصطناعي، ويُرجى مراجعته</div>
+</div>
+
+<!-- 1) المزامنة ثم تتبّع الإنجاز -->
+<script type="module" src="../../firebase-sync-manhaj.js"></script>
+<script src="../../ilm-track.js"></script>
+<script>
+(function () {
+  var cb = document.querySelector('#ilm-completion-box input');
+  var lid = cb.getAttribute('data-lecture-id');
+  function render(v) { cb.checked = !!v; }
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.IlmTrack) render(window.IlmTrack.isDone(lid));
+    if (window.ManhajCloud) window.ManhajCloud.ready.then(function () {
+      if (window.IlmTrack) render(window.IlmTrack.isDone(lid));
+    });
+  });
+  window.addEventListener('ilm-track-synced', function () { render(window.IlmTrack.isDone(lid)); });
+  cb.addEventListener('change', function () { if (window.IlmTrack) window.IlmTrack.setDone(lid, cb.checked); });
+})();
+</script>
+
+<!-- 2) أداة البطاقات المشتركة (9-ص): الوسم والرزمة وGUID تُبنى آليًا من data.js -->
+<script src="../../data.js"></script>
+<script>var ANKI_NAMES = {"scholar": ["الإمام أحمد", "أنور الفضفري", "عبد الله بن عقيل", "سعد الخثلان", "المرداوي", "عبد الرحمن بن قاسم"]};</script>
+<script src="../../ilm-anki.js" data-lecture="01"></script>
+<script src="../../maps/nazm-jali.js"></script>
+
+<!-- 3) بيانات الصفحة وطبقة التفاعل -->
+<script>
+/* ================= الأسئلة التفاعلية (7-ب) ================= */
+var QUIZ_DATA = [
+{
+"id": "q01",
+"sectionId": "s1",
+"question": "لماذا قال الناظم «مصليًا مسلمًا» ولم يقتصر على الصلاة؟",
+"options": [
+"لأن السلام واجب والصلاة سنة",
+"لأن السلام خاص بالآل والصحب",
+"لضرورة الوزن فقط",
+"لأن الله أمر بهما معًا: ﴿صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾"
+],
+"correctIndex": 3,
+"explanation": "ثنّى بالسلام لأن الآية جمعت الأمرين."
+},
+{
+"id": "q02",
+"sectionId": "s1",
+"question": "المصلي نسي واجبًا من واجبات الصلاة فجبره، ولو نسي فرضًا لم يسقط. أيّ فرقٍ هذا؟",
+"options": [
+"فرق بين الشرط والسنة",
+"فرق بين الفرض والواجب: الفرض لا يسقط بحال، والواجب قد يسقط بالسهو أو يُجبر",
+"فرق بين السنة والواجب",
+"لا فرق بينهما"
+],
+"correctIndex": 1,
+"explanation": "في الجملة: الفروض لا تسقط بحال، والواجبات قد تسقط في حال السهو أو تُجبر، وكل باب بحسبه."
+},
+{
+"id": "q03",
+"sectionId": "s1",
+"question": "«الطهارة شرط لصحة الصلاة». ما الذي يترتب على هذا بحسب تعريف الشرط؟",
+"options": [
+"إذا انعدمت الطهارة انعدمت صحة الصلاة، ولا يلزم من وجودها الصحة",
+"إذا وُجدت الطهارة صحّت الصلاة حتمًا",
+"الطهارة تسقط بالسهو",
+"الطهارة يُثاب عليها ولا تبطل الصلاة بتركها"
+],
+"correctIndex": 0,
+"explanation": "الشرط لا بد من وجوده للصحة، ولا يلزم من وجوده الصحة."
+},
+{
+"id": "q04",
+"sectionId": "s2",
+"question": "امرأة توضأت من إناء وخلت به، فبقي فيه ماء. أراد رجل أن يتوضأ بالباقي. ما حكمه في المذهب؟",
+"options": [
+"لا يجوز استعماله في شيء أصلًا",
+"يصح إن غلاه أولًا",
+"لا يرفع حدثه، ويجوز أن يزيل به النجاسة",
+"يصح وضوؤه لأن الماء طهور"
+],
+"correctIndex": 2,
+"explanation": "فضل المرأة التي خلت بالطهر لا يرفع أحداث الرجال (حكم تعبدي)، ويُفهم أنه يستعمله في إزالة النجاسة."
+},
+{
+"id": "q05",
+"sectionId": "s2",
+"question": "وُضع الشاي في ماء طهور فتغيّر لونه. ما حكم هذا الماء؟",
+"options": [
+"طهور يتوضأ به",
+"نجس لا يُشرب",
+"طاهر: لا يتوضأ به ويجوز شربه",
+"طهور إن كان كثيرًا"
+],
+"correctIndex": 2,
+"explanation": "الطاهر هو الذي تغيّر من خلط طاهر به فأثّر، فلا يرفع الحدث لكن يجوز شربه."
+},
+{
+"id": "q06",
+"sectionId": "s2",
+"question": "الماء الذي يتقاطر من أعضاء المتوضئ في وضوء يرفع به الحدث، ما حكمه عند الجمهور؟",
+"options": [
+"نجس",
+"طهور",
+"طاهر غير طهور",
+"مكروه فقط"
+],
+"correctIndex": 2,
+"explanation": "المستعمل في فرض طاهر لا طهور عند جمهور العلماء."
+},
+{
+"id": "q07",
+"sectionId": "s2",
+"question": "نام رجل بعد الظهر نومًا طويلًا، ثم غمس يده في إناء ماء قليل قبل أن يغسلها. ما حكم الماء؟",
+"options": [
+"صار طاهرًا لا طهورًا",
+"يكره الوضوء به فقط",
+"بقي طهورًا؛ لأن القيد نوم الليل، والبيتوتة لا تكون إلا في الليل",
+"صار نجسًا"
+],
+"correctIndex": 2,
+"explanation": "الحديث: «فإن أحدكم لا يدري أين باتت يده»، والنوم في النهار لا يسمى بيتوتة."
+},
+{
+"id": "q08",
+"sectionId": "s2",
+"question": "خزّان فيه ماء كثير وقعت فيه نجاسة يسيرة غيّرت لونه تغييرًا يسيرًا. ما حكمه؟",
+"options": [
+"طاهر لا طهور",
+"نجس؛ لأن الكثير يتنجس بالتغير ولو كان يسيرًا",
+"طهور لأنه كثير",
+"طهور ما دام التغير يسيرًا"
+],
+"correctIndex": 1,
+"explanation": "«أو بتغيّر ولو يسيرا حيث يكون ماؤه كثيرا»."
+},
+{
+"id": "q09",
+"sectionId": "s2",
+"question": "ماء قليل لاقته نجاسة ولم يتغيّر أي وصف من أوصافه. ما حكمه؟",
+"options": [
+"طهور لأنه لم يتغير",
+"يُنتظر حتى يتغير",
+"نجس بمجرد الملاقاة",
+"طاهر"
+],
+"correctIndex": 2,
+"explanation": "القليل يتنجس بمجرد ملاقاة النجاسة ولو لم يتغير."
+},
+{
+"id": "q10",
+"sectionId": "s3",
+"question": "وضع رجل قطعة صغيرة من الذهب ليلحم بها كسر إنائه. ما حكمها؟",
+"options": [
+"جائزة إن كانت للزينة",
+"جائزة لأنها يسيرة ولحاجة",
+"لا تجوز؛ لأن من شروط الضبة أن تكون من فضة لا من ذهب",
+"مكروهة فقط"
+],
+"correctIndex": 2,
+"explanation": "المستثنى ضبة يسيرة من الفضة لحاجة، فالذهب لا يدخل."
+},
+{
+"id": "q11",
+"sectionId": "s3",
+"question": "ضبة يسيرة من فضة وُضعت على إناء سليم لأجل الزينة. ما حكمها؟",
+"options": [
+"تجوز لأنها يسيرة",
+"تجوز للنساء فقط",
+"تجوز إن كان الإناء طاهرًا",
+"لا تجوز؛ لأن شرطها أن تكون لحاجة: «حيث غرضٌ لها حصل»"
+],
+"correctIndex": 3,
+"explanation": "إذا لم يكن لها غرض يحتاج إليه وإنما وُضعت للزينة فلا تجوز."
+},
+{
+"id": "q12",
+"sectionId": "s4",
+"question": "ما حكم بول الإبل والغنم والبقر في المذهب؟",
+"options": [
+"طاهر؛ لأن النبي ﷺ أمر العرنيين أن يشربوا من أبوال إبل الصدقة",
+"نجس كسائر الأبوال",
+"نجس إلا للمريض",
+"معفو عن يسيره فقط"
+],
+"correctIndex": 0,
+"explanation": "البول لما لا يؤكل نجس، فبمفهوم المخالفة: بول ما يؤكل طاهر."
+},
+{
+"id": "q13",
+"sectionId": "s4",
+"question": "الفأر حيوان لا يؤكل. ما حكم بدنه وهو حي؟",
+"options": [
+"نجس لأنه لا يؤكل",
+"طاهر؛ لأنه أصغر من الهرة خلقة، فيُقاس على حديث «إنها ليست بنجس»",
+"مكروه",
+"نجس إن كان كبيرًا"
+],
+"correctIndex": 1,
+"explanation": "غير المأكول: ما كان مثل الهرة أو أصغر فهو طاهر، وما فوقها نجس."
+},
+{
+"id": "q14",
+"sectionId": "s4",
+"question": "مات ذباب في ماء. هل ينجس بموته؟",
+"options": [
+"لا؛ لأنه مما لا نفس له سائلة فهو في حكم الجراد",
+"نعم، لأن الميتة نجسة",
+"لا، لأن الذباب من حيوان البحر",
+"نعم إلا إذا كان الماء كثيرًا"
+],
+"correctIndex": 0,
+"explanation": "يستثنى الجراد، وفي حكمه كل ما ليس له دم يسيل كالذباب."
+},
+{
+"id": "q15",
+"sectionId": "s4",
+"question": "خمر تُركت مدة فانقلبت خلًّا وزالت عنها صفة الإسكار. ما حكمها؟",
+"options": [
+"نجسة؛ لأن النجس بعينه لا يطهر",
+"معفو عنها فقط",
+"طاهرة؛ وهي الاستثناء الوحيد من قاعدة أن النجس لا يطهر",
+"تطهر إن غُسلت سبعًا"
+],
+"correctIndex": 2,
+"explanation": "«وكل أنجاس فلا تُطهّر إلا تخلّلٌ لما يُخمّر»."
+},
+{
+"id": "q16",
+"sectionId": "s4",
+"question": "جلد شاة ميتة دُبغ. ماذا يجوز فيه على المذهب؟",
+"options": [
+"يطهر ولا يُستعمل في اليابسات",
+"لا يطهر، ويجوز استعماله في اليابسات دون المائعات",
+"يطهر بالدبغ ويُستعمل في كل شيء",
+"لا يطهر ولا يجوز استعماله أصلًا"
+],
+"correctIndex": 1,
+"explanation": "جلد الميتة لا يطهر بالدبغ، ويُستعمل في اليابس إن كان من حيوان طاهر في الحياة."
+},
+{
+"id": "q17",
+"sectionId": "s5",
+"question": "ولغ كلب في إناء. في أي غسلة يكون التراب؟",
+"options": [
+"في إحدى الغسلات السبع، ولا يُشترط أن تكون الأولى ولا الثانية",
+"في الأخيرة وجوبًا",
+"في الأولى وجوبًا",
+"لا يُشترط التراب"
+],
+"correctIndex": 0,
+"explanation": "«بشرط تتريب بإحداها»."
+},
+{
+"id": "q18",
+"sectionId": "s5",
+"question": "وقع دم على ثوب. كيف يُطهَّر في المذهب؟",
+"options": [
+"سبع غسلات إحداها بالتراب",
+"غسلة واحدة",
+"يكفي الرش",
+"سبع غسلات بالماء من غير تراب"
+],
+"correctIndex": 3,
+"explanation": "غير الأرض والكلب والخنزير وبول الغلام: سبع غسلات بلا تراب."
+},
+{
+"id": "q19",
+"sectionId": "s6",
+"question": "ما درجة قول «الحمد لله الذي أذهب عني الأذى وعافاني» عند الخروج من الخلاء؟",
+"options": [
+"ثابت في الصحيحين",
+"بدعة لا يُقال",
+"حديثه فيه ضعف، والعلماء يتسهّلون في مثله من الأذكار فلا حرج في قوله",
+"واجب"
+],
+"correctIndex": 2,
+"explanation": "«غفرانك» ثابت، وهذا الدعاء حديثه ضعيف ويُتسهّل فيه."
+},
+{
+"id": "q20",
+"sectionId": "s6",
+"question": "أراد رجل دخول الخلاء ومعه كتيّب أذكار يخشى ضياعه إن تركه خارجًا. ما الحكم؟",
+"options": [
+"يكره، لكن الحاجة تُسقط الكراهة",
+"يحرم دخوله به مطلقًا",
+"حكمه حكم المصحف",
+"يجب دخوله به"
+],
+"correctIndex": 0,
+"explanation": "استصحاب ما فيه ذكر الله مكروه إلا لحاجة، أما المصحف فيحرم."
+},
+{
+"id": "q21",
+"sectionId": "s6",
+"question": "لماذا لا يكون التطهير باليمين مستلزمًا لمسّ الفرج باليمين؟",
+"options": [
+"لأن التطهير لا يكون إلا بالماء",
+"لأن مسّ الفرج غير مكروه",
+"لأنه قد يمسك الحجر بيمينه ويمسح به دون أن يمسّ الذكر",
+"لأنهما شيء واحد"
+],
+"correctIndex": 2,
+"explanation": "لذلك جعلهما الناظم مكروهين مستقلين: «مسًّا وتطهيرًا»."
+},
+{
+"id": "q22",
+"sectionId": "s6",
+"question": "رجل في الصحراء، والقبلة أمامه، وبينه وبينها سيارته القريبة. هل يحرم عليه أن يقضي حاجته مستقبلًا؟",
+"options": [
+"يحرم مطلقًا في الصحراء",
+"لا يحرم؛ لأن السيارة القريبة حائل يحول بينه وبين القبلة",
+"يكره فقط",
+"يحرم الاستقبال ويجوز الاستدبار"
+],
+"correctIndex": 1,
+"explanation": "«إلا إذا يُحال بحائل»، كالبنيان، أو صخرة أو سيارة قريبة."
+},
+{
+"id": "q23",
+"sectionId": "s6",
+"question": "ما العلة التي ذكرها الشرح لتحريم البول في الطريق والظل النافع ومتحدَّث الناس؟",
+"options": [
+"أنها قريبة من القبلة",
+"أن الأرض لا تطهر",
+"أنها أماكن طاهرة",
+"ما في ذلك من أذية للناس"
+],
+"correctIndex": 3,
+"explanation": "جاء النهي في الأحاديث لما في ذلك من أذية للناس."
+},
+{
+"id": "q24",
+"sectionId": "s7",
+"question": "استجمر رجل بقطعة زجاج ملساء. هل يجزئه؟",
+"options": [
+"يجزئ إن كرر ثلاثًا",
+"لا يجزئ؛ لأنها لا تنقي المحل، والإنقاء شرط",
+"يجزئ مع الكراهة",
+"يجزئ لأن الزجاج طاهر"
+],
+"correctIndex": 1,
+"explanation": "من شروط المستجمر به أن يكون منقيًا، والأملس لا ينقي."
+},
+{
+"id": "q25",
+"sectionId": "s7",
+"question": "روث البعير طاهر، فلماذا لا يجزئ الاستجمار به؟",
+"options": [
+"لأنه نجس",
+"لأنه منهيّ عنه، والشرط الثالث أن يكون غير منهيّ عنه",
+"يجزئ الاستجمار به",
+"لأنه لا ينقي"
+],
+"correctIndex": 1,
+"explanation": "الروث لا يصح الاستجمار به سواء كان من مأكول أو غير مأكول؛ لورود النهي."
+},
+{
+"id": "q26",
+"sectionId": "s7",
+"question": "أنقى المحلَّ بمسحتين فقط. ماذا يلزمه؟",
+"options": [
+"يلزمه مسحة ثالثة؛ لأن الثلاث مشترطة",
+"يستحب الثالثة فقط",
+"يلزمه أن يغسل بالماء",
+"يكفيه ذلك"
+],
+"correctIndex": 0,
+"explanation": "«واشتُرط الثلاث من مرّات»، فلا بد من ثلاث مع الإنقاء."
+},
+{
+"id": "q27",
+"sectionId": "s8",
+"question": "«كون الماء طهورًا» في الوضوء: من أي الأنواع هو؟",
+"options": [
+"واجب",
+"سنة",
+"شرط",
+"فرض"
+],
+"correctIndex": 2,
+"explanation": "مثّل الشرح للشرط بكون الماء طهورًا: لا يصح الوضوء إلا به."
+},
+{
+"id": "q28",
+"sectionId": "s8",
+"question": "امرأة توضأت وعلى أظفارها مناكير. ما حكم وضوئها؟",
+"options": [
+"صحيح",
+"لا يصح؛ لعدم شرط «عدم المانع» من وصول الماء إلى البشرة",
+"صحيح إن مسحت عليها",
+"صحيح مع الكراهة"
+],
+"correctIndex": 1,
+"explanation": "من الشروط عدم ما يمنع وصول الماء إلى البشرة."
+},
+{
+"id": "q29",
+"sectionId": "s8",
+"question": "غسل وجهه ويديه بعد الاستيقاظ للتنشيط، وتمضمض بالمعجون، ولم يخطر بباله الوضوء أصلًا. هل ارتفع حدثه؟",
+"options": [
+"نعم إن سمّى",
+"نعم إن رتّب",
+"لا؛ لعدم النية، والنية شرط",
+"نعم لأنه غسل الأعضاء"
+],
+"correctIndex": 2,
+"explanation": "«إنما الأعمال بالنيات»."
+},
+{
+"id": "q30",
+"sectionId": "s8",
+"question": "رجل به سلس بول توضأ للظهر قبل دخول وقته. ما حكم وضوئه؟",
+"options": [
+"لا يصح؛ لأن دائم الحدث شرطه دخول وقت الفرض",
+"صحيح إن صلى سريعًا",
+"مكروه",
+"صحيح"
+],
+"correctIndex": 0,
+"explanation": "«ثم لدائم الحدث دخول وقت فرضه شرطٌ حدث»."
+},
+{
+"id": "q31",
+"sectionId": "s8",
+"question": "غسل وجهه ثم انشغل حتى جفّ الماء عن وجهه، ثم غسل يديه. ماذا يلزمه في المذهب؟",
+"options": [
+"يعيد غسل الوجه فقط",
+"يكمل من حيث وقف",
+"يعيد الوضوء من أوله؛ لانقطاع الموالاة",
+"لا شيء عليه"
+],
+"correctIndex": 2,
+"explanation": "ضابط الموالاة: ألا يؤخر غسل العضو حتى ينشف الذي قبله."
+},
+{
+"id": "q32",
+"sectionId": "s8",
+"question": "نسي التسمية في أول وضوئه. ما حكم وضوئه؟",
+"options": [
+"صحيح؛ لأنها واجب يسقط بالسهو",
+"باطل لأنها فرض",
+"صحيح مع وجوب الإعادة استحبابًا",
+"باطل إن كان جنبًا"
+],
+"correctIndex": 0,
+"explanation": "الواجبات تسقط في حال السهو ولا تسقط في حال العمد."
+},
+{
+"id": "q33",
+"sectionId": "s8",
+"question": "ما حكم المضمضة والاستنشاق في الوضوء على المذهب؟",
+"options": [
+"مكروه تركهما فقط",
+"فرض؛ لأنهما داخلان في غسل الوجه",
+"سنة",
+"واجب يسقط بالسهو"
+],
+"correctIndex": 1,
+"explanation": "«والفم والأنف لديهم دخلا في الوجه»."
+},
+{
+"id": "q34",
+"sectionId": "s8",
+"question": "لماذا كان تقديم المضمضة والاستنشاق على الوجه سنة، مع أن الترتيب فرض؟",
+"options": [
+"لأن الناظم لم يذكرهما",
+"لأنهما ليسا من الوضوء",
+"لأن الترتيب سنة في الوجه",
+"لأنهما جزء من الوجه، والوجه كله عضو واحد، والترتيب فرض بين الأعضاء"
+],
+"correctIndex": 3,
+"explanation": "تقديم جزء من العضو على باقيه مستحب لا فرض."
+},
+{
+"id": "q35",
+"sectionId": "s8",
+"question": "نوى الوضوء في أوله، ثم شرد ذهنه في أثنائه دون أن ينوي قطعه. هل يضره؟",
+"options": [
+"يضر إن طال الشرود",
+"يلزمه إعادة النية عند كل عضو",
+"لا يضر؛ لأن الشرط استصحاب حكم النية، أما استصحاب ذكرها فمستحب",
+"يبطل وضوؤه"
+],
+"correctIndex": 2,
+"explanation": "الواجب أن ينوي في أوله ولا ينوي قطعها، والأكمل أن يستحضرها."
+},
+{
+"id": "q36",
+"sectionId": "s8",
+"question": "كم مرة يُمسح الرأس في الوضوء؟",
+"options": [
+"مرة واحدة؛ لأن التثليث في المغسولات لا الممسوحات",
+"مرتين",
+"ثلاثًا كالمغسولات",
+"سبعًا"
+],
+"correctIndex": 0,
+"explanation": "التثليث للمغسول، والرأس يُمسح مرة واحدة."
+},
+{
+"id": "q37",
+"sectionId": "s8",
+"question": "رجل لحيته خفيفة تظهر البشرة من ورائها. ما حكم إيصال الماء إلى بشرته في الوضوء؟",
+"options": [
+"مكروه",
+"مستحب",
+"واجب؛ لأن البشرة مكشوفة ظاهرة",
+"لا يُشرع"
+],
+"correctIndex": 2,
+"explanation": "الخفيفة يجب إيصال الماء إلى البشرة، والكثيفة يجب غسل ظاهرها ويستحب تخليلها."
+}
+];
+
+/* ================= بطاقات المراجعة (9-ط) — تُعرض وتُصدَّر بـ ilm-anki.js ================= */
+var CARDS_DATA = [
+{
+"id": "c001",
+"sectionId": "s1",
+"level": 6,
+"pattern": "calm",
+"anchor": "ناظم «النظم الجلي»",
+"q": "«النظم الجلي في الفقه الحنبلي» — مَن ناظمه، ومن أين هو؟",
+"a": "الشيخ أنور الفضفري، عالم من علماء الهند. له عدة مصنفات، وقدّم للنظم وأثنى عليه عدد من العلماء، منهم الشيخ عبد الله بن عقيل والشيخ الدكتور سعد الخثلان.",
+"blocks": [
+{
+"type": "ans",
+"s": "الشيخ",
+"e": "الهند.",
+"core": true
+},
+{
+"type": "ans",
+"s": "له",
+"e": "الخثلان.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "مَن"
+}
+],
+"src": "لناظمه فضيله الشيخ انور الفظهري"
+},
+{
+"id": "c002",
+"sectionId": "s1",
+"level": 2,
+"pattern": "calm",
+"anchor": "مقدمة «النظم الجلي»",
+"q": "مقدمة «النظم الجلي» (الأبيات 1–3) تضمّنت ثلاثة أمور. ما هي؟",
+"a": "حمد الله سبحانه وتعالى. الصلاة والسلام على النبي ﷺ وآله وصحبه. وصف المنظومة بأنها أرجوزة تحوي معظم الفوائد الفقهية.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "حمد",
+"e": "وتعالى."
+},
+{
+"s": "الصلاة",
+"e": "وصحبه."
+},
+{
+"s": "وصف",
+"e": "الفقهية."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ثلاثة أمور"
+}
+],
+"src": "تضمنت هذه المقدمه ثلاثه امور"
+},
+{
+"id": "c003",
+"sectionId": "s1",
+"level": 3,
+"pattern": "quran",
+"anchor": "البدء بالحمد في المتون",
+"q": "لماذا يبدأ الناظم كلامه بحمد الله؟ وما درجة حديث «كل أمر ذي بال لا يُبدأ فيه بالحمد لله فهو أبتر»؟",
+"a": "اقتداءً بكتاب الله المبدوء بالحمد، وبالنبي ﷺ الذي كان يبدأ خطبه بالحمد. وحديث «كل أمر ذي بال» له روايات، وفيه كلام من جهة رتبته.",
+"blocks": [
+{
+"type": "ans",
+"s": "اقتداءً",
+"e": "بالحمد.",
+"core": true
+},
+{
+"type": "alert",
+"s": "وحديث",
+"e": "رتبته."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "لماذا"
+},
+{
+"t": "focus",
+"w": "درجة"
+}
+],
+"src": "اقتداء بكتاب الله فان كتاب الله مبدوء بحمده"
+},
+{
+"id": "c004",
+"sectionId": "s1",
+"level": 3,
+"pattern": "quran",
+"anchor": "﴿صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾",
+"q": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾\nما وجه الاستدلال بها في قول الناظم «مصليًا مسلمًا»؟",
+"a": "جمع بين الصلاة والسلام ولم يقتصر على الصلاة؛ لأن الآية أمرت بهما معًا. وقوله «دَوَامَا» أي صلاة وسلامًا دائمين غير منقطعين.",
+"blocks": [
+{
+"type": "ans",
+"s": "جمع",
+"e": "معًا.",
+"core": true
+},
+{
+"type": "wajh",
+"s": "وقوله",
+"e": "منقطعين."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "وجه الاستدلال"
+}
+],
+"src": "ولم يقتصر ا بالصلاه بل ثنى بالسلام"
+},
+{
+"id": "c005",
+"sectionId": "s1",
+"level": 2,
+"pattern": "calm",
+"anchor": "الأرجوزة",
+"q": "ما الأرجوزة، كما وُصف بها «النظم الجلي»؟",
+"a": "المنظومة المكتوبة على بحر الرجز.",
+"blocks": [
+{
+"type": "def",
+"s": "المنظومة",
+"e": "الرجز."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الأرجوزة"
+}
+],
+"src": "الارجوزه هي المنظومه المكتوبه على بحر الرجز"
+},
+{
+"id": "c006",
+"sectionId": "s1",
+"level": 2,
+"pattern": "calm",
+"anchor": "محتوى «النظم الجلي»",
+"q": "«مثلُ حدودٍ وفروضٍ سننِ، وواجباتٍ وشروطٍ فاعتنِ، وذكرِ أقسامٍ وتقديراتِ، وبعضِ أحكامٍ كأمّهاتِ»\nما المراد بـ«الحدود» وبـ«الفروض» هنا؟",
+"a": "الحدود: التعريفات، والفروض: الأركان الأساسية في كل عبادة أو معاملة. فإذا ذكر الوضوء مثلًا عرّفه.",
+"blocks": [
+{
+"type": "ans",
+"s": "الحدود:",
+"e": "معاملة.",
+"core": true
+},
+{
+"type": "ans",
+"s": "فإذا",
+"e": "عرّفه.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الحدود"
+},
+{
+"t": "focus",
+"w": "الفروض"
+}
+],
+"src": "مثل حدود الحدود هي التعريفات"
+},
+{
+"id": "c007",
+"sectionId": "s1",
+"level": 2,
+"pattern": "calm",
+"anchor": "السنة في اصطلاح الفقهاء",
+"q": "ما تعريف السنة كما في شرح «النظم الجلي»؟",
+"a": "ما يُثاب الإنسان إذا فعله، ولا يُعاقب إذا تركه، ولا تبطل العبادة ولا المعاملة بتركه.",
+"blocks": [
+{
+"type": "def",
+"s": "ما",
+"e": "بتركه."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "السنة"
+}
+],
+"src": "والسنن هي التي يثاب الانسان اذا فعلها"
+},
+{
+"id": "c008",
+"sectionId": "s1",
+"level": 2,
+"pattern": "calm",
+"anchor": "الواجب في اصطلاح الفقهاء",
+"q": "ما تعريف الواجب كما في شرح «النظم الجلي»؟",
+"a": "ما يُثاب على فعله ويُعاقب على تركه.",
+"blocks": [
+{
+"type": "def",
+"s": "ما",
+"e": "تركه."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الواجب"
+}
+],
+"src": "والواجبات هي التي يثاب على فعلها ويعاقب على تركها"
+},
+{
+"id": "c009",
+"sectionId": "s1",
+"level": 4,
+"pattern": "compare",
+"anchor": "الفرض والواجب",
+"q": "ما الفرق في الجملة بين الفرض والواجب في المذهب الحنبلي؟",
+"a": "الفروض لا تسقط عن المكلف بحال من الأحوال. أما الواجبات فقد تسقط في حال السهو، أو تُجبر، أو نحو ذلك. والفرق في كل باب بحسبه.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الفروض",
+"e": "الأحوال."
+},
+{
+"s": "أما",
+"e": "ذلك."
+}
+]
+},
+{
+"type": "alert",
+"s": "والفرق",
+"e": "بحسبه."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "لكنه في الجمله ان الفروض لا تسقط عن المكلف"
+},
+{
+"id": "c010",
+"sectionId": "s1",
+"level": 2,
+"pattern": "calm",
+"anchor": "الشرط في اصطلاح الفقهاء",
+"q": "ما الشرط في اصطلاح الفقهاء؟ ومثّل له من باب الصلاة.",
+"a": "ما إذا تركه الإنسان لم تصح العبادة أو المعاملة. فلا بد من وجوده للصحة، ولا يلزم من وجوده الصحة. مثاله: الطهارة شرط لصحة الصلاة؛ فإذا انعدمت انعدمت صحة الصلاة.",
+"blocks": [
+{
+"type": "def",
+"s": "ما",
+"e": "المعاملة."
+},
+{
+"type": "ans",
+"s": "فلا",
+"e": "الصحة.",
+"nolabel": true
+},
+{
+"type": "ans",
+"s": "مثاله:",
+"e": "الصلاة."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الشرط"
+}
+],
+"src": "والشرط هو الشيء الذي اذا تركه الانسان"
+},
+{
+"id": "c011",
+"sectionId": "s1",
+"level": 2,
+"pattern": "calm",
+"anchor": "«الأقسام» و«التقديرات» في «النظم الجلي»",
+"q": "ما المقصود بـ«الأقسام» و«التقديرات» التي يذكرها «النظم الجلي»؟ مع مثال لكلٍّ.",
+"a": "الأقسام كأقسام المياه، والتقديرات ما يحتاج إلى تقدير كنصاب الذهب أو الفضة. ويذكر أمهات المسائل في كل باب، لا تفاصيلها وفروعها.",
+"blocks": [
+{
+"type": "ans",
+"s": "الأقسام",
+"e": "الفضة.",
+"core": true
+},
+{
+"type": "ans",
+"s": "ويذكر",
+"e": "وفروعها.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الأقسام"
+},
+{
+"t": "focus",
+"w": "التقديرات"
+}
+],
+"src": "كذلك يذكر التقديرات ما يحتاج فيه الى تقدير"
+},
+{
+"id": "c012",
+"sectionId": "s1",
+"level": 1,
+"pattern": "calm",
+"anchor": "منهج «النظم الجلي» في الأقوال",
+"q": "«مقتصرًا بما يُرى معتمدا، في مذهب الحبر الإمام أحمدا»\nعلى أي قول يقتصر النظم إذا كان في المذهب عدة روايات؟",
+"a": "على القول المعتمد في مذهب الإمام أحمد؛ فيذكر الرواية المعتمدة. ومنهجه الاختصار: من دون تطويل ولا إخلال، ولا عرض تفصيل الأقوال.",
+"blocks": [
+{
+"type": "ans",
+"s": "على",
+"e": "المعتمدة.",
+"core": true
+},
+{
+"type": "ans",
+"s": "ومنهجه",
+"e": "الأقوال.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "أي قول"
+}
+],
+"src": "فهو يذكر الروايه المعتمده"
+},
+{
+"id": "c013",
+"sectionId": "s2",
+"level": 1,
+"pattern": "method",
+"anchor": "أنواع المياه",
+"q": "المياه في كتاب الطهارة ثلاثة أنواع. ما هي؟",
+"a": "الماء الطهور. الماء الطاهر. الماء النجس.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "الماء",
+"e": "الطهور."
+},
+{
+"s": "الماء",
+"e": "الطاهر."
+},
+{
+"s": "الماء",
+"e": "النجس."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ثلاثة أنواع"
+}
+],
+"src": "والمياه ايها الاخوه الكرام ثلاثه انواع"
+},
+{
+"id": "c014",
+"sectionId": "s2",
+"level": 2,
+"pattern": "calm",
+"anchor": "الماء الطهور",
+"q": "«الماء أنواعٌ: طهورٌ وهْوَ ما يبقى على الأصل الذي تقوّما»\nما تعريف الماء الطهور؟",
+"a": "الباقي على خلقته، أي الباقي على أصل خلقته التي خلقه الله عز وجل عليها.",
+"blocks": [
+{
+"type": "def",
+"s": "الباقي",
+"e": "عليها."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "تعريف"
+}
+],
+"src": "اذا الماء الطهور هو الباقي على خلقته"
+},
+{
+"id": "c015",
+"sectionId": "s2",
+"level": 2,
+"pattern": "method",
+"anchor": "الشك في حال الماء",
+"q": "رأيت ماءً لا تعرف: هل هو طهور أو طاهر أو نجس؟ ما الأصل فيه؟",
+"a": "الأصل في الماء أنه طهور.",
+"blocks": [
+{
+"type": "rule",
+"s": "الأصل",
+"e": "طهور.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الأصل"
+}
+],
+"src": "الاصل في الماء انه طهور فاذا راينا ماء"
+},
+{
+"id": "c016",
+"sectionId": "s2",
+"level": 1,
+"pattern": "method",
+"anchor": "ما يرفع الحدث ويزيل النجس",
+"q": "«لا يحصل الطُّهر من الأحداث إلا به كذاك من أخباث»\nما الذي يرفع الحدث ويزيل النجاسة؟",
+"a": "لا يرفع الحدث ولا يزيل النجاسة إلا الماء الطهور. فلو توضأ أو اغتسل من الجنابة بغير طهور لا يصح، والنجاسة على الثوب تُغسل بالطهور فقط.",
+"blocks": [
+{
+"type": "rule",
+"s": "لا",
+"e": "الطهور.",
+"core": true
+},
+{
+"type": "ans",
+"s": "فلو",
+"e": "فقط.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ما الذي"
+}
+],
+"src": "لا يرفع الحدث ولا يزيل النجاسه الا الماء الطهور"
+},
+{
+"id": "c017",
+"sectionId": "s2",
+"level": 2,
+"pattern": "method",
+"anchor": "فضل المرأة التي خلت بالطهر",
+"q": "امرأة توضأت من إناء وخلت به. ما حكم الماء الباقي للرجل في المذهب الحنبلي؟",
+"a": "لا يصح للرجل أن يتوضأ به ولا أن يغتسل به. لكن يمكن أن يستعمله في إزالة النجاسة؛ لأن المنع في رفع الحدث فقط. وهو حكم تعبدي، والمسألة فيها خلاف طويل بين أهل العلم.",
+"blocks": [
+{
+"type": "rule",
+"s": "لا",
+"e": "به.",
+"core": true
+},
+{
+"type": "exc",
+"s": "لكن",
+"e": "فقط."
+},
+{
+"type": "alert",
+"s": "وهو",
+"e": "العلم."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "فان الماء المتبقي بعد ذلك لا يصح للرجل"
+},
+{
+"id": "c018",
+"sectionId": "s2",
+"level": 3,
+"pattern": "calm",
+"anchor": "دليل منع فضل المرأة",
+"q": "بماذا استدل الحنابلة على أن فضل المرأة التي خلت بالطهر لا يرفع حدث الرجل؟ وما قول الإمام أحمد فيه؟",
+"a": "بآثار الصحابة وببعض الأحاديث. والإمام أحمد يقول: إن أكثر أصحاب النبي ﷺ يرون ذلك.",
+"blocks": [
+{
+"type": "ans",
+"s": "بآثار",
+"e": "الأحاديث.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والإمام",
+"e": "ذلك.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "بماذا"
+},
+{
+"t": "focus",
+"w": "قول الإمام أحمد"
+}
+],
+"src": "والامام احمد يقول ان اكثر اصحاب النبي"
+},
+{
+"id": "c019",
+"sectionId": "s2",
+"level": 2,
+"pattern": "calm",
+"anchor": "الماء الطاهر",
+"q": "«وطاهرٌ وهْوَ الذي تغيّرا من خلطِ طاهرٍ به فأثّرا»\nما الماء الطاهر؟ ومثّل له.",
+"a": "ماء كان طهورًا ثم وقع فيه شيء طاهر فغيّره. مثاله: وُضع فيه الشاي فتغيّر لونه؛ فلا يُتوضأ به ويجوز شربه.",
+"blocks": [
+{
+"type": "def",
+"s": "ماء",
+"e": "فغيّره."
+},
+{
+"type": "ans",
+"s": "مثاله:",
+"e": "شربه."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الماء الطاهر"
+}
+],
+"src": "هذا ماء كان طهورا لكن وقع فيه شيء طاهر"
+},
+{
+"id": "c020",
+"sectionId": "s2",
+"level": 4,
+"pattern": "compare",
+"anchor": "الطهور والطاهر",
+"q": "ما الفرق بين الماء الطهور والماء الطاهر من حيث الاستعمال؟",
+"a": "الطهور يرفع الحدث ويزيل النجس. أما الطاهر فلا يصح أن يُتوضأ به، لكن يجوز أن يُشرب.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الطهور",
+"e": "النجس."
+},
+{
+"s": "أما",
+"e": "يُشرب."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "فهذا ماء طاهر وليس ماء طهور فلا يصح"
+},
+{
+"id": "c021",
+"sectionId": "s2",
+"level": 2,
+"pattern": "calm",
+"anchor": "الماء المستعمل في فرض",
+"q": "الماء المنفصل عن أعضاء المتوضئ في وضوء يرفع به الحدث — ما حكمه عند جمهور العلماء؟",
+"a": "طاهر وليس طهورًا. «ومنه ما استُعمل في فرض لدى جمهور أهل العلم ممن يُقتدى».",
+"blocks": [
+{
+"type": "ans",
+"s": "طاهر",
+"e": "طهورًا.",
+"core": true
+},
+{
+"type": "ans",
+"s": "«ومنه",
+"e": "يُقتدى».",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكمه"
+}
+],
+"src": "هذا ماء مستعمل في الفرض وهذا يكون ماء طاهرا"
+},
+{
+"id": "c022",
+"sectionId": "s2",
+"level": 3,
+"pattern": "quran",
+"anchor": "حديث «إذا استيقظ أحدكم من نومه»",
+"q": "«إذا استيقظ أحدكم من نومه فلا يغمس يده في الإناء حتى يغسلها ثلاثًا»\nما الحكم المأخوذ منه في الماء؟",
+"a": "إذا غمس يده قبل غسلها ثلاثًا صار الماء طاهرًا لا طهورًا. وهذا إنما يؤثر إذا كان الماء قليلًا، وهو ما دون القلتين.",
+"blocks": [
+{
+"type": "ans",
+"s": "إذا",
+"e": "طهورًا.",
+"core": true
+},
+{
+"type": "alert",
+"s": "وهذا",
+"e": "القلتين."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الحكم"
+}
+],
+"src": "صار الماء الذي في الاناء ماء طاهرا"
+},
+{
+"id": "c023",
+"sectionId": "s2",
+"level": 2,
+"pattern": "method",
+"anchor": "غمس يد القائم من النوم",
+"q": "ما قيود سلب طهورية الماء بغمس اليد فيه، في «النظم الجلي»؟",
+"a": "أن يكون الماء قليلًا. أن يكون القيام من نوم الليل. أن يكون نومًا ينقض الوضوء.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "أن",
+"e": "قليلًا."
+},
+{
+"s": "أن",
+"e": "الليل."
+},
+{
+"s": "أن",
+"e": "الوضوء."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "قيود"
+}
+],
+"src": "قليل مغموس لكف مسلم عن نوم ليل"
+},
+{
+"id": "c024",
+"sectionId": "s2",
+"level": 3,
+"pattern": "quran",
+"anchor": "«فإن أحدكم لا يدري أين باتت يده»",
+"q": "«فإن أحدكم لا يدري أين باتت يده»\nما وجه الدلالة منه على تقييد الغمس بنوم الليل؟",
+"a": "البيتوتة إنما تكون في الليل، والنوم في النهار لا يسمى بيتوتة. فلو نام الظهر ثم غمس يده لا يؤثر في الماء.",
+"blocks": [
+{
+"type": "ans",
+"s": "البيتوتة",
+"e": "بيتوتة.",
+"core": true
+},
+{
+"type": "wajh",
+"s": "فلو",
+"e": "الماء."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "وجه الدلالة"
+}
+],
+"src": "والبيتوته انما تكون في الليل"
+},
+{
+"id": "c025",
+"sectionId": "s2",
+"level": 4,
+"pattern": "method",
+"anchor": "النوم اليسير والغمس",
+"q": "قام من نوم يسير في الليل وهو قائم، ثم غمس يده في ماء قليل. هل يؤثر؟ ولماذا؟",
+"a": "لا يؤثر؛ لأن النوم اليسير من القائم أو القاعد لا ينقض الوضوء. والقيد أن يكون نومًا حقيقيًّا ينقض الوضوء.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "الوضوء.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والقيد",
+"e": "الوضوء.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يؤثر"
+},
+{
+"t": "focus",
+"w": "لماذا"
+}
+],
+"src": "هناك نوع من النوم وهو النوم اليسير من القاعد"
+},
+{
+"id": "c026",
+"sectionId": "s2",
+"level": 1,
+"pattern": "method",
+"anchor": "تنجس الماء القليل",
+"q": "«وثالث الأقسام ما تنجّسا قليلُه حيث يلاقي نجسا»\nمتى يتنجس الماء القليل؟",
+"a": "بمجرد ملاقاة النجاسة، ولو لم يتغيّر؛ لأنه قليل.",
+"blocks": [
+{
+"type": "rule",
+"s": "بمجرد",
+"e": "قليل.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "متى"
+}
+],
+"src": "يصير الماء نجسا اذا كان الماء قليلا بمجرد ملاقات النجاسه"
+},
+{
+"id": "c027",
+"sectionId": "s2",
+"level": 1,
+"pattern": "method",
+"anchor": "تنجس الماء الكثير",
+"q": "«أو بتغيّرٍ ولو يسيرا حيث يكون ماؤه كثيرا»\nمتى يتنجس الماء الكثير؟",
+"a": "لا يتنجس إلا بالتغيّر، ولو كان التغيّر يسيرًا.",
+"blocks": [
+{
+"type": "rule",
+"s": "لا",
+"e": "يسيرًا.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "متى"
+}
+],
+"src": "الماء الكثير ايها الاخوه الكرام لا يتنجس الا بالتغير"
+},
+{
+"id": "c028",
+"sectionId": "s2",
+"level": 4,
+"pattern": "compare",
+"anchor": "القليل والكثير إذا لم تغيّرهما النجاسة",
+"q": "وقعت نجاسة في الماء ولم تغيّره. ما الفرق بين القليل والكثير؟",
+"a": "إن كان قليلًا يتنجس بمجرد وقوعها. وإن كان كثيرًا لا يتنجس بمجرد وقوعها، بل لا بد من التغيّر. أما إذا غيّرته فإنه يتنجس قليلًا كان أو كثيرًا.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "إن",
+"e": "وقوعها."
+},
+{
+"s": "وإن",
+"e": "التغيّر."
+}
+]
+},
+{
+"type": "alert",
+"s": "أما",
+"e": "كثيرًا."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "واما اذا وقعت فيه نجاسه ولم تغيره فانه ان كان قليلا"
+},
+{
+"id": "c029",
+"sectionId": "s2",
+"level": 2,
+"pattern": "method",
+"anchor": "رواية بول الآدمي وعذرته",
+"q": "«ينجُس ماءٌ مطلقًا في قولِ بغائط الإنسان أو ببولِ»\nما مضمون هذه الرواية في المذهب؟",
+"a": "بول الإنسان وعذرته المائعة ينجّسان الماء ولو كثيرًا لم يتغيّر. ما لم يبلغ حد المستبحر الذي يشق نزحه كالبحر والنهر. وأكثر المتأخرين على خلافها، فلم توضع في التشجير.",
+"blocks": [
+{
+"type": "rule",
+"s": "بول",
+"e": "يتغيّر.",
+"core": true
+},
+{
+"type": "exc",
+"s": "ما",
+"e": "والنهر."
+},
+{
+"type": "alert",
+"s": "وأكثر",
+"e": "التشجير."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "مضمون"
+}
+],
+"src": "البول والغائط من الانسان طبعا الغائط هنا"
+},
+{
+"id": "c030",
+"sectionId": "s2",
+"level": 6,
+"pattern": "calm",
+"anchor": "منزلة رواية بول الآدمي",
+"q": "رواية أن بول الآدمي ينجّس الماء الكثير — ما منزلتها في المذهب الحنبلي؟",
+"a": "رواية منصوصة عن الإمام أحمد، وهي مذهب أكثر المتقدمين. وأكثر المتأخرين على خلافها.",
+"blocks": [
+{
+"type": "ans",
+"s": "رواية",
+"e": "المتقدمين.",
+"core": true
+},
+{
+"type": "ans",
+"s": "وأكثر",
+"e": "خلافها.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "منزلتها"
+}
+],
+"src": "وهي روايه منصوصه عن الامام احمد وهي مذهب اكثر المتقدمين"
+},
+{
+"id": "c031",
+"sectionId": "s2",
+"level": 2,
+"pattern": "calm",
+"anchor": "حد الماء الكثير",
+"q": "«قلتُ: الكثيرُ قدرُ قلّتين، ودونه اليسيرُ دونَ مَيْنِ» (من الإحمرار)\nما حدّ الماء الكثير والقليل؟",
+"a": "الكثير ما بلغ قلّتين، والقليل ما دون القلتين. «دون مين» أي بلا كذب ولا شك — شرح هذا البيت إضافة تحريرية؛ لأنه من الإحمرار ولم يُشرح في الدروس.",
+"blocks": [
+{
+"type": "ans",
+"s": "الكثير",
+"e": "القلتين.",
+"core": true
+},
+{
+"type": "edit",
+"s": "«دون",
+"e": "الدروس."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حدّ"
+}
+],
+"src": "الماء القليل هو ما دون القلتين"
+},
+{
+"id": "c032",
+"sectionId": "s3",
+"level": 1,
+"pattern": "method",
+"anchor": "حكم الآنية",
+"q": "«كلُّ إناءٍ طاهرٍ مُباحُ إلا من النقدين»\nما الأصل في الآنية، وما المستثنى؟",
+"a": "الأصل أن كل إناء طاهر مباح. آنية الذهب والفضة (النقدين) محرّمة.",
+"blocks": [
+{
+"type": "rule",
+"s": "الأصل",
+"e": "مباح.",
+"core": true
+},
+{
+"type": "exc",
+"s": "آنية",
+"e": "محرّمة."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الأصل"
+},
+{
+"t": "focus",
+"w": "المستثنى"
+}
+],
+"src": "اذا الانيه المباحه هي الاصل والانيه المحرمه"
+},
+{
+"id": "c033",
+"sectionId": "s3",
+"level": 2,
+"pattern": "calm",
+"anchor": "الضبة",
+"q": "ما الضبة في باب الآنية عند الفقهاء الحنابلة؟",
+"a": "إناء انكسر، فيضع صاحبه شيئًا يجبر به كسر الإناء ويلحمه.",
+"blocks": [
+{
+"type": "def",
+"s": "إناء",
+"e": "ويلحمه."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الضبة"
+}
+],
+"src": "الضبه صورتها ان اناء انكسر"
+},
+{
+"id": "c034",
+"sectionId": "s3",
+"level": 2,
+"pattern": "method",
+"anchor": "شروط جواز الضبة",
+"q": "«لكن باحوا بحلّ ضبّةٍ يسيرةٍ من الفضة حيث غرضٌ لها حصل»\nما شروط جواز الضبة من النقدين؟",
+"a": "أن تكون ضبة. أن تكون يسيرة لا كبيرة. أن تكون من فضة لا من ذهب. أن تكون لحاجة لا للزينة.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "أن",
+"e": "ضبة."
+},
+{
+"s": "أن",
+"e": "كبيرة."
+},
+{
+"s": "أن",
+"e": "ذهب."
+},
+{
+"s": "أن",
+"e": "للزينة."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "شروط"
+}
+],
+"src": "الشرط الاول تكون ضبه الشرط الثاني يسيره"
+},
+{
+"id": "c035",
+"sectionId": "s3",
+"level": 2,
+"pattern": "calm",
+"anchor": "آنية الكفار",
+"q": "«والأصلُ في آنيةِ الكُفّارِ طهارةٌ حِلٌّ على المختارِ» (من الإحمرار)\nما الأصل في آنية الكفار؟",
+"a": "الطهارة والحِلّ على القول المختار. شرح هذا البيت إضافة تحريرية؛ لأنه من الإحمرار ولم يُشرح في الدروس.",
+"blocks": [
+{
+"type": "ans",
+"s": "الطهارة",
+"e": "المختار.",
+"core": true
+},
+{
+"type": "edit",
+"s": "شرح",
+"e": "الدروس."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الأصل"
+}
+],
+"src": "[الإحمرار ٢]"
+},
+{
+"id": "c036",
+"sectionId": "s4",
+"level": 1,
+"pattern": "method",
+"anchor": "النجاسات في «النظم الجلي»",
+"q": "عدّد الأعيان النجسة التسع في باب النجاسة من «النظم الجلي».",
+"a": "بول ما لا يؤكل. غائط ما لا يؤكل. الدم. الميتة. القيء من المعدة. المذي. الودي. المحرّم الأكل الأكبر من الهرة. المائع المسكر (الخمر).",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "بول",
+"e": "يؤكل."
+},
+{
+"s": "غائط",
+"e": "يؤكل."
+},
+{
+"s": "الدم.",
+"e": "الدم."
+},
+{
+"s": "الميتة.",
+"e": "الميتة."
+},
+{
+"s": "القيء",
+"e": "المعدة."
+},
+{
+"s": "المذي.",
+"e": "المذي."
+},
+{
+"s": "الودي.",
+"e": "الودي."
+},
+{
+"s": "المحرّم",
+"e": "الهرة."
+},
+{
+"s": "المائع",
+"e": "(الخمر)."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "التسع"
+}
+],
+"src": "ذكر النجاسات وذكر منها ثمانيه اليوم سناخذ التاسع"
+},
+{
+"id": "c037",
+"sectionId": "s4",
+"level": 2,
+"pattern": "method",
+"anchor": "بول وغائط الحيوان",
+"q": "ما حكم بول الحيوان وغائطه في المذهب الحنبلي، بحسب أكل لحمه؟",
+"a": "ما لا يؤكل لحمه بوله وغائطه نجس، وما يؤكل لحمه بوله وغائطه طاهر. مثال غير المأكول: الكلب والخنزير والذئب والقرد. ومثال المأكول: الإبل والبقر والغنم.",
+"blocks": [
+{
+"type": "rule",
+"s": "ما",
+"e": "طاهر.",
+"core": true
+},
+{
+"type": "ans",
+"s": "مثال",
+"e": "والغنم.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "ونفهم بمفهوم المخالفه يعني عكس الكلام"
+},
+{
+"id": "c038",
+"sectionId": "s4",
+"level": 3,
+"pattern": "quran",
+"anchor": "حديث العرنيين",
+"q": "أمر النبي ﷺ العرنيين أن يشربوا من أبوال إبل الصدقة.\nعلى أي حكم يُستدل به؟",
+"a": "على أن بول الحيوان المأكول اللحم طاهر. ويوافق مفهوم قول الناظم «بولٌ وغائطٌ لما لا يؤكلُ».",
+"blocks": [
+{
+"type": "ans",
+"s": "على",
+"e": "طاهر.",
+"core": true
+},
+{
+"type": "wajh",
+"s": "ويوافق",
+"e": "يؤكلُ»."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "أي حكم"
+}
+],
+"src": "امر العرانيين ان يشربوا من ابوال ابل الصدقه"
+},
+{
+"id": "c039",
+"sectionId": "s4",
+"level": 2,
+"pattern": "method",
+"anchor": "العفو عن يسير النجاسة",
+"q": "ما الأصل في يسير النجاسات؟ وما الذي يُستثنى؟",
+"a": "الأصل أنه لا يُعفى عن يسيرها. الدم يُعفى عن يسيره.",
+"blocks": [
+{
+"type": "rule",
+"s": "الأصل",
+"e": "يسيرها.",
+"core": true
+},
+{
+"type": "exc",
+"s": "الدم",
+"e": "يسيره."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الأصل"
+},
+{
+"t": "focus",
+"w": "يُستثنى"
+}
+],
+"src": "النجاسات الاصل انه لا يعفى عن يسيرها"
+},
+{
+"id": "c040",
+"sectionId": "s4",
+"level": 2,
+"pattern": "calm",
+"anchor": "قيد العفو عن يسير الدم",
+"q": "«في يابسٍ يُعفى يسيرٌ من دمِ من طاهرِ الحيوانِ لا في مطعمِ» (من الإحمرار)\nما قيود العفو عن يسير الدم؟",
+"a": "أن يكون من حيوان طاهر، وفي غير مائع ولا مطعوم. شرح هذا البيت إضافة تحريرية؛ لأنه من الإحمرار ولم يُشرح في الدروس.",
+"blocks": [
+{
+"type": "ans",
+"s": "أن",
+"e": "مطعوم.",
+"core": true
+},
+{
+"type": "edit",
+"s": "شرح",
+"e": "الدروس."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "قيود"
+}
+],
+"src": "[الإحمرار ٣]"
+},
+{
+"id": "c041",
+"sectionId": "s4",
+"level": 2,
+"pattern": "calm",
+"anchor": "المذي",
+"q": "ما المذي في باب النجاسات؟ وما حكمه في المذهب الحنبلي؟",
+"a": "سائل رقيق يخرج في مبادئ الشهوة. نجس.",
+"blocks": [
+{
+"type": "def",
+"s": "سائل",
+"e": "الشهوة."
+},
+{
+"type": "ruling",
+"s": "نجس.",
+"e": "نجس."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المذي"
+}
+],
+"src": "المذي هو سائل رقيق يخرج في مبادئ الشهوه"
+},
+{
+"id": "c042",
+"sectionId": "s4",
+"level": 2,
+"pattern": "calm",
+"anchor": "الودي",
+"q": "ما الودي في باب النجاسات؟ وما حكمه في المذهب الحنبلي؟",
+"a": "سائل قد يخرج عقب البول فيه شبه بالمني، وليس بالضرورة أن يخرج بعد كل بول. نجس.",
+"blocks": [
+{
+"type": "def",
+"s": "سائل",
+"e": "بول."
+},
+{
+"type": "ruling",
+"s": "نجس.",
+"e": "نجس."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الودي"
+}
+],
+"src": "والودي هو سائل قد يخرج عقب البول فيه شبه بالمني"
+},
+{
+"id": "c043",
+"sectionId": "s4",
+"level": 2,
+"pattern": "method",
+"anchor": "طهارة الحيوان حال الحياة",
+"q": "ما ضابط طهارة الحيوان غير المأكول وهو حيّ؟",
+"a": "ما كان مثل الهرة أو أصغر منها في الخلقة فهو طاهر، وما كان أكبر منها فنجس. مثال الأصغر: الفأر. أما المأكول فبدنه طاهر في الحياة.",
+"blocks": [
+{
+"type": "rule",
+"s": "ما",
+"e": "فنجس.",
+"core": true
+},
+{
+"type": "ans",
+"s": "مثال",
+"e": "الحياة.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ضابط"
+}
+],
+"src": "اما اذا كان مثل الهره او اصغر منها في الحجم كالفار"
+},
+{
+"id": "c044",
+"sectionId": "s4",
+"level": 3,
+"pattern": "quran",
+"anchor": "حديث الهرة",
+"q": "قال النبي ﷺ عن الهرة: «إنها ليست بنجس».\nكيف بُني عليه حكم سائر الحيوانات غير المأكولة؟",
+"a": "بالقياس: ما كان أصغر منها فطاهر، وما كان أكبر منها فنجس.",
+"blocks": [
+{
+"type": "ans",
+"s": "بالقياس:",
+"e": "فنجس.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "كيف"
+}
+],
+"src": "عن الهره انها ليست بنجس فيقاس عليها"
+},
+{
+"id": "c045",
+"sectionId": "s4",
+"level": 2,
+"pattern": "calm",
+"anchor": "المائع المسكر",
+"q": "«ومائعٌ من مسكرٍ» — ما المراد بالمائع في كتب الفقه؟ وما المائع المسكر وحكمه؟",
+"a": "المائع: السائل. والمائع المسكر هو الخمر شرعًا، وهو نجس؛ فإذا وقع على الإنسان وجب غسله قبل أن يصلي.",
+"blocks": [
+{
+"type": "def",
+"s": "المائع:",
+"e": "السائل."
+},
+{
+"type": "ans",
+"s": "والمائع",
+"e": "يصلي."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المائع"
+}
+],
+"src": "المائع هو السائل اذا قرات في كتب الفقه"
+},
+{
+"id": "c046",
+"sectionId": "s4",
+"level": 2,
+"pattern": "method",
+"anchor": "ما يُستثنى من نجاسة الميتة",
+"q": "«لا شعرُ ميتٍ ولا حوتٌ جرادٌ بشرُ»\nما الذي يُستثنى من نجاسة الميتة؟",
+"a": "شعر الميتة. حيوان الماء الذي لا يعيش إلا فيه كالسمك والحوت. الجراد وكل ما ليس له دم يسيل كالذباب. الإنسان فلا يتنجس بموته.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "شعر",
+"e": "الميتة."
+},
+{
+"s": "حيوان",
+"e": "والحوت."
+},
+{
+"s": "الجراد",
+"e": "كالذباب."
+},
+{
+"s": "الإنسان",
+"e": "بموته."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "يُستثنى"
+}
+],
+"src": "هناك عده استثناءات في النجاسات الاستثناء الاول"
+},
+{
+"id": "c047",
+"sectionId": "s4",
+"level": 3,
+"pattern": "quran",
+"anchor": "«أُحلّت لنا ميتتان ودمان»",
+"q": "«أُحلّت لنا ميتتان ودمان: أما الميتتان فالحوت والجراد»\nما الذي يدخل في «الحوت» هنا؟",
+"a": "جميع حيوان البحر الذي لا يعيش إلا في الماء؛ فميتته طاهرة.",
+"blocks": [
+{
+"type": "ans",
+"s": "جميع",
+"e": "طاهرة.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ما الذي يدخل"
+}
+],
+"src": "والحوت مقصود به جميع حيوان البحر"
+},
+{
+"id": "c048",
+"sectionId": "s4",
+"level": 1,
+"pattern": "method",
+"anchor": "تطهير النجاسة العينية",
+"q": "«وكلُّ أنجاسٍ فلا تُطهّرُ إلا تخلّلٌ لما يُخمّرُ»\nهل تطهر عين النجاسة؟ وما المستثنى؟",
+"a": "النجس بعينه لا يتحول إلى طاهر؛ فالكلب لو غُسل مليون مرة لا يطهر. الخمر إذا انقلبت خلًّا وزالت عنها صفة الإسكار تطهر.",
+"blocks": [
+{
+"type": "rule",
+"s": "النجس",
+"e": "يطهر.",
+"core": true
+},
+{
+"type": "exc",
+"s": "الخمر",
+"e": "تطهر."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل تطهر"
+},
+{
+"t": "focus",
+"w": "المستثنى"
+}
+],
+"src": "النجس بعينه لا يمكن ان يتحول الى طاهر"
+},
+{
+"id": "c049",
+"sectionId": "s4",
+"level": 4,
+"pattern": "compare",
+"anchor": "الكلب نفسه وما نجّسه الكلب",
+"q": "ما الفرق بين الكلب نفسه، والشيء الذي نجّسه الكلب، من جهة التطهير؟",
+"a": "الكلب نفسه نجاسة عينية لا تطهر ولو غُسل مليون مرة. أما الشيء الذي نجّسه الكلب فيمكن أن تُزال النجاسة عنه.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الكلب",
+"e": "مرة."
+},
+{
+"s": "أما",
+"e": "عنه."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "نعم اذا نجس الكلب شيئا يمكن ان نزيل النجاسه"
+},
+{
+"id": "c050",
+"sectionId": "s4",
+"level": 2,
+"pattern": "method",
+"anchor": "جلد الميتة المدبوغ",
+"q": "«مدبوغُ جلدِ الميتِ رجسٌ فيضُرّ»\nهل يطهر جلد الميتة بالدبغ في المذهب الحنبلي؟",
+"a": "لا يطهر بالدبغ؛ فهو نجس مدبوغًا وغير مدبوغ.",
+"blocks": [
+{
+"type": "rule",
+"s": "لا",
+"e": "مدبوغ.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يطهر"
+}
+],
+"src": "المذهب عند الامام احمد انه لا يطهر بالدبغ"
+},
+{
+"id": "c051",
+"sectionId": "s4",
+"level": 4,
+"pattern": "compare",
+"anchor": "استعمال جلد الميتة المدبوغ",
+"q": "«واعمِلْه في اليابس إن حيًّا طَهُر»\nما الفرق في جواز استعمال جلد الميتة المدبوغ بين حيوان طاهر في الحياة وحيوان نجس فيها؟",
+"a": "إن كان من حيوان طاهر في الحياة جاز استعماله في اليابسات دون السوائل. وإن كان من حيوان نجس في الحياة فلا يجوز استعماله أصلًا. وفي الحالين لا يطهر بالدبغ.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "إن",
+"e": "السوائل."
+},
+{
+"s": "وإن",
+"e": "أصلًا."
+}
+]
+},
+{
+"type": "alert",
+"s": "وفي",
+"e": "بالدبغ."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "اذا هذا اذا كان من حيوان طاهر واما اذا كان الجلد"
+},
+{
+"id": "c052",
+"sectionId": "s4",
+"level": 5,
+"pattern": "calm",
+"anchor": "استعمال جلد الشاة الميتة المدبوغ",
+"q": "تطبيق: جلد شاة ميتة مدبوغ — هل يوضع فيه ماء أو لبن أو عصير؟ وفيمَ يُستعمل؟",
+"a": "لا يوضع فيه السوائل، ويُستعمل في اليابسات كحفظ الأشياء والمحافظ.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "والمحافظ.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يوضع"
+}
+],
+"src": "لا تضع فيه ماء ولا لبنا ولا عصيرا"
+},
+{
+"id": "c053",
+"sectionId": "s5",
+"level": 1,
+"pattern": "method",
+"anchor": "طرق تطهير النجاسة",
+"q": "ما طرق تطهير النجاسة الأربع في «النظم الجلي»؟",
+"a": "غسلة واحدة للنجاسة على الأرض. سبع غسلات إحداها بالتراب لنجاسة الكلب والخنزير. الرش بالماء لبول الغلام الذي لم يأكل الطعام. سبع غسلات بلا تراب لسائر النجاسات.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "غسلة",
+"e": "الأرض."
+},
+{
+"s": "سبع",
+"e": "والخنزير."
+},
+{
+"s": "الرش",
+"e": "الطعام."
+},
+{
+"s": "سبع",
+"e": "النجاسات."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الأربع"
+}
+],
+"src": "طرق تطهير النجاسات عده انواع"
+},
+{
+"id": "c054",
+"sectionId": "s5",
+"level": 2,
+"pattern": "calm",
+"anchor": "«ما غار في أرضٍ فغسلةٌ»",
+"q": "«ما غار في أرضٍ فغسلةٌ» — ما المراد بـ«ما غار في الأرض»؟",
+"a": "ما كان على الأرض من النجاسة، فيكفي فيه غسلة واحدة. وأصل مادة «غار» تُطلق على ما انخفض.",
+"blocks": [
+{
+"type": "ans",
+"s": "ما",
+"e": "واحدة.",
+"core": true
+},
+{
+"type": "ans",
+"s": "وأصل",
+"e": "انخفض.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المراد"
+}
+],
+"src": "ومقصوده بقوله ما غار في الارض يعني ما كان على الارض"
+},
+{
+"id": "c055",
+"sectionId": "s5",
+"level": 2,
+"pattern": "method",
+"anchor": "التتريب في نجاسة الكلب",
+"q": "في نجاسة الكلب والخنزير: في أي الغسلات السبع يكون التراب؟",
+"a": "في إحدى الغسلات، ولا يُشترط أن تكون الأولى ولا الثانية. والتتريب: استعمال التراب.",
+"blocks": [
+{
+"type": "rule",
+"s": "في",
+"e": "الثانية.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والتتريب:",
+"e": "التراب.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "أي الغسلات"
+}
+],
+"src": "لا يشترط ان يكون في الغسله الاولى"
+},
+{
+"id": "c056",
+"sectionId": "s5",
+"level": 3,
+"pattern": "calm",
+"anchor": "دليل نجاسة الكلب والخنزير",
+"q": "بمَ ثبت حكم الغسل سبعًا مع التتريب في الكلب؟ وبمَ ثبت في الخنزير؟",
+"a": "الكلب بالحديث، والخنزير بالقياس على الكلب.",
+"blocks": [
+{
+"type": "ans",
+"s": "الكلب",
+"e": "الكلب.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "بمَ"
+}
+],
+"src": "اما بالنسبه للكلب فقد جاء ذكره في الحديث"
+},
+{
+"id": "c057",
+"sectionId": "s5",
+"level": 4,
+"pattern": "compare",
+"anchor": "الغسل والرش",
+"q": "ما الفرق بين الغسل والرش في تطهير النجاسة؟",
+"a": "الغسل: وضع الماء على الثوب ثم العصر ونحو ذلك. أما الرش فيكفي أن ترشّ الماء عليه رشًّا. والرش لا يكفي إلا في بول الغلام الذي لم يأكل الطعام.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الغسل:",
+"e": "ذلك."
+},
+{
+"s": "أما",
+"e": "رشًّا."
+}
+]
+},
+{
+"type": "alert",
+"s": "والرش",
+"e": "الطعام."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "واما الرش فيكفي ان ترش الماء عليه رشا"
+},
+{
+"id": "c058",
+"sectionId": "s5",
+"level": 2,
+"pattern": "calm",
+"anchor": "بول الغلام",
+"q": "«وفي بول الغلام الرشُّ بالماء اكتُفِ» — مَن الغلام المقصود؟",
+"a": "الغلام الذي لم يأكل الطعام بشهوة، ويقتصر في غذائه الأساس على لبن أمه.",
+"blocks": [
+{
+"type": "def",
+"s": "الغلام",
+"e": "أمه."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "مَن"
+}
+],
+"src": "والمقصود لم ياكل الطعام بشه يعني لم يشتهي الطعام"
+},
+{
+"id": "c059",
+"sectionId": "s5",
+"level": 5,
+"pattern": "method",
+"anchor": "تطهير الدم على الثوب",
+"q": "تطبيق: وقع على الثوب دم أو بول. كيف يُطهَّر في المذهب الحنبلي؟",
+"a": "بسبع غسلات بالماء، ولا يُشترط فيها التراب. والمسألة مما اختلف فيه العلماء، واشتراط السبع مذهب الإمام أحمد.",
+"blocks": [
+{
+"type": "ans",
+"s": "بسبع",
+"e": "التراب.",
+"core": true
+},
+{
+"type": "alert",
+"s": "والمسألة",
+"e": "أحمد."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "كيف"
+}
+],
+"src": "نفترض وقع على الثوب دم او وقع عليه بول"
+},
+{
+"id": "c060",
+"sectionId": "s6",
+"level": 1,
+"pattern": "method",
+"anchor": "سنن قضاء الحاجة",
+"q": "ما سنن قضاء الحاجة الست في «النظم الجلي»؟",
+"a": "التسمية والتعوّذ عند الدخول. تقديم اليسرى دخولًا. الابتعاد في الفضاء. الانتعال. تقديم اليمنى خروجًا. قول «غفرانك» والحمد عند الخروج.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "التسمية",
+"e": "الدخول."
+},
+{
+"s": "تقديم",
+"e": "دخولًا."
+},
+{
+"s": "الابتعاد",
+"e": "الفضاء."
+},
+{
+"s": "الانتعال.",
+"e": "الانتعال."
+},
+{
+"s": "تقديم",
+"e": "خروجًا."
+},
+{
+"s": "قول",
+"e": "الخروج."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الست"
+}
+],
+"src": "ذكر من السنن ان يقول الانسان عند دخول الخلاء"
+},
+{
+"id": "c061",
+"sectionId": "s6",
+"level": 3,
+"pattern": "quran",
+"anchor": "ذكر دخول الخلاء",
+"q": "«تسميةٌ تعوّذٌ بما عُهد» — ما الذكر المعهود عند دخول الخلاء؟",
+"a": "«بسم الله، أعوذ بالله من الخبث والخبائث». وهو ما ورد عن النبي ﷺ.",
+"blocks": [
+{
+"type": "ans",
+"s": "«بسم",
+"e": "والخبائث».",
+"core": true
+},
+{
+"type": "ans",
+"s": "وهو",
+"e": "ﷺ.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ما الذكر"
+}
+],
+"src": "بسم الله اعوذ بالله من الخبث والخبائث"
+},
+{
+"id": "c062",
+"sectionId": "s6",
+"level": 3,
+"pattern": "calm",
+"anchor": "علة الابتعاد في الفضاء",
+"q": "لماذا يُسن لمن يقضي حاجته في الفضاء أن يبتعد عن الناس؟",
+"a": "لأنه أستر لعورته، ولأن فيه بُعدًا عن إيذاء الناس بالرائحة والصوت. وستر العورة واجب، أما الابتعاد فمستحب. وجاء في الحديث: «كان إذا ذهب المذهب أبعد».",
+"blocks": [
+{
+"type": "ans",
+"s": "لأنه",
+"e": "والصوت.",
+"core": true
+},
+{
+"type": "alert",
+"s": "وستر",
+"e": "فمستحب."
+},
+{
+"type": "ans",
+"s": "وجاء",
+"e": "أبعد».",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "لماذا"
+}
+],
+"src": "الامر الاول ان هذا استر لعورته"
+},
+{
+"id": "c063",
+"sectionId": "s6",
+"level": 3,
+"pattern": "calm",
+"anchor": "الانتعال وتقديم اليمنى",
+"q": "ما علة سنية الانتعال عند قضاء الحاجة؟ وما علة تقديم اليمنى خروجًا؟",
+"a": "الانتعال للمحافظة على النظافة والطهارة، واليمنى تُقدَّم إلى الأشياء المكرّمة. وحديث الانتعال في إسناده مقال.",
+"blocks": [
+{
+"type": "ans",
+"s": "الانتعال",
+"e": "المكرّمة.",
+"core": true
+},
+{
+"type": "alert",
+"s": "وحديث",
+"e": "مقال."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "علة"
+}
+],
+"src": "فانه افضل له من جهه المحافظه على النظافه"
+},
+{
+"id": "c064",
+"sectionId": "s6",
+"level": 4,
+"pattern": "compare",
+"anchor": "ذكر الخروج من الخلاء",
+"q": "ما الفرق بين «غفرانك» و«الحمد لله الذي أذهب عني الأذى وعافاني» من جهة الثبوت؟",
+"a": "«غفرانك» ثابت في الأحاديث. أما «الحمد لله الذي أذهب عني الأذى وعافاني» فحديثه فيه ضعف. لكن العلماء يتسهّلون في الضعيف في مثل هذا من الأدعية والأذكار، فلا حرج أن يقوله.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "«غفرانك»",
+"e": "الأحاديث."
+},
+{
+"s": "أما",
+"e": "ضعف."
+}
+]
+},
+{
+"type": "alert",
+"s": "لكن",
+"e": "يقوله."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "وقول غفرانك ثابت في الاحاديث"
+},
+{
+"id": "c065",
+"sectionId": "s6",
+"level": 6,
+"pattern": "calm",
+"anchor": "ابن قاسم ودعاء الخروج",
+"q": "ماذا قال الشيخ عبد الرحمن بن قاسم في دعاء «الحمد لله الذي أذهب عني الأذى وعافاني» ونحوه؟",
+"a": "لا خلاف في مشروعية مثل هذه الأدعية.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "الأدعية.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ماذا قال"
+}
+],
+"src": "وقد قال الشيخ عبد الرحمن بن قاسم"
+},
+{
+"id": "c066",
+"sectionId": "s6",
+"level": 4,
+"pattern": "compare",
+"anchor": "استصحاب الذكر والمصحف في الخلاء",
+"q": "«ويُكره استصحابُ شيءٍ محترمْ كالذِّكر غيرَ مصحفٍ فذا حَرُمْ»\nما الفرق بين دخول الخلاء بما فيه ذكر الله ودخوله بالمصحف؟",
+"a": "دخوله بما فيه ذكر الله مكروه، إلا إذا وُجدت حاجة فتسقط الكراهة. أما دخوله بالمصحف فحرام؛ لأن تعظيم المصحف متعيّن وواجب.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "دخوله",
+"e": "الكراهة."
+},
+{
+"s": "أما",
+"e": "وواجب."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "فانه يكره له ان يدخل الخلاء بهذا الا اذا وجدت حاجه"
+},
+{
+"id": "c067",
+"sectionId": "s6",
+"level": 6,
+"pattern": "calm",
+"anchor": "المرداوي ودخول الخلاء بالمصحف",
+"q": "ماذا قال المرداوي في «الإنصاف» عن دخول الخلاء بالمصحف؟",
+"a": "ولا يشك في تحريمه عاقل.",
+"blocks": [
+{
+"type": "ans",
+"s": "ولا",
+"e": "عاقل.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ماذا قال"
+}
+],
+"src": "ولا يشك في تحريمه عاقل"
+},
+{
+"id": "c068",
+"sectionId": "s6",
+"level": 1,
+"pattern": "method",
+"anchor": "مكروهات قضاء الحاجة",
+"q": "ما مكروهات قضاء الحاجة الست في «النظم الجلي»؟",
+"a": "استصحاب ما فيه ذكر الله. الكلام. مسّ الفرج باليمين. التطهير باليمين. البول في شَقّ ونحوه. البول في إناء بلا حاجة.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "استصحاب",
+"e": "الله."
+},
+{
+"s": "الكلام.",
+"e": "الكلام."
+},
+{
+"s": "مسّ",
+"e": "باليمين."
+},
+{
+"s": "التطهير",
+"e": "باليمين."
+},
+{
+"s": "البول",
+"e": "ونحوه."
+},
+{
+"s": "البول",
+"e": "حاجة."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الست"
+}
+],
+"src": "يكمل الناظم المكروهات فيقول"
+},
+{
+"id": "c069",
+"sectionId": "s6",
+"level": 4,
+"pattern": "compare",
+"anchor": "مسّ الفرج باليمين والتطهير باليمين",
+"q": "«واشتغالُ اليمنى مسًّا وتطهيرًا» — كيف يكون التطهير باليمين دون مسّ؟",
+"a": "المسّ باليمين: أن يمسّ فرجه بيده اليمنى. أما التطهير باليمين فقد يُمسك الحجر بيمينه ويمسح به دون أن يمسّ الذكر. فإن لم يستطع الاستنجاء بغير اليمنى فالحاجة ترفع الكراهة.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "المسّ",
+"e": "اليمنى."
+},
+{
+"s": "أما",
+"e": "الذكر."
+}
+]
+},
+{
+"type": "alert",
+"s": "فإن",
+"e": "الكراهة."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "كيف"
+}
+],
+"src": "قد يمسك ال الانسان الحجر بيمينه"
+},
+{
+"id": "c070",
+"sectionId": "s6",
+"level": 3,
+"pattern": "calm",
+"anchor": "الكلام عند قضاء الحاجة",
+"q": "ما حكم الكلام أثناء قضاء الحاجة؟ ولماذا؟",
+"a": "مكروه؛ لما ورد في الخبر.",
+"blocks": [
+{
+"type": "ans",
+"s": "مكروه؛",
+"e": "الخبر.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "فالكلام اثناء قضاء الحاجه مكروه لما ورد في الخبر"
+},
+{
+"id": "c071",
+"sectionId": "s6",
+"level": 3,
+"pattern": "calm",
+"anchor": "البول في الشق وفي الإناء",
+"q": "آداب قضاء الحاجة: ما حكم البول في شقّ ونحوه، وفي إناء؟",
+"a": "مكروه فيهما؛ والإناء يُكره بلا حاجة، فإن وُجدت الحاجة فلا كراهة. والشق كحفرة في الصحراء؛ يقضي حاجته في مكان رخو غيرها، خشية أن تكون فيها حيوانات أو دواب.",
+"blocks": [
+{
+"type": "ans",
+"s": "مكروه",
+"e": "كراهة.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والشق",
+"e": "دواب.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "فانه يكره له ان يعمد اليه ويقضي فيه الحاجه"
+},
+{
+"id": "c072",
+"sectionId": "s6",
+"level": 1,
+"pattern": "method",
+"anchor": "استقبال القبلة عند قضاء الحاجة",
+"q": "«ويحرمُ استدبارٌ استقبالُ لقبلةٍ إلا إذا يُحالُ بحائلٍ»\nما حكم استقبال القبلة واستدبارها عند قضاء الحاجة؟",
+"a": "يحرم استقبالها واستدبارها، فيتجه يمينًا أو يسارًا عنها. إلا إذا كان بينه وبين القبلة حائل قريب، كالبنيان ودورات المياه في البيوت. والمسألة من رؤوس المسائل الخلافية.",
+"blocks": [
+{
+"type": "rule",
+"s": "يحرم",
+"e": "عنها.",
+"core": true
+},
+{
+"type": "exc",
+"s": "إلا",
+"e": "البيوت."
+},
+{
+"type": "alert",
+"s": "والمسألة",
+"e": "الخلافية."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "فلا يجوز له شرعا ان يتجه باتجاه القبله"
+},
+{
+"id": "c073",
+"sectionId": "s6",
+"level": 3,
+"pattern": "quran",
+"anchor": "قضاء النبي ﷺ حاجته في البنيان",
+"q": "قضى النبي ﷺ حاجته في البنيان مستدبرَ الكعبة.\nعلى أي حكم يُستدل به؟",
+"a": "على جواز استقبال القبلة واستدبارها في البنيان؛ لأن البنيان حائل.",
+"blocks": [
+{
+"type": "ans",
+"s": "على",
+"e": "حائل.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "أي حكم"
+}
+],
+"src": "والدليل على جوازه في البنيان فعل النبي"
+},
+{
+"id": "c074",
+"sectionId": "s6",
+"level": 5,
+"pattern": "method",
+"anchor": "الحائل في الصحراء",
+"q": "تطبيق: رجل في الصحراء والقبلة أمامه، وبينه وبينها صخرة قريبة أو سيارة قريبة. هل يحرم استقباله؟",
+"a": "لا يحرم؛ لأنها حائل يحول بينه وبين القبلة.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "القبلة.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يحرم"
+}
+],
+"src": "استقبل صخره قريبه منه او استقبل سياره قريبه"
+},
+{
+"id": "c075",
+"sectionId": "s6",
+"level": 1,
+"pattern": "method",
+"anchor": "محرّمات قضاء الحاجة",
+"q": "ما محرّمات قضاء الحاجة الست في «النظم الجلي»؟",
+"a": "دخول الخلاء بمصحف. استقبال القبلة واستدبارها بلا حائل. البول تحت شجرة مثمرة. البول في الطريق. البول في متحدَّث الناس. البول في الظل النافع.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "دخول",
+"e": "بمصحف."
+},
+{
+"s": "استقبال",
+"e": "حائل."
+},
+{
+"s": "البول",
+"e": "مثمرة."
+},
+{
+"s": "البول",
+"e": "الطريق."
+},
+{
+"s": "البول",
+"e": "الناس."
+},
+{
+"s": "البول",
+"e": "النافع."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الست"
+}
+],
+"src": "في اداب قضاء الحاجه السنن والمكروهات والمحرم"
+},
+{
+"id": "c076",
+"sectionId": "s6",
+"level": 3,
+"pattern": "calm",
+"anchor": "علة تحريم البول في الطريق والظل",
+"q": "ما علة تحريم البول تحت الشجرة المثمرة، وفي الطريق، ومتحدَّث الناس، والظل النافع؟",
+"a": "ما في ذلك من أذية للناس، وقد جاء ذلك في الأحاديث.",
+"blocks": [
+{
+"type": "ans",
+"s": "ما",
+"e": "الأحاديث.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "علة"
+}
+],
+"src": "وقد جاء ذلك في الاحاديث عن النبي صلى الله عليه وسلم لما في ذلك من اذيه"
+},
+{
+"id": "c077",
+"sectionId": "s6",
+"level": 4,
+"pattern": "calm",
+"anchor": "ضبط «مُتحدَّث»",
+"q": "«أو مُتحدَّثٍ وظلٍّ يُرتفق» — كيف تُضبط «متحدَّث»؟ وما معناها؟",
+"a": "بفتح الدال لا بكسرها، ومعناها مكان جلوس الناس للحديث.",
+"blocks": [
+{
+"type": "ans",
+"s": "بفتح",
+"e": "للحديث.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "كيف تُضبط"
+}
+],
+"src": "او متحدث هكذا بفتح الدال وليس بكسره"
+},
+{
+"id": "c078",
+"sectionId": "s7",
+"level": 2,
+"pattern": "calm",
+"anchor": "المستجمَر به",
+"q": "ما المستجمَر به في باب الاستجمار؟ ومثّل له.",
+"a": "الحجر أو المناديل أو الخِرَق التي تُستعمل في مسح الخارج من السبيل.",
+"blocks": [
+{
+"type": "def",
+"s": "الحجر",
+"e": "السبيل."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المستجمَر به"
+}
+],
+"src": "هو الحجر الحجر او المناديل او الخرق"
+},
+{
+"id": "c079",
+"sectionId": "s7",
+"level": 1,
+"pattern": "method",
+"anchor": "شروط المستجمَر به",
+"q": "«وكونُ ما استجمرتَ منه طاهرا منقّيًا شرطًا يُرى بلا مِرا»\nما شروط المستجمَر به؟",
+"a": "أن يكون طاهرًا. أن يكون منقيًا. أن يكون غير منهيّ عنه.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "أن",
+"e": "طاهرًا."
+},
+{
+"s": "أن",
+"e": "منقيًا."
+},
+{
+"s": "أن",
+"e": "عنه."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "شروط"
+}
+],
+"src": "شروط المستجمر به اول شرط من المستجمر به"
+},
+{
+"id": "c080",
+"sectionId": "s7",
+"level": 2,
+"pattern": "calm",
+"anchor": "الإنقاء في الاستجمار",
+"q": "ما المراد بالإنقاء المشترط في الاستجمار؟ وما الذي لا يُنقي؟",
+"a": "أن يزيل الخارج حتى يبقى أثر لا يزيله إلا الماء، وهذا الأثر معفو عنه. ولهذا لا يجزئ الأملس كالزجاج؛ لأنه لا ينقي المحل.",
+"blocks": [
+{
+"type": "def",
+"s": "أن",
+"e": "عنه."
+},
+{
+"type": "ans",
+"s": "ولهذا",
+"e": "المحل."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الإنقاء"
+}
+],
+"src": "والمنقي هو الذي يزيل الخارج حتى يبقى اثر لا يزيله الا الماء"
+},
+{
+"id": "c081",
+"sectionId": "s7",
+"level": 2,
+"pattern": "calm",
+"anchor": "«شرطًا يُرى بلا مِرا»",
+"q": "«منقّيًا شرطًا يُرى بلا مِرا» — ما المستفاد من قوله «شرطًا» ومن قوله «بلا مِرا»؟",
+"a": "أن الطهارة والإنقاء شرط لا مجرد أمر مستحب. و«بلا مِرا» أي بغير مراء ولا جدال؛ لأنه أمر ثبت الدليل والبرهان عليه.",
+"blocks": [
+{
+"type": "ans",
+"s": "أن",
+"e": "مستحب.",
+"core": true
+},
+{
+"type": "ans",
+"s": "و«بلا",
+"e": "عليه.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المستفاد"
+}
+],
+"src": "فهذا شرط من الشروط وليس فقط امرا مستحبا"
+},
+{
+"id": "c082",
+"sectionId": "s7",
+"level": 2,
+"pattern": "calm",
+"anchor": "تجاوز الخارج محله",
+"q": "«ولم يُجاوزْ خارجٌ محلَّه، وما يُجاوزْ أوجبنَّ غسلَه» (من الإحمرار)\nما حكم الخارج إذا تجاوز محله المعتاد؟",
+"a": "لا يكفي فيه الاستجمار، ويجب غسل ما جاوز. شرح هذا البيت إضافة تحريرية؛ لأنه من الإحمرار ولم يُشرح في الدروس.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "جاوز.",
+"core": true
+},
+{
+"type": "edit",
+"s": "شرح",
+"e": "الدروس."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "[الإحمرار ٤]"
+},
+{
+"id": "c083",
+"sectionId": "s7",
+"level": 2,
+"pattern": "method",
+"anchor": "ما لا يجزئ الاستجمار به",
+"q": "«لا يُجزئُ الروثُ ولا العظامُ ولا معظَّمٌ ولا طعامُ»\nما الأشياء التي لا يجزئ الاستجمار بها؟",
+"a": "الروث. العظام. المعظَّم كورقة فيها ذكر الله أو علوم نافعة. الطعام لحرمته وكرامته.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "الروث.",
+"e": "الروث."
+},
+{
+"s": "العظام.",
+"e": "العظام."
+},
+{
+"s": "المعظَّم",
+"e": "نافعة."
+},
+{
+"s": "الطعام",
+"e": "وكرامته."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "لا يجزئ"
+}
+],
+"src": "لا يجزئ الروث ولا العظام ولا معظم ولا طعام"
+},
+{
+"id": "c084",
+"sectionId": "s7",
+"level": 3,
+"pattern": "calm",
+"anchor": "الروث الطاهر في الاستجمار",
+"q": "روث الحيوان المأكول اللحم طاهر. فلماذا لا يجزئ الاستجمار به؟",
+"a": "لأنه جاء النهي عن الروث والعظام؛ فلا يصح سواء كان من مأكول أو غيره.",
+"blocks": [
+{
+"type": "ans",
+"s": "لأنه",
+"e": "غيره.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "لماذا"
+}
+],
+"src": "الروث لا يصح الاستجمار به سواء كان روثا"
+},
+{
+"id": "c085",
+"sectionId": "s7",
+"level": 3,
+"pattern": "calm",
+"anchor": "العظام في الاستجمار",
+"q": "ما حكم الاستجمار بعظم الدابة المذكّاة مع أنه ليس بنجس؟",
+"a": "لا يصح؛ لأن العظام منهيّ عنها. وعظام الميتة نجسة، وعظام المذكّاة ليست بنجس، والكل لا يصح الاستجمار به.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "عنها.",
+"core": true
+},
+{
+"type": "ans",
+"s": "وعظام",
+"e": "به.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "لكن اذا كانت عظام دابه مذكاه فانها ليست بنجس"
+},
+{
+"id": "c086",
+"sectionId": "s7",
+"level": 1,
+"pattern": "method",
+"anchor": "عدد المسحات في الاستجمار",
+"q": "«واشتُرط الثلاثُ من مرّاتِ وسُنّ أن يُوتر بالمسحاتِ»\nما العدد المشترط في الاستجمار؟ وماذا لو لم تُنقِ الثلاث؟",
+"a": "ثلاث مسحات يحصل بها الإنقاء. فإن لم تُنقِ الثلاث وجب أن يزيد رابعة.",
+"blocks": [
+{
+"type": "rule",
+"s": "ثلاث",
+"e": "الإنقاء.",
+"core": true
+},
+{
+"type": "ans",
+"s": "فإن",
+"e": "رابعة.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "العدد المشترط"
+}
+],
+"src": "اذا لابد من ثلاث مرات ولا بد ان تكون"
+},
+{
+"id": "c087",
+"sectionId": "s7",
+"level": 2,
+"pattern": "method",
+"anchor": "الإيتار في الاستجمار",
+"q": "أنقى المحلّ بأربع مسحات. ماذا يُسن له؟ ولماذا؟",
+"a": "يُسن أن يزيد خامسة؛ ليقطع على وتر. والوتر عكس الشفع، أي عدد فردي: ثلاث أو خمس أو سبع.",
+"blocks": [
+{
+"type": "ans",
+"s": "يُسن",
+"e": "وتر.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والوتر",
+"e": "سبع.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ماذا يُسن"
+}
+],
+"src": "يستحب ان يزيد خامسه وهذا هو العدد المستحب"
+},
+{
+"id": "c088",
+"sectionId": "s7",
+"level": 4,
+"pattern": "calm",
+"anchor": "المسحة الواحدة",
+"q": "المسحة الواحدة وتر. فهل يحصل بها الإجزاء في الاستجمار؟",
+"a": "لا؛ لأن أقل شيء ثلاث مرات.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا؛",
+"e": "مرات.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يحصل"
+}
+],
+"src": "نقول لا الواحد لا يحصل به الاجزاء"
+},
+{
+"id": "c089",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "«وحدُّه» في كتب الفقه",
+"q": "إذا قرأت في كتب أهل العلم «وحدُّه»، فما معناه؟",
+"a": "وتعريفه؛ فالحد هو التعريف.",
+"blocks": [
+{
+"type": "ans",
+"s": "وتعريفه؛",
+"e": "التعريف.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "معناه"
+}
+],
+"src": "الحد هو التعريف يعني اذا قرات في كتب اهل العلم"
+},
+{
+"id": "c090",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "الوضوء",
+"q": "«وحدُّه استعمالُ ماءٍ قد طَهُر بنيّةٍ في كلّ عضوٍ قد شُهر في آية الوضوء»\nما تعريف الوضوء؟",
+"a": "استعمال ماء طهور بنية في أعضاء الوضوء الأربعة. وهي المذكورة في آية الوضوء: الوجه، واليدان، والرأس، والرجلان.",
+"blocks": [
+{
+"type": "def",
+"s": "استعمال",
+"e": "الأربعة."
+},
+{
+"type": "ans",
+"s": "وهي",
+"e": "والرجلان."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "تعريف"
+}
+],
+"src": "اذا تعريف الوضوء هو استعمال ماء طهور بنيه"
+},
+{
+"id": "c091",
+"sectionId": "s8",
+"level": 4,
+"pattern": "compare",
+"anchor": "الشرط والفرض في الوضوء",
+"q": "ما الفرق بين شروط الوضوء وفروضه في المذهب الحنبلي؟",
+"a": "الشروط أمور تتوقف صحة الوضوء على وجودها، ولا يلزم من وجودها الصحة، ككون الماء طهورًا. أما الفروض فهي الأجزاء التي يتكون منها الوضوء، كغسل الوجه واليدين والرجلين.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الشروط",
+"e": "طهورًا."
+},
+{
+"s": "أما",
+"e": "والرجلين."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "الشروط هي امور يتوقف على تتوقف صحه العباده"
+},
+{
+"id": "c092",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "سنن الوضوء",
+"q": "ما المراد بسنن الوضوء؟ وما أثر تركها على صحته؟",
+"a": "أمور مستحبة مرغّب فيها: يُثاب الإنسان إذا فعلها، ولا يأثم إذا تركها، ولا يبطل الوضوء بتركها.",
+"blocks": [
+{
+"type": "def",
+"s": "أمور",
+"e": "بتركها."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المراد"
+}
+],
+"src": "والسنن السنن هي امور مستحبه مرغب فيها"
+},
+{
+"id": "c093",
+"sectionId": "s8",
+"level": 1,
+"pattern": "method",
+"anchor": "شروط الوضوء",
+"q": "ما شروط الوضوء الثمانية في «النظم الجلي»؟",
+"a": "الإسلام. العقل. طهورية الماء. إباحة الماء. عدم ما يمنع وصول الماء إلى البشرة. الفراغ من الاستنجاء أو الاستجمار. النية. دخول الوقت لدائم الحدث.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "الإسلام.",
+"e": "الإسلام."
+},
+{
+"s": "العقل.",
+"e": "العقل."
+},
+{
+"s": "طهورية",
+"e": "الماء."
+},
+{
+"s": "إباحة",
+"e": "الماء."
+},
+{
+"s": "عدم",
+"e": "البشرة."
+},
+{
+"s": "الفراغ",
+"e": "الاستجمار."
+},
+{
+"s": "النية.",
+"e": "النية."
+},
+{
+"s": "دخول",
+"e": "الحدث."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الثمانية"
+}
+],
+"src": "شروطه الاسلام ثم العقل طهاره الماء"
+},
+{
+"id": "c094",
+"sectionId": "s8",
+"level": 3,
+"pattern": "calm",
+"anchor": "شرط الإسلام في الوضوء",
+"q": "شرط الإسلام في الوضوء: لماذا لا يصح الوضوء من الكافر؟",
+"a": "لأن نيته باطلة، ولأن العمل لا يُقبل إلا من المسلم. فالإسلام شرط لقبول جميع الأعمال.",
+"blocks": [
+{
+"type": "ans",
+"s": "لأن",
+"e": "المسلم.",
+"core": true
+},
+{
+"type": "ans",
+"s": "فالإسلام",
+"e": "الأعمال.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "لماذا"
+}
+],
+"src": "لان نيته باطله ولان العمل لا يقبل الا من المسلم"
+},
+{
+"id": "c095",
+"sectionId": "s8",
+"level": 4,
+"pattern": "calm",
+"anchor": "«طهارة الماء» في شروط الوضوء",
+"q": "«طهارةُ الماءِ كذاك الحِلُّ» — هل المراد بطهارة الماء كونه طاهرًا؟",
+"a": "لا؛ المراد كونه طهورًا، فالوضوء لا يصح بالطاهر وإنما بالطهور فقط. ويبيّنه كلام الناظم في أقسام المياه.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا؛",
+"e": "فقط.",
+"core": true
+},
+{
+"type": "ans",
+"s": "ويبيّنه",
+"e": "المياه.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المراد"
+}
+],
+"src": "ومراده بطهاره الماء يعني كون الماء"
+},
+{
+"id": "c096",
+"sectionId": "s8",
+"level": 5,
+"pattern": "method",
+"anchor": "الوضوء بماء مسروق",
+"q": "تطبيق: دخل البقالة فأخذ قارورة ماء وهرب، ثم توضأ بها. ما حكم وضوئه؟",
+"a": "غير صحيح؛ لأنه يُشترط أن يكون الماء مباحًا.",
+"blocks": [
+{
+"type": "ans",
+"s": "غير",
+"e": "مباحًا.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "دخل الى البقاله واخذ قاروره من الماء وهرب"
+},
+{
+"id": "c097",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "عدم المانع في الأعضاء",
+"q": "ما المراد بشرط «عدم المانع في الأعضاء»؟ ومثّل له.",
+"a": "عدم وجود ما يمنع وصول الماء إلى البشرة. كالمناكير على الأظفار، أو لصق أو دهان أو بويا على الجلد.",
+"blocks": [
+{
+"type": "def",
+"s": "عدم",
+"e": "البشرة."
+},
+{
+"type": "ans",
+"s": "كالمناكير",
+"e": "الجلد."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المراد"
+}
+],
+"src": "يعني عدم وجود ما يمنع وصول الماء الى البشره"
+},
+{
+"id": "c098",
+"sectionId": "s8",
+"level": 4,
+"pattern": "compare",
+"anchor": "شرط الفراغ من الاستنجاء",
+"q": "«كذا فراغُه من استنجاءِ» — هل يلزم الاستنجاء قبل كل وضوء؟",
+"a": "ليس المقصود أن يستنجي قبل كل وضوء. بل المقصود أن من قضى حاجته لا يتوضأ قبل أن يستنجي أو يستجمر، وهذا مع كل خارج من السبيلين.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "ليس",
+"e": "وضوء."
+},
+{
+"s": "بل",
+"e": "السبيلين."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يلزم"
+}
+],
+"src": "هل معنى هذا الكلام ان الانسان كل مره يذهب للوضوء"
+},
+{
+"id": "c099",
+"sectionId": "s8",
+"level": 3,
+"pattern": "quran",
+"anchor": "«إنما الأعمال بالنيات» في الوضوء",
+"q": "«إنما الأعمال بالنيات»\nاستيقظ فغسل وجهه ويديه للتنشيط، وتمضمض بالمعجون، ولم ينوِ وضوءًا ولا صلاة. ما حكم وضوئه؟",
+"a": "غير صحيح؛ لعدم النية، والنية شرط لصحة الوضوء.",
+"blocks": [
+{
+"type": "ans",
+"s": "غير",
+"e": "الوضوء.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ما حكم"
+}
+],
+"src": "انما الاعمال بالنيات لو انسان اراد يتوضا"
+},
+{
+"id": "c100",
+"sectionId": "s8",
+"level": 2,
+"pattern": "method",
+"anchor": "دائم الحدث",
+"q": "«ثم لدائم الحدث دخولُ وقت فرضه شرطٌ حدث»\nمتى يتوضأ دائم الحدث؟ وما حكم ما يخرج منه بعد ذلك؟",
+"a": "لا يتوضأ إلا بعد دخول وقت الصلاة، فيتوضأ لكل وقت. ثم يصلي بقية الوقت، ولا يضره ما خرج منه بعد ذلك من غير إرادة.",
+"blocks": [
+{
+"type": "rule",
+"s": "لا",
+"e": "وقت.",
+"core": true
+},
+{
+"type": "ans",
+"s": "ثم",
+"e": "إرادة.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "متى"
+},
+{
+"t": "focus",
+"w": "ما حكم"
+}
+],
+"src": "نقول يتوضا اذا دخل وقت الصلاه ثم ي صلي بقيه الوقت"
+},
+{
+"id": "c101",
+"sectionId": "s8",
+"level": 5,
+"pattern": "calm",
+"anchor": "أمثلة دائم الحدث",
+"q": "مَن دائم الحدث الذي يُشترط لوضوئه دخول الوقت؟ مثّل له.",
+"a": "سلس البول، والمستحاضة، وسلس الريح، ومن به جرح ينزف لا يرقأ. والدم الكثير إذا خرج من البدن ينقض الوضوء على المذهب.",
+"blocks": [
+{
+"type": "ans",
+"s": "سلس",
+"e": "يرقأ.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والدم",
+"e": "المذهب.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "مثّل"
+}
+],
+"src": "او مستحاظه مثلا الدم مستمر عندها او عنده سلس ريح"
+},
+{
+"id": "c102",
+"sectionId": "s8",
+"level": 4,
+"pattern": "compare",
+"anchor": "ما يجب في الوضوء",
+"q": "ما يجب في الوضوء نوعان. ما الفرق بينهما؟",
+"a": "الفروض لا تسقط سهوًا ولا عمدًا. أما الواجبات فتسقط في حال السهو، لكنها لا تسقط في حال العمد.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الفروض",
+"e": "عمدًا."
+},
+{
+"s": "أما",
+"e": "العمد."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "منها فروض لا تسقط سهوا ولا عمدا"
+},
+{
+"id": "c103",
+"sectionId": "s8",
+"level": 1,
+"pattern": "method",
+"anchor": "فروض الوضوء",
+"q": "«فروضُه الأغسالُ والمسحُ مع الـ ـولاءِ والترتيبِ تُحسنِ العملْ»\nما فروض الوضوء الستة؟",
+"a": "غسل الوجه. غسل اليدين مع المرفقين. مسح الرأس. غسل الرجلين مع الكعبين. الموالاة. الترتيب.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "غسل",
+"e": "الوجه."
+},
+{
+"s": "غسل",
+"e": "المرفقين."
+},
+{
+"s": "مسح",
+"e": "الرأس."
+},
+{
+"s": "غسل",
+"e": "الكعبين."
+},
+{
+"s": "الموالاة.",
+"e": "الموالاة."
+},
+{
+"s": "الترتيب.",
+"e": "الترتيب."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الستة"
+}
+],
+"src": "الاغسال يشمل غسل الوجه وغسل اليدين مع المرفقين"
+},
+{
+"id": "c104",
+"sectionId": "s8",
+"level": 3,
+"pattern": "quran",
+"anchor": "﴿فَاغْسِلُوا وُجُوهَكُمْ﴾",
+"q": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ﴾\nما حدّ الوجه الواجب غسله؟",
+"a": "ما تحصل به المواجهة: طولًا من منابت شعر الرأس إلى الأسفل، وعرضًا من الأذن إلى الأذن. ولو كان له لحية غسل ظاهرها ولو كانت مسترسلة.",
+"blocks": [
+{
+"type": "ans",
+"s": "ما",
+"e": "الأذن.",
+"core": true
+},
+{
+"type": "alert",
+"s": "ولو",
+"e": "مسترسلة."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حدّ"
+}
+],
+"src": "والوجه هو ما تحصل به المواجهه"
+},
+{
+"id": "c105",
+"sectionId": "s8",
+"level": 4,
+"pattern": "calm",
+"anchor": "المرفق والكوع",
+"q": "ما المرفق في غسل اليدين؟ وهل يسمى كوعًا؟",
+"a": "المرفق هو الذي يعتمد عليه الإنسان، وهو داخل في الغسل. ويسميه بعض الناس كوعًا، لكنه في اللغة لا يسمى كوعًا.",
+"blocks": [
+{
+"type": "ans",
+"s": "المرفق",
+"e": "الغسل.",
+"core": true
+},
+{
+"type": "ans",
+"s": "ويسميه",
+"e": "كوعًا.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المرفق"
+},
+{
+"t": "focus",
+"w": "كوعًا"
+}
+],
+"src": "يسمي بعض الناس كوع لكنه في اللغه لا يسمى كوعا"
+},
+{
+"id": "c106",
+"sectionId": "s8",
+"level": 2,
+"pattern": "method",
+"anchor": "ضابط الموالاة",
+"q": "ما ضابط الموالاة في الوضوء على المذهب؟ وما أثر انقطاعها؟",
+"a": "ألا يؤخّر غسل العضو حتى ينشف الذي قبله. فإن أخّر غسل اليدين حتى جفّ الماء عن الوجه لزمه أن يعيد الوضوء من أوله.",
+"blocks": [
+{
+"type": "rule",
+"s": "ألا",
+"e": "قبله.",
+"core": true
+},
+{
+"type": "ans",
+"s": "فإن",
+"e": "أوله.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ضابط"
+}
+],
+"src": "المذهب يقول ضابط الموالاه لا يؤخر غسل العضو"
+},
+{
+"id": "c107",
+"sectionId": "s8",
+"level": 2,
+"pattern": "method",
+"anchor": "الترتيب في الوضوء",
+"q": "ما الترتيب الواجب في الوضوء؟ وما حكم من بدأ بغسل رجليه؟",
+"a": "غسل الوجه. ثم غسل اليدين إلى المرفقين. ثم مسح الرأس. ثم غسل الرجلين. فلو بدأ بالرجلين لا يصح.",
+"blocks": [
+{
+"type": "steps",
+"seq": true,
+"items": [
+{
+"s": "غسل",
+"e": "الوجه."
+},
+{
+"s": "ثم",
+"e": "المرفقين."
+},
+{
+"s": "ثم",
+"e": "الرأس."
+},
+{
+"s": "ثم",
+"e": "الرجلين."
+}
+]
+},
+{
+"type": "alert",
+"s": "فلو",
+"e": "يصح."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الترتيب"
+}
+],
+"src": "لابد اول شيء غسل الوجه ثم غسل اليدين"
+},
+{
+"id": "c108",
+"sectionId": "s8",
+"level": 2,
+"pattern": "method",
+"anchor": "موضع التسمية في الوضوء",
+"q": "«واجبُه تسميةٌ في أوّلِ، أي: غسلِ كفّيه على القول الجليّ»\nمتى تجب التسمية في الوضوء؟",
+"a": "قبل أول الواجبات، أي قبل غسل الوجه. إلا القائم من نوم الليل الناقض للوضوء؛ فيجب عليه غسل كفيه ثلاثًا، فيسمّي قبل غسلهما.",
+"blocks": [
+{
+"type": "rule",
+"s": "قبل",
+"e": "الوجه.",
+"core": true
+},
+{
+"type": "exc",
+"s": "إلا",
+"e": "غسلهما."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "متى"
+}
+],
+"src": "التسميه قبل اول الواجبات يعني ايش"
+},
+{
+"id": "c109",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "حكم التسمية في الوضوء",
+"q": "ما حكم التسمية في الوضوء؟ وما حكم من نسيها؟",
+"a": "واجبة، وتسقط في حال السهو، ولا تسقط في حال العمد.",
+"blocks": [
+{
+"type": "ans",
+"s": "واجبة،",
+"e": "العمد.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "الواجب فيه التسميه في اوله"
+},
+{
+"id": "c110",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "المضمضة والاستنشاق في الوضوء",
+"q": "«والفمُ والأنفُ لديهم دخلا في الوجه» — ما حكم المضمضة والاستنشاق في الوضوء على المذهب؟",
+"a": "فرض؛ لأنهما جزء من غسل الوجه. والمضمضة: إدخال الماء الفم وتحريكه فيه ثم لفظه.",
+"blocks": [
+{
+"type": "ans",
+"s": "فرض؛",
+"e": "الوجه.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والمضمضة:",
+"e": "لفظه.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "فالمضمضه اللي هي غسل الفم هذه جزء من غسل الوجه"
+},
+{
+"id": "c111",
+"sectionId": "s8",
+"level": 3,
+"pattern": "calm",
+"anchor": "مسح الأذنين",
+"q": "«ثم الأذنَ في الرأس اجعلا» — ما حكم مسح الأذنين في الوضوء؟ ولماذا؟",
+"a": "فرض يدخل في مسح الرأس؛ لأن الأذنين من الرأس كما جاء في بعض الأحاديث.",
+"blocks": [
+{
+"type": "ans",
+"s": "فرض",
+"e": "الأحاديث.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+},
+{
+"t": "focus",
+"w": "لماذا"
+}
+],
+"src": "فان الاذنين من الراس كما جاء ذلك في بعض الاحاديث"
+},
+{
+"id": "c112",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "«نُدب» في كلام الفقهاء",
+"q": "«لكن قد نُدب تقديمُ هذين على الوجه» — ما معنى «نُدب»؟",
+"a": "سُنّ؛ فالمندوب هو المسنون، والندب هو السنة.",
+"blocks": [
+{
+"type": "ans",
+"s": "سُنّ؛",
+"e": "السنة.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "معنى"
+}
+],
+"src": "ندب يعني سنه المندوب هو المسنون"
+},
+{
+"id": "c113",
+"sectionId": "s8",
+"level": 1,
+"pattern": "method",
+"anchor": "سنن الوضوء",
+"q": "عدّد سنن الوضوء العشر في «النظم الجلي» (الأبيات 46–49).",
+"a": "تقديم المضمضة والاستنشاق على الوجه. السواك. غسل الكفين ثلاثًا. التيامن. إطالة الغرة والتحجيل. استصحاب ذكر النية. الدلك. التثليث للمغسول. التخليل. الذكر بعده.",
+"blocks": [
+{
+"type": "steps",
+"seq": false,
+"items": [
+{
+"s": "تقديم",
+"e": "الوجه."
+},
+{
+"s": "السواك.",
+"e": "السواك."
+},
+{
+"s": "غسل",
+"e": "ثلاثًا."
+},
+{
+"s": "التيامن.",
+"e": "التيامن."
+},
+{
+"s": "إطالة",
+"e": "والتحجيل."
+},
+{
+"s": "استصحاب",
+"e": "النية."
+},
+{
+"s": "الدلك.",
+"e": "الدلك."
+},
+{
+"s": "التثليث",
+"e": "للمغسول."
+},
+{
+"s": "التخليل.",
+"e": "التخليل."
+},
+{
+"s": "الذكر",
+"e": "بعده."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "العشر"
+}
+],
+"src": "ما هي سنن الوضوء قال الناظم لكن قد ندب"
+},
+{
+"id": "c114",
+"sectionId": "s8",
+"level": 4,
+"pattern": "compare",
+"anchor": "الترتيب وتقديم المضمضة",
+"q": "لماذا كان الترتيب بين الأعضاء فرضًا، وتقديم المضمضة والاستنشاق على الوجه سنة؟",
+"a": "الترتيب فرض بين عضو وعضو آخر. أما المضمضة والاستنشاق فجزء من الوجه، والوجه كله عضو واحد، فتقديم جزء منه مستحب.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الترتيب",
+"e": "آخر."
+},
+{
+"s": "أما",
+"e": "مستحب."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "لماذا"
+}
+],
+"src": "لان المضمضه والاستنشاق هو جزء من الوجه"
+},
+{
+"id": "c115",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "غسل الكفين ثلاثًا",
+"q": "ما حكم غسل الكفين ثلاثًا قبل الوضوء في المذهب الحنبلي؟",
+"a": "سنة. وواجب على القائم من نوم الليل.",
+"blocks": [
+{
+"type": "rule",
+"s": "سنة.",
+"e": "سنة.",
+"core": true
+},
+{
+"type": "exc",
+"s": "وواجب",
+"e": "الليل."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "ولكنه يكون واجبا في القائم من نوم الليل"
+},
+{
+"id": "c116",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "التيامن والسواك",
+"q": "ما المراد بالتيامن في الوضوء؟ ومتى يتسوّك المتوضئ؟",
+"a": "التيامن: البدء باليد اليمنى قبل اليسرى، وبالرجل اليمنى قبل اليسرى. ويتسوّك عند المضمضة.",
+"blocks": [
+{
+"type": "ans",
+"s": "التيامن:",
+"e": "اليسرى.",
+"core": true
+},
+{
+"type": "ans",
+"s": "ويتسوّك",
+"e": "المضمضة.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "التيامن"
+},
+{
+"t": "focus",
+"w": "متى"
+}
+],
+"src": "فالتيامن وهو البدء باليد اليمنى قبل اليد اليسرى"
+},
+{
+"id": "c117",
+"sectionId": "s8",
+"level": 3,
+"pattern": "quran",
+"anchor": "«تبلغ الحلية من المؤمن حيث يبلغ الوضوء»",
+"q": "«تبلغ الحلية من المؤمن حيث يبلغ الوضوء»\nعلى أي سنة يُستدل به؟ وهل هي واجبة؟",
+"a": "على إطالة الغرة والتحجيل: أن يزيد بعد المرفق وبعد الكعب. وهي مستحبة لا تجب.",
+"blocks": [
+{
+"type": "ans",
+"s": "على",
+"e": "الكعب.",
+"core": true
+},
+{
+"type": "alert",
+"s": "وهي",
+"e": "تجب."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "أي سنة"
+},
+{
+"t": "focus",
+"w": "واجبة"
+}
+],
+"src": "تبلغ الحليه الحليه من المؤمن حيث يبلغ الوضوء"
+},
+{
+"id": "c118",
+"sectionId": "s8",
+"level": 4,
+"pattern": "compare",
+"anchor": "استصحاب ذكر النية وحكمها",
+"q": "ما الفرق بين استصحاب ذكر النية واستصحاب حكمها في الوضوء؟",
+"a": "استصحاب ذكرها: أن يستحضر النية حتى يكمل الوضوء، وهو مستحب. أما استصحاب حكمها فأن ينوي في الأول ولا ينوي قطعها، وهو شرط.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "استصحاب",
+"e": "مستحب."
+},
+{
+"s": "أما",
+"e": "شرط."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "اذا عندنا فرق بين استصحاب النيه"
+},
+{
+"id": "c119",
+"sectionId": "s8",
+"level": 5,
+"pattern": "method",
+"anchor": "الشرود في أثناء الوضوء",
+"q": "تطبيق: نوى الوضوء في أوله ثم انشغل ذهنه عن النية في أثنائه. هل يضر؟",
+"a": "لا يضر؛ لأن الواجب أن ينوي في أوله ولا ينوي قطعها. والأكمل أن يستحضرها إلى أن يكمل.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "قطعها.",
+"core": true
+},
+{
+"type": "ans",
+"s": "والأكمل",
+"e": "يكمل.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يضر"
+}
+],
+"src": "فلو انشغل ذهنه بعد ذلك عن النيه في اثناء الوضوء لا يضر"
+},
+{
+"id": "c120",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "الدلك في الوضوء",
+"q": "ما حكم دلك الأعضاء في الوضوء؟ وهل يجزئ جريان الماء وحده؟",
+"a": "مستحب؛ وجريان الماء على العضو كافٍ ومجزئ.",
+"blocks": [
+{
+"type": "ans",
+"s": "مستحب؛",
+"e": "ومجزئ.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "حكم"
+}
+],
+"src": "فان هذا كاف ومجزئ لكن المستحب له"
+},
+{
+"id": "c121",
+"sectionId": "s8",
+"level": 2,
+"pattern": "method",
+"anchor": "التثليث في الوضوء",
+"q": "ما الذي يُثلَّث في الوضوء؟ وما الذي لا يُثلَّث؟",
+"a": "التثليث في المغسولات: الوجه، والمضمضة، والاستنشاق، واليدان. أما الممسوحات فلا تثليث فيها: فالرأس يُمسح مرة واحدة، وكذلك المسح على الخفين.",
+"blocks": [
+{
+"type": "rule",
+"s": "التثليث",
+"e": "واليدان.",
+"core": true
+},
+{
+"type": "exc",
+"s": "أما",
+"e": "الخفين."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الذي يُثلَّث"
+}
+],
+"src": "والتثليث انما يكون في المغسولات لا في الممسوحات"
+},
+{
+"id": "c122",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "التخليل في الوضوء",
+"q": "ما المراد بالتخليل من سنن الوضوء؟ وما نوعاه؟",
+"a": "إيصال الماء من خلال الأصابع، أو من خلال الشعر إلى البشرة. ونوعاه: تخليل الشعر، وتخليل الأصابع.",
+"blocks": [
+{
+"type": "def",
+"s": "إيصال",
+"e": "البشرة."
+},
+{
+"type": "ans",
+"s": "ونوعاه:",
+"e": "الأصابع."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "التخليل"
+}
+],
+"src": "عندنا التخليل على نوعين تخليل الشعر وتخليل الاصابع"
+},
+{
+"id": "c123",
+"sectionId": "s8",
+"level": 4,
+"pattern": "compare",
+"anchor": "اللحية الخفيفة والكثيفة",
+"q": "ما الفرق بين اللحية الخفيفة والكثيفة في الوضوء؟",
+"a": "الخفيفة التي تظهر البشرة من ورائها يجب إيصال الماء إلى بشرتها. أما الكثيفة فيجب غسل ظاهرها، ويستحب تخليلها ولا يجب.",
+"blocks": [
+{
+"type": "cols",
+"parts": [
+{
+"s": "الخفيفة",
+"e": "بشرتها."
+},
+{
+"s": "أما",
+"e": "يجب."
+}
+]
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الفرق"
+}
+],
+"src": "النوع الاول اللحيه التي تكون خفيفه"
+},
+{
+"id": "c124",
+"sectionId": "s8",
+"level": 3,
+"pattern": "quran",
+"anchor": "الذكر بعد الوضوء",
+"q": "ما الذكر المشروع بعد الفراغ من الوضوء؟ وما فضله؟",
+"a": "«أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله، اللهم اجعلني من التوابين واجعلني من المتطهرين». والجزء الأول في الصحيح، والثاني في السنن، وفضله: فُتحت له أبواب الجنة الثمانية.",
+"blocks": [
+{
+"type": "ans",
+"s": "«أشهد",
+"e": "المتطهرين».",
+"core": true
+},
+{
+"type": "ans",
+"s": "والجزء",
+"e": "الثمانية.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "الذكر"
+},
+{
+"t": "focus",
+"w": "فضله"
+}
+],
+"src": "اشهد ان لا اله الا الله وحده لا شريك له",
+"review": "نص الذكر يُنقل كاملًا ولا يُقسَّم الجواب المباشر"
+},
+{
+"id": "c125",
+"sectionId": "s8",
+"level": 6,
+"pattern": "calm",
+"anchor": "حديث الفقه في الدين",
+"q": "«من يرد الله به خيرًا يفقهه في الدين» — ما المستفاد منه لطالب العلم؟",
+"a": "أن التفقه في الدين علامة إرادة الله الخيرَ بالعبد، فيُحذَر الملل والكسل.",
+"blocks": [
+{
+"type": "ans",
+"s": "أن",
+"e": "والكسل.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "المستفاد"
+}
+],
+"src": "من يرد الله به خيرا يفقهه في الدين فهنيئا لكم"
+},
+{
+"id": "c126",
+"sectionId": "s4",
+"level": 6,
+"pattern": "calm",
+"anchor": "أهمية الحفظ",
+"q": "لماذا يُحثّ طالب العلم على حفظ المتن حفظًا متقنًا، لا على مجرد الاستماع؟",
+"a": "لأن الحفظ أساس في بناء طالب العلم، والمقتصر على الاستماع قد تتفلّت منه المعلومات بسرعة.",
+"blocks": [
+{
+"type": "ans",
+"s": "لأن",
+"e": "بسرعة.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "لماذا"
+}
+],
+"src": "الحفظ اساس في بناء طالب العلم"
+},
+{
+"id": "c127",
+"sectionId": "s8",
+"level": 3,
+"pattern": "calm",
+"anchor": "المضمضة والأذنان في «الأغسال» و«المسح»",
+"q": "«فروضه الأغسال والمسح» — ما الذي تشمله كلمة «الأغسال»، وكلمة «المسح»؟",
+"a": "الأغسال: غسل الوجه، واليدين مع المرفقين، والرجلين. والمسح: مسح الرأس. ومع الولاء والترتيب تتم الفروض ستة.",
+"blocks": [
+{
+"type": "ans",
+"s": "الأغسال:",
+"e": "الرأس.",
+"core": true
+},
+{
+"type": "ans",
+"s": "ومع",
+"e": "ستة.",
+"nolabel": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "تشمله"
+}
+],
+"src": "كلمه الاغسال هذه في كلام الناظم الاغسال يشمل"
+},
+{
+"id": "c128",
+"sectionId": "s2",
+"level": 5,
+"pattern": "method",
+"anchor": "غمس اليد في ماء كثير",
+"q": "تطبيق: قام من نوم الليل فغمس يده في ماء كثير قبل غسلها. هل يسلبه الطهورية؟",
+"a": "لا يؤثر؛ لأن الغمس إنما يؤثر في الماء القليل.",
+"blocks": [
+{
+"type": "ans",
+"s": "لا",
+"e": "القليل.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "هل يسلبه"
+}
+],
+"src": "لكن لو فرضنا انه غمس يده في البحر او في ماء كثير"
+},
+{
+"id": "c129",
+"sectionId": "s2",
+"level": 5,
+"pattern": "method",
+"anchor": "خزان فيه بول آدمي",
+"q": "تطبيق: خزان فيه 500 لتر وقع فيه بول إنسان ولم يتغيّر. ما حكمه على الرواية التي ذكرها الناظم؟",
+"a": "يتنجس حتى لو لم يتغيّر، وهذا خاص ببول الإنسان وغائطه المائع. وأكثر المتأخرين على خلاف هذه الرواية.",
+"blocks": [
+{
+"type": "ans",
+"s": "يتنجس",
+"e": "المائع.",
+"core": true
+},
+{
+"type": "alert",
+"s": "وأكثر",
+"e": "الرواية."
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ما حكمه"
+}
+],
+"src": "خزان 500 لتر 600 لتر في خزان فوقع فيها بول الانسان"
+},
+{
+"id": "c130",
+"sectionId": "s8",
+"level": 2,
+"pattern": "calm",
+"anchor": "شرط العقل في الوضوء",
+"q": "شرط العقل في الوضوء: ما حكم وضوء المجنون؟ ولماذا؟",
+"a": "غير صحيح؛ لأن المجنون لا تصح منه العبادات، لا الوضوء ولا غيره.",
+"blocks": [
+{
+"type": "ans",
+"s": "غير",
+"e": "غيره.",
+"core": true
+}
+],
+"marks": [
+{
+"t": "focus",
+"w": "ما حكم"
+}
+],
+"src": "اما المجنون فلا تصح منه العبادات لا الوضوء ولا غير الوضوء"
+}
+];
+
+/* ================= الخرائط ================= */
+var MAP_DATA = [
+  { id: "m1", sectionId: "orient", center: "كتاب الطهارة — الجزء الأول", nodes: [{"text": "المقدمة", "target": "s1"}, {"text": "المياه", "target": "s2"}, {"text": "الآنية", "target": "s3"}, {"text": "النجاسات", "target": "s4"}, {"text": "التطهير", "target": "s5"}, {"text": "قضاء الحاجة", "target": "s6"}, {"text": "الاستجمار", "target": "s7"}, {"text": "الوضوء", "target": "s8"}] },
+  /* m2: الخريطة التفصيلية للمحتوى — بياناتها في maps/nazm-jali.js (مصدر واحد للصفحة ولعارض الخرائط) */
+  (window.MOAD_MAPS || {})["moad_nazm-jali_01"] || null
+];
+
+(function () {
+  "use strict";
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function ayaWrap(s) { return esc(s).replace(/﴿[^﴾]*﴾/g, function (m) { return '<span class="aya sem-aya">' + m + "</span>"; }); }
+
+  /* ---- خريطة التوجيه ---- */
+  var mm = document.getElementById("mindmap");
+  if (mm) {
+    var m = MAP_DATA[0];
+    mm.innerHTML = '<div class="mm-center">' + esc(m.center) + '</div><div class="mm-branches">' + m.nodes.map(function (n) {
+      return '<a class="mm-node" href="#' + n.target + '">' + esc(n.text) + "</a>";
+    }).join("") + "</div>";
+  }
+
+  /* ---- الخريطة الذهنية: على الموبايل التحريك بيتفعّل بالضغط ---- */
+  var cmF = document.getElementById("cm-frame"), cmT = document.getElementById("cm-touch");
+  if (cmF && cmT) {
+    cmT.addEventListener("click", function () { cmF.classList.add("live"); });
+    document.addEventListener("touchstart", function (e) { if (!cmF.contains(e.target)) cmF.classList.remove("live"); }, { passive: true });
+  }
+
+  /* ---- الأسئلة التفاعلية ---- */
+  var Q = {}; QUIZ_DATA.forEach(function (q) { Q[q.id] = q; });
+  var state = {};
+  function updateScore(sec) {
+    var el = document.querySelector('.score[data-sec="' + sec + '"]'); if (!el) return;
+    var all = QUIZ_DATA.filter(function (q) { return q.sectionId === sec; });
+    var ok = all.filter(function (q) { return state[q.id] === true; }).length;
+    var tried = all.filter(function (q) { return state[q.id] !== undefined; }).length;
+    el.textContent = tried ? ok + " / " + all.length : "—";
+  }
+  document.querySelectorAll(".quiz-slot").forEach(function (slot) {
+    slot.innerHTML = slot.getAttribute("data-q").split(",").map(function (id) {
+      var q = Q[id.trim()]; if (!q) return "";
+      return '<div class="quiz" data-id="' + q.id + '"><div class="qh"><span>سؤال للفهم</span></div><div class="qq">' + ayaWrap(q.question) + '</div><div class="opts">' +
+        q.options.map(function (o, i) { return '<button type="button" class="op" data-i="' + i + '">' + ayaWrap(o) + "</button>"; }).join("") +
+        '</div><div class="fb"></div><button type="button" class="retry">إعادة المحاولة</button></div>';
+    }).join("");
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".quiz button") : null; if (!b) return;
+    var box = b.closest(".quiz"), q = Q[box.getAttribute("data-id")], fb = box.querySelector(".fb");
+    if (b.classList.contains("retry")) {
+      box.classList.remove("done-no"); box.querySelectorAll(".op").forEach(function (x) { x.classList.remove("ok", "no"); x.disabled = false; });
+      fb.className = "fb"; fb.innerHTML = ""; return;
+    }
+    if (box.classList.contains("answered") && state[q.id] === true) return;
+    var i = +b.getAttribute("data-i"), right = i === q.correctIndex;
+    box.querySelectorAll(".op").forEach(function (x) { x.disabled = true; });
+    b.classList.add(right ? "ok" : "no");
+    if (right) box.classList.add("answered"); else box.classList.add("done-no");
+    if (state[q.id] === undefined || right) state[q.id] = right;
+    fb.className = "fb show " + (right ? "ok" : "no");
+    fb.innerHTML = (right ? "✓ أحسنت. " : "✗ ليست هذه. ") + ayaWrap(q.explanation);
+    updateScore(q.sectionId);
+  });
+
+  /* ---- بطاقات المراجعة ---- */
+  var stage = document.getElementById("dk-stage"), pos = document.getElementById("dk-pos"), err = document.getElementById("dk-err");
+  var LABELS = {"all": "الكل", "s1": "١ المقدمة", "s2": "٢ المياه", "s3": "٣ الآنية", "s4": "٤ النجاسات", "s5": "٥ التطهير", "s6": "٦ قضاء الحاجة", "s7": "٧ الاستجمار", "s8": "٨ الوضوء"};
+  var filter = "all", list = CARDS_DATA.slice(), idx = 0, flipped = false;
+  var fl = document.getElementById("dk-filters");
+  fl.innerHTML = Object.keys(LABELS).map(function (k) { return '<button type="button" data-f="' + k + '"' + (k === "all" ? ' class="on"' : "") + ">" + LABELS[k] + "</button>"; }).join("");
+  fl.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    filter = b.getAttribute("data-f");
+    fl.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    list = CARDS_DATA.filter(function (c) { return filter === "all" || c.sectionId === filter; });
+    idx = 0; flipped = false; show();
+  });
+  function show() {
+    if (!window.ILM_ANKI) { stage.textContent = "تعذّر تحميل أداة البطاقات."; return; }
+    var c = list[idx];
+    try {
+      stage.innerHTML = ILM_ANKI.front(c) + (flipped ? '<div class="dk-back">' + ILM_ANKI.back(c) + "</div>" : '<div class="flip-hint">اضغط لإظهار الإجابة</div>');
+    } catch (ex) { stage.textContent = ex.message; }
+    pos.textContent = (idx + 1) + " / " + list.length;
+  }
+  stage.addEventListener("click", function () { flipped = !flipped; show(); });
+  stage.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipped = !flipped; show(); } });
+  document.getElementById("dk-next").addEventListener("click", function () { idx = (idx + 1) % list.length; flipped = false; show(); });
+  document.getElementById("dk-prev").addEventListener("click", function () { idx = (idx - 1 + list.length) % list.length; flipped = false; show(); });
+  document.getElementById("dk-dl").addEventListener("click", function () {
+    err.textContent = "";
+    try { ILM_ANKI.download(CARDS_DATA); } catch (ex) { err.textContent = ex.message; }
+  });
+  show();
+})();
+
+</script>
+
+<!-- 4) الهايلايت (آخر سكريبت في الصفحة) -->
+<script src="../../ilm-highlight.js" data-lecture-id="moad_nazm-jali_01"></script>
+<!-- HANDOFF (للجلسة الثانية — تُلحق بعد آخر بلوك في <main> قبل </main>)
+  أول بيت في الجزء الثاني: (50) «الْمَسْحُ لِلْخُفَّيْنِ فِي الْوُضُوءِ لَا ... فِي الْغُسْلِ حِلٌّ بِشُرُوطٍ فَاعْقِلَا» — يبدأ من منتصف الدرس 17 («ننتقل الآن إلى الكلام على المسح على الخفين»).
+  الأقسام: s9 المسح على الخفين والعمامة والجبيرة (الأبيات 50–56 + الإحمرار [٥][٦]، الدروس 17–19) — s10 نواقض الوضوء وأحكام المحدث (57–61، الدروس 19–21)
+           — s11 الغسل (62–69، الدروس 21–23) — s12 التيمم (70–77، الدروس 24–26) — s13 الحيض والنفاس والاستحاضة (78–88، الدروس 26–30 حتى الاستحاضة فقط؛ دروس الصلاة مستبعدة بقرار مازن).
+  آخر id: بطاقات c130 — أسئلة q37. data-lecture-id=moad_nazm-jali_01. الخريطة الختامية: فرعان جديدان (المسح والنواقض / الغسل والتيمم والحيض) في maps/nazm-jali.js.
+  الاختبار: يُعاد توزيعه عند الاستكمال على المحاضرة كلها (20 سؤالًا: 10 صح وخطأ + 10 اختر).
+  عند الاستكمال: تحديث chips وLABELS وorient وpart-note (نصه لا عنصره) وsrc row «هذا الجزء».
+-->
+</body>
+</html>
