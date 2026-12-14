@@ -384,10 +384,18 @@ a.lec-map:hover{ border-color:var(--ink-2); }
 .section-head p{ margin:0 0 10px; line-height:1.9; }
 .sec-pill{ background:#e7efe4; color:#2f5d3a; }
 .topnav a{ white-space:nowrap; }
+.topnav .nav-ico{ display:none; }
+/* ست تبويبات: لو الشاشة ضاقت، الشريط يتسحب أفقيًا بدل ما يكسر الهيدر */
+.topnav{ overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0; }
+.topnav::-webkit-scrollbar{ display:none; }
+@media (max-width:560px){
+  .topnav .nav-ico{ display:inline; }     /* الإعدادات أيقونة بس على الشاشات الصغيرة */
+  .topnav .nav-label{ display:none; }
+}
 @media (max-width:420px){
-  .brand-text{ display:none; }            /* على الموبايل: علامة «م» بس عشان التبويبات الأربعة تيجي في سطر واحد */
-  .topnav{ gap:2px; }
-  .topnav a{ padding:6px 8px; font-size:13px; }
+  .brand-text{ display:none; }            /* على الموبايل: علامة «م» بس عشان التبويبات تيجي في سطر واحد */
+  .topnav{ gap:0; }
+  .topnav a{ padding:6px 6px; font-size:12.5px; }
 }
 
 /* سلاسل الشرح جوه قسم (زي سيرة د. راغب السرجاني) */
