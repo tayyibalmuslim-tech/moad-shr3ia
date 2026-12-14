@@ -299,6 +299,9 @@
   }
   loadTreeCache();
 
+  // الفولدرات اللي التطبيق بيدوّر فيها على الملخصات: books + فولدر كل قسم في PLAN.sections
+  var TREE_RE = new RegExp("^(books|" + Object.keys(PLAN.sections || {}).map(function (k) { return PLAN.sections[k].folder; }).join("|") + ")/");
+
   function discover(force) {
     if (tree.loading) return;
     if (!force && tree.files && Date.now() - tree.at < TREE_TTL) return;
@@ -313,7 +316,7 @@
       })
       .then(function (json) {
         tree.files = (json.tree || []).filter(function (t) {
-          return t.type === "blob" && /^(books|tazkiya|sira)\//.test(t.path);
+          return t.type === "blob" && TREE_RE.test(t.path);
         }).map(function (t) { return t.path; });
         tree.at = Date.now();
         tree.error = null;
@@ -775,7 +778,7 @@
     return "وقتك على الكتاب قريب من التقدير. 👌";
   }
 
-  /* ---------------- أقسام التزكية والسيرة ---------------- */
+  /* ---------------- الأقسام المستقلة: تفسير، تزكية، سيرة، مختصرات ---------------- */
   /* شجرة الأقسام: قسم ← (علوم groups) ← سلاسل series ← محاضرات، + دروس متفرقة في كل فولدر */
   function nodeLessons(node) {
     var all = summariesFor(node);
@@ -849,8 +852,9 @@
       }).join("") + "</ol>";
     } else {
       html += '<div class="empty-sum"><p>' + emptyMsg + "</p>" +
-        '<p class="muted small">الملخص بيتعمل بآلية عمل المحاضرات (ملف HTML لكل درس)، ويترفع في فولدر <code>' + esc(node.folder) + "/</code> باسم رقم الدرس، زي <code>01.html</code> أو <code>01-الإخلاص.html</code>، وهيظهر هنا لوحده. معرّف الصفحة: <code>moad_" + esc(node.key) + "_01</code>." +
-        (node.section && node.group == null && node !== PLAN.sections[node.section] ? " ولو عندك سلسلة محاضرات كاملة (زي سلسلة السيرة)، ابعتلي قايمتها وتتضاف هنا كسلسلة." : "") + "</p></div>";
+        '<p class="muted small">' + (node.howto ||
+        ("الملخص بيتعمل بآلية عمل المحاضرات (ملف HTML لكل درس)، ويترفع في فولدر <code>" + esc(node.folder) + "/</code> باسم رقم الدرس، زي <code>01.html</code> أو <code>01-الإخلاص.html</code>، وهيظهر هنا لوحده. معرّف الصفحة: <code>moad_" + esc(node.key) + "_01</code>." +
+        (node.section && node.group == null && node !== PLAN.sections[node.section] ? " ولو عندك سلسلة محاضرات كاملة (زي سلسلة السيرة)، ابعتلي قايمتها وتتضاف هنا كسلسلة." : ""))) + "</p></div>";
     }
     return html + treeErrorNote() + folderButtons(node, "ارفع درس") + "</section>";
   }
@@ -1019,9 +1023,10 @@
     var h = location.hash.replace(/^#/, "");
     if (h.indexOf("/book/") === 0) return { name: "book", key: decodeURIComponent(h.slice(6)) };
     if (h === "/settings") return { name: "settings" };
-    if (h === "/tazkiya" || h === "/sira") return { name: "section", key: h.slice(1) };
-    var sm = h.match(/^\/(tazkiya|sira)\/(.+)$/);
-    if (sm) return { name: "sub", sec: sm[1], key: sm[2], parts: sm[2].split("/").map(decodeURIComponent) };
+    var isSec = function (k) { return Object.prototype.hasOwnProperty.call(PLAN.sections || {}, k); };
+    if (isSec(h.slice(1))) return { name: "section", key: h.slice(1) };
+    var sm = h.match(/^\/([^\/]+)\/(.+)$/);
+    if (sm && isSec(sm[1])) return { name: "sub", sec: sm[1], key: sm[2], parts: sm[2].split("/").map(decodeURIComponent) };
     return { name: "home" };
   }
 
