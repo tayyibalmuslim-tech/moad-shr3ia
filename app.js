@@ -11,9 +11,14 @@
   var TREE_TTL = 10 * 60 * 1000; // 10 دقايق
   var DAY = 86400000;
 
-  var BOOKS = PLAN.books;
+  var BOOKS = PLAN.books;                       // الخطة العامة (الرئيسية) — عليها الوتيرة بالساعات
+  var CBOOKS = PLAN.courseBooks || [];          // مواد المعاهد (الفقه واللغة) — الوتيرة بالفصول
+  var COURSES = PLAN.courses || {};
   var BOOK_BY_KEY = {};
-  BOOKS.forEach(function (b) { BOOK_BY_KEY[b.key] = b; });
+  BOOKS.concat(CBOOKS).forEach(function (b) { BOOK_BY_KEY[b.key] = b; });
+  var COL = { h: "الحفظ", a: "أساسي", t: "تكميلي", x: "إثرائي" };
+  var YEAR_NAMES = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة"];
+  var SEM_NAMES = ["", "الأول", "الثاني"];
   var LEVEL_BY_ID = {};
   PLAN.levels.forEach(function (l) { LEVEL_BY_ID[l.id] = l; });
   var STAGE_BY_ID = {};
@@ -88,7 +93,8 @@
       settings: {
         startDate: PLAN.defaults.startDate,
         hoursPerDay: PLAN.defaults.hoursPerDay,
-        realism: PLAN.defaults.realism
+        realism: PLAN.defaults.realism,
+        courses: {}   // { fiqh: { startDate, semMonths }, lugha: {...} } — الفاضي = افتراضي المعهد من data.js
       },
       books: {},
       side: {},
@@ -107,6 +113,17 @@
       if (h > 0 && h <= 16) base.settings.hoursPerDay = h;
       var r = parseFloat(s.settings.realism);
       if (r >= 1 && r <= 3) base.settings.realism = r;
+      if (s.settings.courses && typeof s.settings.courses === "object") {
+        Object.keys(COURSES).forEach(function (ck) {
+          var c = s.settings.courses[ck];
+          if (!c) return;
+          var o = {};
+          if (parseDate(c.startDate)) o.startDate = c.startDate;
+          var m = parseFloat(c.semMonths);
+          if (m >= 1 && m <= 12) o.semMonths = m;
+          base.settings.courses[ck] = o;
+        });
+      }
     }
     if (s.books && typeof s.books === "object") {
       Object.keys(s.books).forEach(function (k) {
@@ -288,8 +305,105 @@
     return { today: byDay[dateStr(today)] || 0, week: week, target: target, days: days, streak: streak };
   }
 
+  /* ---------------- المعاهد: الوتيرة بالفصول ---------------- */
+  var SEM_DAYS_PER_MONTH = 30.44;
+
+  function courseSettings(ck) {
+    var c = COURSES[ck], s = (state.settings.courses || {})[ck] || {};
+    return {
+      startDate: parseDate(s.startDate) ? s.startDate : c.defaults.startDate,
+      semMonths: s.semMonths > 0 ? s.semMonths : c.defaults.semMonths,
+      custom: !!(s.startDate || s.semMonths)
+    };
+  }
+
+  // اسم العمود: من سنة معيّنة المعهد بيسمّي «أساسي» «الدراسة»
+  function colName(c, col, year) {
+    return col === "a" && c.colA2From && year >= c.colA2From ? "الدراسة" : COL[col];
+  }
+  function semLabel(p) { return "السنة " + YEAR_NAMES[p.year] + " · الفصل " + SEM_NAMES[p.sem]; }
+  function semShort(p) { return "س" + p.year + " ف" + p.sem; }
+
+  // نسبة المادة جوه مكان معيّن: لو المادة متقسمة على أكتر من فصل في نفس المعهد (زي قطر الندى في البهوتي)
+  // كل فصل بياخد جزءه من النسبة: الجزء الأول = أول 50%، والتاني = الباقي
+  function placePct(key, pl) {
+    var b = BOOK_BY_KEY[key], pct = peekBook(key).pct;
+    var same = b.places.filter(function (p) { return p.course === pl.course; });
+    if (same.length < 2) return pct;
+    var i = same.indexOf(pl), n = same.length;
+    return clamp(pct * n - i * 100, 0, 100);
+  }
+
+  // الفصول مفرودة بالترتيب: [{ year, sem, idx, rows: [{ subject, items: [{ key, place }] }] }]
+  var SEMS_CACHE = {};
+  function courseSems(ck) {
+    if (SEMS_CACHE[ck]) return SEMS_CACHE[ck];
+    var c = COURSES[ck], out = [], byOrder = {};
+    c.items.forEach(function (it) { byOrder[it.place.order] = it; });
+    var order = 0;
+    c.years.forEach(function (yr, yi) {
+      yr.forEach(function (sem, si) {
+        var S = { year: yi + 1, sem: si + 1, idx: out.length, rows: [] };
+        sem.forEach(function (row) {
+          var R = { subject: row[0], items: [] };
+          ["h", "a", "t", "x"].forEach(function (col) {
+            (row[1][col] || []).forEach(function () { R.items.push(byOrder[order++]); });
+          });
+          S.rows.push(R);
+        });
+        out.push(S);
+      });
+    });
+    return (SEMS_CACHE[ck] = out);
+  }
+
+  // تقدم الفصل = متوسط نسب مواد الحفظ والأساسي والتكميلي (الإثرائي اختياري ومش داخل في الوتيرة)
+  function semStats(S) {
+    var core = 0, sum = 0, all = 0, done = 0, extra = 0, extraDone = 0;
+    S.rows.forEach(function (R) {
+      R.items.forEach(function (it) {
+        var p = placePct(it.key, it.place);
+        all++;
+        if (it.place.col === "x") { extra++; if (p >= 100) extraDone++; return; }
+        core++; sum += p; if (p >= 100) done++;
+      });
+    });
+    return { core: core, pct: core ? sum / core : 0, done: done, all: all, extra: extra, extraDone: extraDone };
+  }
+
+  function coursePace(ck) {
+    var cs = courseSettings(ck), sems = courseSems(ck), N = sems.length;
+    var semDays = cs.semMonths * SEM_DAYS_PER_MONTH;
+    var start = parseDate(cs.startDate), today = parseDate(todayStr());
+    var stats = sems.map(semStats);
+    var actual = stats.reduce(function (a, s) { return a + s.pct / 100; }, 0); // بالفصول
+    var cur = 0; while (cur < N && stats[cur].pct >= 99.5) cur++;
+    var out = { N: N, semDays: semDays, start: start, today: today, stats: stats, actual: actual, current: cur,
+      plannedEnd: addDays(start, Math.round(N * semDays)), settings: cs };
+    if (cur >= N) { out.phase = "finished"; return out; }
+    if (today < start) { out.phase = "before"; out.daysToStart = daysBetween(today, start); out.expectedIdx = 0; return out; }
+    var elapsedDays = daysBetween(start, today) + 1;
+    var expected = Math.min(N, elapsedDays / semDays);
+    out.elapsedDays = elapsedDays;
+    out.expected = expected;
+    out.expectedIdx = Math.min(N - 1, Math.floor(expected));
+    out.semDay = Math.min(Math.round(semDays), Math.round((expected - out.expectedIdx) * semDays) + 1); // اليوم كام في الفصل المفروض
+    out.diff = actual - expected;
+    out.daysDiff = out.diff * semDays;
+    out.phase = out.daysDiff > 14 ? "ahead" : (out.daysDiff >= -14 ? "ontrack" : "behind");
+    if (elapsedDays >= 30 && actual > 0) out.projectedEnd = addDays(today, Math.ceil((N - actual) * elapsedDays / actual));
+    return out;
+  }
+
+  // المعهد اللي المادة جاية منه في السياق الحالي (للرجوع والتنقل)
+  function ctxCourse(b) {
+    if (!b.places) return null;
+    var hit = b.places.filter(function (p) { return p.course === ui.course; })[0];
+    return hit ? hit.course : b.home;
+  }
+
   /* ---------------- الملخصات ---------------- */
-  var tree = { files: null, error: null, loading: false, at: 0 };
+  var tree ={ files: null, error: null, loading: false, at: 0 };
 
   function loadTreeCache() {
     try {
@@ -305,6 +419,8 @@
   function discover(force) {
     if (tree.loading) return;
     if (!force && tree.files && Date.now() - tree.at < TREE_TTL) return;
+    // بعد فشل (نت أو حد طلبات GitHub) ما نعيدش المحاولة مع كل رسم للصفحة: استنى دقيقة
+    if (!force && tree.error && Date.now() - (tree.errAt || 0) < 60000) return;
     if (location.protocol === "file:") { tree.error = "local"; return; }
     tree.loading = true;
     var r = PLAN.repo;
@@ -322,7 +438,7 @@
         tree.error = null;
         try { localStorage.setItem(TREE_KEY, JSON.stringify({ files: tree.files, at: tree.at })); } catch (e) {}
       })
-      .catch(function (e) { tree.error = e.message || "net"; })
+      .catch(function (e) { tree.error = e.message || "net"; tree.errAt = Date.now(); })
       .then(function () { tree.loading = false; render(); });
   }
 
@@ -431,15 +547,33 @@
       '<span class="pill lv-sub">' + esc(l.name) + "</span>";
   }
 
+  function optLabel(b) { return b.course ? esc(b.title) : b.n + ". " + esc(b.title); }
   function bookOptions(selected) {
-    var doing = BOOKS.filter(function (b) { return peekBook(b.key).status === "doing"; });
+    var doing = BOOKS.concat(CBOOKS).filter(function (b) { return peekBook(b.key).status === "doing"; });
     var html = '<option value="">بدون كتاب محدد</option>';
     if (doing.length) {
       html += '<optgroup label="الجارية">';
       doing.forEach(function (b) {
-        html += '<option value="' + b.key + '"' + (b.key === selected ? " selected" : "") + ">" + b.n + ". " + esc(b.title) + "</option>";
+        html += '<option value="' + b.key + '"' + (b.key === selected ? " selected" : "") + ">" + optLabel(b) + "</option>";
       });
       html += "</optgroup>";
+    }
+    // مواد الفصل الحالي في كل معهد
+    Object.keys(COURSES).forEach(function (ck) {
+      var c = COURSES[ck], p = coursePace(ck), S = courseSems(ck)[Math.min(p.current, p.N - 1)], seen = {};
+      html += '<optgroup label="' + esc(c.icon + " " + c.title + " — " + semLabel(S)) + '">';
+      S.rows.forEach(function (R) {
+        R.items.forEach(function (it) {
+          var b = BOOK_BY_KEY[it.key];
+          if (seen[b.key] || peekBook(b.key).status === "doing") return;
+          seen[b.key] = 1;
+          html += '<option value="' + b.key + '"' + (b.key === selected ? " selected" : "") + ">" + optLabel(b) + "</option>";
+        });
+      });
+      html += "</optgroup>";
+    });
+    if (selected && BOOK_BY_KEY[selected] && BOOK_BY_KEY[selected].course && html.indexOf('value="' + selected + '" selected') === -1) {
+      html += '<option value="' + selected + '" selected>' + optLabel(BOOK_BY_KEY[selected]) + "</option>";
     }
     PLAN.stages.forEach(function (l) {
       html += '<optgroup label="' + esc(l.name) + '">';
@@ -453,13 +587,14 @@
   }
 
   function defaultLogBook() {
-    for (var i = 0; i < BOOKS.length; i++) if (peekBook(BOOKS[i].key).status === "doing") return BOOKS[i].key;
+    var all = BOOKS.concat(CBOOKS);
+    for (var i = 0; i < all.length; i++) if (peekBook(all[i].key).status === "doing") return all[i].key;
     for (var j = 0; j < BOOKS.length; j++) if (peekBook(BOOKS[j].key).status !== "done") return BOOKS[j].key;
     return "";
   }
 
   /* ---------------- الصفحة الرئيسية ---------------- */
-  var ui = { filter: "all", q: "", logBook: null };
+  var ui = { filter: "all", q: "", logBook: null, course: null, openYears: {} };
 
   function paceCard() {
     var p = computePace();
@@ -468,7 +603,7 @@
 
     if (p.phase === "finished") {
       return '<section class="card pace pace-ahead"><div class="pace-top"><span class="badge">🎉 خلصت الخطة</span></div>' +
-        "<h2>الحمد لله، خلصت كل كتب الخطة</h2><p>دلوقتي وقت التطبيق المستمر على «المجموع» والمسائل.</p></section>";
+        "<h2>الحمد لله، خلصت كل كتب الخطة العامة</h2><p>دلوقتي وقت التطبيق المستمر والمراجعة، وكمّل خطتي الفقه واللغة.</p></section>";
     }
 
     if (p.phase === "before") {
@@ -576,12 +711,12 @@
   }
 
   function currentCard() {
-    var doing = BOOKS.filter(function (b) { return peekBook(b.key).status === "doing"; });
+    var doing = BOOKS.concat(CBOOKS).filter(function (b) { return peekBook(b.key).status === "doing"; });
     if (!doing.length) return "";
     return '<section class="card current"><div class="card-head"><h3>شغال فيه دلوقتي</h3></div><div class="current-list">' +
       doing.map(function (b) {
         var st = peekBook(b.key);
-        return '<a class="current-item" href="#/book/' + b.key + '"><span class="num">' + b.n + "</span>" +
+        return '<a class="current-item" href="#/book/' + b.key + '"><span class="num">' + (b.course ? COURSES[b.home].icon : b.n) + "</span>" +
           '<span class="t">' + esc(b.title) + "</span>" + bar(st.pct, "thin") + '<span class="p">' + st.pct + "%</span></a>";
       }).join("") + "</div></section>";
   }
@@ -640,9 +775,135 @@
     return '<button type="button" class="' + (ui.filter === id ? "active" : "") + '" data-filter="' + id + '">' + label + "</button>";
   }
 
+  // كروت المعاهد في الرئيسية: الفصل الحالي والوتيرة باختصار
+  function coursesStrip() {
+    return '<div class="course-strip">' + Object.keys(COURSES).map(function (ck) {
+      var c = COURSES[ck], p = coursePace(ck);
+      var S = courseSems(ck)[Math.min(p.current, p.N - 1)];
+      var all = p.actual / p.N * 100;
+      var b = paceBadge(p);
+      return '<a class="course-mini" href="#/' + ck + '">' +
+        '<span class="cm-top"><strong>' + esc(c.icon + " " + c.title) + '</strong><span class="badge sm ' + b.cls + '">' + b.badge + "</span></span>" +
+        '<span class="muted small">' + esc(c.inst) + "</span>" +
+        '<span class="cm-sem">' + (p.phase === "finished" ? "خلصت المعهد 🎉" : "إنت في: " + esc(semLabel(S)) + " — " + fmtNum(p.stats[S.idx].pct, 0) + "%") + "</span>" +
+        bar(all, "thin") + '<small class="muted">الإنجاز الكلي ' + fmtNum(all, 0) + "%</small></a>";
+    }).join("") + "</div>";
+  }
+
   function renderHome() {
     discover(false);
-    return paceCard() + '<div class="grid2">' + logCard() + overviewCard() + "</div>" + currentCard() + booksSection();
+    return paceCard() + coursesStrip() + '<div class="grid2">' + logCard() + overviewCard() + "</div>" + currentCard() + booksSection();
+  }
+
+  /* ---------------- صفحة المعهد (الفقه / اللغة) ---------------- */
+  function paceBadge(p) {
+    if (p.phase === "finished") return { cls: "pace-ahead", badge: "🎉 خلصت" };
+    if (p.phase === "before") return { cls: "pace-before", badge: "⏳ لسه ما بدأش" };
+    if (p.phase === "ahead") return { cls: "pace-ahead", badge: "🚀 سابق" };
+    if (p.phase === "ontrack") return { cls: "pace-ontrack", badge: "✅ على الوتيرة" };
+    return { cls: "pace-behind", badge: "⚠️ متأخر" };
+  }
+
+  function coursePaceCard(ck) {
+    var c = COURSES[ck], p = coursePace(ck), sems = courseSems(ck), b = paceBadge(p);
+    var cur = sems[Math.min(p.current, p.N - 1)];
+    if (p.phase === "finished") {
+      return '<section class="card pace pace-ahead"><div class="pace-top"><span class="badge">' + b.badge + "</span></div><h2>الحمد لله، خلصت خطة " + esc(c.inst) + "</h2></section>";
+    }
+    if (p.phase === "before") {
+      return '<section class="card pace pace-before"><div class="pace-top"><span class="badge">' + b.badge + "</span></div>" +
+        "<h2>المعهد يبدأ " + (p.daysToStart === 1 ? "بكرة" : "بعد " + fmtSpan(p.daysToStart)) + " — " + esc(fmtDate(p.start)) + "</h2>" +
+        '<div class="stats3">' + stat("عدد الفصول", p.N + " فصل") + stat("مدة الفصل", fmtNum(p.settings.semMonths) + " شهور") + stat("الانتهاء المخطط", fmtDate(p.plannedEnd)) + "</div>" +
+        '<p class="muted small">تاريخ البداية ومدة الفصل بيتعدّلوا من <a href="#/settings">الإعدادات</a>' + (p.settings.custom ? "" : " (دلوقتي على الافتراضي)") + ".</p></section>";
+    }
+    var exp = sems[p.expectedIdx];
+    var head = p.phase === "ahead" ? "إنت سابق المعهد بحوالي " + fmtSpan(p.daysDiff) + " — ما شاء الله"
+      : p.phase === "ontrack" ? "ماشي مع المعهد على الوتيرة 👌"
+      : "إنت متأخر عن المعهد بحوالي " + fmtSpan(p.daysDiff);
+    var html = '<section class="card pace ' + b.cls + '">' +
+      '<div class="pace-top"><span class="badge">' + b.badge + '</span><span class="muted">اليوم ' + p.semDay + " من " + Math.round(p.semDays) + " في الفصل</span></div>" +
+      "<h2>" + esc(head) + "</h2>" +
+      '<div class="stats3">' +
+        stat("إنت فعليًا في", semShort(cur) + " — " + fmtNum(p.stats[cur.idx].pct, 0) + "%") +
+        stat("المفروض تكون في", semShort(exp)) +
+        stat(p.diff >= 0 ? "الفرق (لصالحك)" : "الفرق (عليك)", fmtNum(Math.abs(p.diff), 1) + " فصل", p.diff >= 0 ? "pos" : "neg") +
+      "</div>" +
+      '<ul class="pace-lines">' +
+        "<li>الفصل اللي شغال فيه: <a href=\"#sem-" + cur.idx + '" data-jump="sem-' + cur.idx + '">' + esc(semLabel(cur)) + "</a></li>" +
+        "<li>الانتهاء المخطط: <strong>" + esc(fmtDate(p.plannedEnd)) + "</strong>" +
+          (p.projectedEnd ? " — بمعدلك الحالي: <strong>" + esc(fmtDate(p.projectedEnd)) + "</strong>" : ' — <span class="muted">التوقع بمعدلك بيظهر بعد شهر من البداية</span>') + "</li>";
+    if (p.phase === "behind") {
+      var left = Math.max(0, Math.round((exp.idx + 1) * p.semDays) - p.elapsedDays);
+      html += '<li class="hint">عشان تلحق: خلّص «' + esc(semLabel(cur)) + "»" + (cur.idx < exp.idx ? " والفصول اللي بعده لحد «" + esc(semLabel(exp)) + "»" : "") +
+        (left ? " في الـ" + fmtSpan(left) + " الجايين" : "") + "، أو عدّل البداية من <a href=\"#/settings\">الإعدادات</a>.</li>";
+    }
+    return html + "</ul>" +
+      '<p class="muted small">الوتيرة بتتحسب من مواد الحفظ والأساسي والتكميلي. الإثرائي اختياري ومش داخل فيها.</p></section>';
+  }
+
+  function courseItemHtml(ck, it) {
+    var c = COURSES[ck], b = BOOK_BY_KEY[it.key], pl = it.place, st = peekBook(b.key);
+    var pct = placePct(b.key, pl);
+    var s = pct >= 100 ? "done" : pct > 0 ? "doing" : (st.status === "doing" ? "doing" : "todo");
+    var others = b.places.filter(function (p) { return p.course !== ck; });
+    var shared = others.length ? '<span class="shared" title="مادة مشتركة: نفس التقدم والملخصات">🔗 ' +
+      esc(others.map(function (p) { return COURSES[p.course].title + " " + semShort(p); }).join("، ")) + "</span>" : "";
+    var lec = st.lecTotal ? ' · 🎧 ' + st.lecDone + "/" + st.lecTotal : "";
+    return '<li class="citem ' + STATUS[s].cls + '">' +
+      '<span class="colb col-' + pl.col + '">' + esc(colName(c, pl.col, pl.year)) + "</span>" +
+      '<a class="ci-body" href="#/book/' + esc(b.key) + '">' +
+        '<span class="ci-title">' + esc(b.title) + (pl.part ? ' <small class="part">' + esc(pl.part) + "</small>" : "") + "</span>" +
+        (b.by ? '<span class="ci-by">' + esc(b.by) + "</span>" : "") +
+        (shared || lec ? '<span class="ci-meta">' + shared + (lec ? '<span>' + lec + "</span>" : "") + "</span>" : "") +
+        (pct > 0 && pct < 100 ? bar(pct, "thin") : "") +
+      "</a>" +
+      '<button type="button" class="pill ' + STATUS[s].cls + '" data-cycle="' + esc(b.key) + '" title="اضغط لتغيير الحالة">' +
+        (pct > 0 && pct < 100 ? fmtNum(pct, 0) + "%" : STATUS[s].label) + "</button></li>";
+  }
+
+  function renderCourse(ck) {
+    var c = COURSES[ck];
+    discover(false);
+    ui.course = ck;
+    var p = coursePace(ck), sems = courseSems(ck);
+    var total = p.actual / p.N * 100;
+    var html = '<section class="card book-head section-head course-head">' +
+        '<div class="row"><span class="pill sec-pill">🏫 ' + esc(c.inst) + "</span>" +
+          (c.url ? '<a class="muted small" href="' + esc(c.url) + '" target="_blank" rel="noopener">خطة المعهد ↗</a>' : "") + "</div>" +
+        "<h1>" + esc(c.icon + " " + c.title) + "</h1>" +
+        "<p>" + esc(c.desc) + "</p>" +
+        (c.tip ? '<p class="note">💡 ' + esc(c.tip) + "</p>" : "") +
+        '<div class="lec-progress"><strong>' + fmtNum(p.actual, 1) + '</strong><span>من ' + p.N + " فصل</span><em>" + fmtNum(total, 0) + "%</em></div>" + bar(total) +
+      "</section>";
+    html += coursePaceCard(ck);
+
+    // السنين: السنة اللي فيها الفصل الحالي (أو المفروض) مفتوحة، والباقي مقفول (وبيفتكر اختيارك)
+    var curYear = sems[Math.min(p.current, p.N - 1)].year, expYear = p.expectedIdx != null ? sems[p.expectedIdx].year : curYear;
+    c.years.forEach(function (yr, yi) {
+      var y = yi + 1, k = ck + y;
+      var open = ui.openYears[k] != null ? ui.openYears[k] : (y === curYear || y === expYear);
+      var ySems = sems.filter(function (S) { return S.year === y; });
+      var yPct = ySems.reduce(function (a, S) { return a + p.stats[S.idx].pct; }, 0) / ySems.length;
+      html += '<details class="card course-year" data-year="' + k + '"' + (open ? " open" : "") + ">" +
+        '<summary><span class="cy-title">السنة ' + YEAR_NAMES[y] + "</span>" +
+          '<span class="cy-meta">' + fmtNum(yPct, 0) + "%</span>" + bar(yPct, "thin") + "</summary>";
+      ySems.forEach(function (S) {
+        var ss = p.stats[S.idx];
+        var tags = (S.idx === Math.min(p.current, p.N - 1) && p.phase !== "finished" ? '<span class="here">📍 إنت هنا</span>' : "") +
+          (p.expectedIdx === S.idx && p.phase !== "before" && p.phase !== "finished" && p.expectedIdx !== p.current ? '<span class="here exp">⏱ المفروض هنا</span>' : "");
+        html += '<div class="sem-block" id="sem-' + S.idx + '">' +
+          '<div class="sem-head"><h3>الفصل ' + SEM_NAMES[S.sem] + "</h3>" + tags +
+            '<span class="muted small">' + ss.done + " من " + ss.core + " مادة" + (ss.extra ? " · إثرائي " + ss.extraDone + "/" + ss.extra : "") + "</span>" +
+            "<strong>" + fmtNum(ss.pct, 0) + "%</strong></div>" + bar(ss.pct, "thin") +
+          S.rows.map(function (R) {
+            return '<div class="crow"><div class="crow-subj">' + esc(R.subject) + "</div>" +
+              '<ul class="citems">' + R.items.map(function (it) { return courseItemHtml(ck, it); }).join("") + "</ul></div>";
+          }).join("") + "</div>";
+      });
+      html += "</details>";
+    });
+    html += '<p class="muted small center">الأعمدة: <span class="colb col-h">الحفظ</span> <span class="colb col-a">أساسي</span> <span class="colb col-t">تكميلي</span> <span class="colb col-x">إثرائي</span> — والمادة اللي عليها 🔗 موجودة في المعهدين بنفس التقدم والملخصات. اضغط على الحالة عشان تغيّرها بسرعة.</p>';
+    return html;
   }
 
   /* ---------------- صفحة الكتاب ---------------- */
@@ -675,13 +936,40 @@
     if (!b) return '<p class="empty">الكتاب ده مش موجود. <a href="#/">ارجع للرئيسية</a></p>';
     discover(false);
     var st = peekBook(key);
-    var idx = BOOKS.indexOf(b);
-    var prev = BOOKS[idx - 1], next = BOOKS[idx + 1];
     var minutes = bookMinutes(key);
     var days = b.hours != null ? Math.ceil(b.hours * state.settings.realism / state.settings.hoursPerDay) : null;
     var sums = summariesFor(b);
+    var html, prev, next, pagerLabel = function (x) { return x.n + ". " + esc(x.title); };
 
-    var html = '<a class="back" href="#/">→ رجوع للخطة</a>' +
+    if (b.course) {
+      // مادة معهد: الرجوع والتنقل جوه المعهد اللي جاي منه، ومكانها في المعهدين
+      var ck = ctxCourse(b), C = COURSES[ck];
+      var order = [], seenK = {};
+      C.items.forEach(function (it) { if (!seenK[it.key]) { seenK[it.key] = 1; order.push(BOOK_BY_KEY[it.key]); } });
+      var oi = order.indexOf(b);
+      prev = order[oi - 1]; next = order[oi + 1];
+      pagerLabel = function (x) { return esc(x.title); };
+      var placesHtml = b.places.map(function (p) {
+        var c = COURSES[p.course];
+        return '<span class="pill cpl-' + p.course + '">' + esc(c.icon + " " + c.title + " · " + semShort(p) + " · " + p.subject + " · " + colName(c, p.col, p.year) + (p.part ? " · " + p.part : "")) + "</span>";
+      }).join("");
+      html = '<a class="back" href="#/' + ck + '">→ رجوع لـ«' + esc(C.title) + "»</a>" +
+        '<section class="card book-head">' +
+          '<div class="row">' + placesHtml + (b.places.some(function (p) { return p.course !== b.places[0].course; }) ? '<span class="pill shared-pill">🔗 مادة مشتركة</span>' : "") + "</div>" +
+          "<h1>" + esc(b.title) + "</h1>" +
+          '<div class="meta-grid">' +
+            meta("العلم", b.science) +
+            meta("الطبعة / المؤلف", b.by || "—") +
+            meta("المعهد", b.places.map(function (p) { return COURSES[p.course].inst; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(" + ")) +
+            meta("مكانها", b.places.map(function (p) { return COURSES[p.course].title + " " + semShort(p); }).join("، ")) +
+          "</div>" +
+          (b.places.some(function (p) { return p.course !== b.places[0].course; }) ? '<p class="note">🔗 المادة دي في المعهدين: التقدم والملخصات واحدة، وأي تغيير هنا بيظهر في التبويبين.</p>' : "") +
+          (b.note ? '<p class="note">💡 ' + esc(b.note) + "</p>" : "") +
+        "</section>";
+    } else {
+    var idx = BOOKS.indexOf(b);
+    prev = BOOKS[idx - 1]; next = BOOKS[idx + 1];
+    html = '<a class="back" href="#/">→ رجوع للخطة</a>' +
       '<section class="card book-head">' +
         '<div class="row">' + levelPill(b.level) + '<span class="muted">كتاب ' + b.n + " من " + BOOKS.length + "</span>" +
           (b.finish ? '<span class="pill finish-pill">✅ خط النهاية لعلم ' + esc(b.science) + "</span>" : "") + "</div>" +
@@ -694,6 +982,7 @@
         (b.note ? '<p class="note">💡 ' + esc(b.note) + "</p>" : "") +
         (b.alt ? '<p class="alt"><span>البديل / المرحلة الأعلى:</span> ' + esc(b.alt) + "</p>" : "") +
       "</section>";
+    }
 
     // التقدم
     if (b.lectures) {
@@ -761,8 +1050,8 @@
 
     // التنقل
     html += '<nav class="pager">' +
-      (prev ? '<a href="#/book/' + prev.key + '">→ ' + prev.n + ". " + esc(prev.title) + "</a>" : "<span></span>") +
-      (next ? '<a href="#/book/' + next.key + '">' + next.n + ". " + esc(next.title) + " ←</a>" : "<span></span>") +
+      (prev ? '<a href="#/book/' + prev.key + '">→ ' + pagerLabel(prev) + "</a>" : "<span></span>") +
+      (next ? '<a href="#/book/' + next.key + '">' + pagerLabel(next) + " ←</a>" : "<span></span>") +
       "</nav>";
     return html;
   }
@@ -1000,7 +1289,20 @@
           '<small class="muted">كل ساعة دراسة بتنجز 1 ÷ المعامل من ساعات الكتاب، لأن فيه مراجعة وتوقفات. 1.3 يعني أسبوع إجازة كل حوالي 4 أسابيع.</small></label>' +
         '<button class="btn primary" type="submit">حفظ</button>' +
       "</form>" +
-      '<p class="muted">بالإعدادات دي: الخطة ' + fmtNum(p.total, 0) + " ساعة، وتخلص في <strong>" + esc(fmtDate(p.plannedEnd)) + "</strong> (" + fmtSpan(p.plannedDays) + ").</p>" +
+      '<p class="muted">بالإعدادات دي: الخطة العامة ' + fmtNum(p.total, 0) + " ساعة، وتخلص في <strong>" + esc(fmtDate(p.plannedEnd)) + "</strong> (" + fmtSpan(p.plannedDays) + ").</p>" +
+      "</section>" +
+      '<section class="card"><h2>المعاهد (الفقه واللغة)</h2>' +
+      '<form id="courses-form" class="form">' +
+        Object.keys(COURSES).map(function (ck) {
+          var c = COURSES[ck], cs = courseSettings(ck), cp = coursePace(ck);
+          return '<fieldset class="cset"><legend>' + esc(c.icon + " " + c.title + " — " + c.inst) + "</legend>" +
+            '<label>تاريخ بداية المعهد<input type="date" name="' + ck + '_startDate" value="' + esc(cs.startDate) + '" required></label>' +
+            '<label>مدة الفصل الدراسي (بالشهور)<input type="number" name="' + ck + '_semMonths" min="1" max="12" step="0.5" value="' + cs.semMonths + '" required></label>' +
+            '<small class="muted">' + cp.N + " فصل — الانتهاء المخطط: " + esc(fmtDate(cp.plannedEnd)) + (cs.custom ? "" : " (القيم الافتراضية — عدّلها على ميعادك الحقيقي)") + "</small></fieldset>";
+        }).join("") +
+        '<button class="btn primary" type="submit">حفظ</button>' +
+      "</form>" +
+      '<p class="muted small">6 شهور للفصل يعني فصلين في السنة بالظبط زي خطة المعهد. لو بتذاكر أسرع أو أبطأ، غيّر المدة والوتيرة هتتحسب عليها.</p>' +
       "</section>" +
       '<section class="card"><h2>المزامنة</h2>' +
         (user ? "<p>داخل باسم <strong>" + esc(user.email) + "</strong> — تقدمك وإنجاز الملخصات والهايلايت بيتزامنوا تلقائيًا.</p>"
@@ -1023,6 +1325,7 @@
     var h = location.hash.replace(/^#/, "");
     if (h.indexOf("/book/") === 0) return { name: "book", key: decodeURIComponent(h.slice(6)) };
     if (h === "/settings") return { name: "settings" };
+    if (Object.prototype.hasOwnProperty.call(COURSES, h.slice(1))) return { name: "course", key: h.slice(1) };
     var isSec = function (k) { return Object.prototype.hasOwnProperty.call(PLAN.sections || {}, k); };
     if (isSec(h.slice(1))) return { name: "section", key: h.slice(1) };
     var sm = h.match(/^\/([^\/]+)\/(.+)$/);
@@ -1043,10 +1346,13 @@
     else if (r.name === "settings") app.innerHTML = renderSettings();
     else if (r.name === "section") app.innerHTML = renderSection(r.key);
     else if (r.name === "sub") app.innerHTML = renderSub(r.sec, r.parts);
-    else app.innerHTML = renderHome();
+    else if (r.name === "course") app.innerHTML = renderCourse(r.key);
+    else { ui.course = null; app.innerHTML = renderHome(); }
 
+    var navKey = r.name === "settings" ? "settings" : (r.name === "section" || r.name === "course") ? r.key : r.name === "sub" ? r.sec
+      : r.name === "book" && BOOK_BY_KEY[r.key] && BOOK_BY_KEY[r.key].course ? ctxCourse(BOOK_BY_KEY[r.key]) : "home";
     document.querySelectorAll("[data-nav]").forEach(function (a) {
-      a.classList.toggle("active", a.getAttribute("data-nav") === (r.name === "settings" ? "settings" : r.name === "section" ? r.key : r.name === "sub" ? r.sec : "home"));
+      a.classList.toggle("active", a.getAttribute("data-nav") === navKey);
     });
     if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
     if (focusId === "q") {
@@ -1057,6 +1363,11 @@
   }
 
   window.addEventListener("hashchange", render);
+  // فتح/قفل سنة في صفحة المعهد: بيتفتكر لحد ما تقفل التطبيق
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d && d.matches && d.matches("details[data-year]")) ui.openYears[d.getAttribute("data-year")] = d.open;
+  }, true);
 
   /* ---------------- الأفعال ---------------- */
   function setStatus(key, s) {
@@ -1204,6 +1515,15 @@
       setLectureDone(lid, localStorage.getItem("ilm_" + lid) !== "1");
       return;
     }
+    var cy = e.target.closest("[data-cycle]");
+    if (cy) {
+      var ckey = cy.getAttribute("data-cycle"), cb = BOOK_BY_KEY[ckey];
+      // كتاب بقايمة محاضرات: تقدمه من المحاضرات نفسها، فالحالة بتتغير من صفحته
+      if (cb.lectures && cb.lectures.length) { location.hash = "#/book/" + encodeURIComponent(ckey); return; }
+      var cs0 = peekBook(ckey).status;
+      setStatus(ckey, cs0 === "todo" ? "doing" : cs0 === "doing" ? "done" : "todo");
+      return;
+    }
     var sb = e.target.closest("[data-side]");
     if (sb) {
       var sk = sb.getAttribute("data-side"), cur = state.side[sk] || "todo";
@@ -1267,8 +1587,20 @@
       var f = new FormData(e.target);
       var h = parseFloat(f.get("hoursPerDay")), rr = parseFloat(f.get("realism"));
       if (!parseDate(f.get("startDate")) || !(h > 0) || !(rr >= 1)) { toast("راجع القيم"); return; }
-      state.settings = { startDate: f.get("startDate"), hoursPerDay: h, realism: rr };
+      state.settings = { startDate: f.get("startDate"), hoursPerDay: h, realism: rr, courses: state.settings.courses || {} };
       persist(); toast("اتحفظت الإعدادات");
+    }
+    else if (e.target.id === "courses-form") {
+      e.preventDefault();
+      var fc = new FormData(e.target), next = {}, bad = false;
+      Object.keys(COURSES).forEach(function (ck) {
+        var sd = fc.get(ck + "_startDate"), sm = parseFloat(fc.get(ck + "_semMonths"));
+        if (!parseDate(sd) || !(sm >= 1 && sm <= 12)) bad = true;
+        next[ck] = { startDate: sd, semMonths: sm };
+      });
+      if (bad) { toast("راجع القيم"); return; }
+      state.settings.courses = next;
+      persist(); toast("اتحفظت إعدادات المعاهد");
     }
   });
 
