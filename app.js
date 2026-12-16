@@ -191,7 +191,8 @@
   function lectureProgress(b) {
     var total = b.lectures.length, done = 0;
     b.lectures.forEach(function (l) {
-      if (localStorage.getItem("ilm_moad_" + b.key + "_" + pad(l.n)) === "1") done++;
+      // محاضرات البناء المنهجي ليها معرّفها الخاص (stage1_riyad-al-saliheen_01)، والباقي moad_{key}_{NN}
+      if (localStorage.getItem("ilm_" + (l.id || "moad_" + b.key + "_" + pad(l.n))) === "1") done++;
     });
     return { total: total, done: done };
   }
@@ -402,8 +403,66 @@
     return hit ? hit.course : b.home;
   }
 
+  /* ---------------- البناء المنهجي (تطبيق «منهجي في طلب العلم») ----------------
+     نفس الدومين ونفس حساب المزامنة: بنقرا data.js بتاعه، ونبني منه محاضرات كل كتاب فيه albinaa،
+     والإنجاز من نفس مفاتيح ilm_<id> اللي ilm-track.js بيزامنها للتطبيقين. */
+  var ALB_KEY = "moad_albinaa_cache_v1";
+  var ALB = { stages: null, at: 0, loading: false, error: null };
+  try { var ac = JSON.parse(localStorage.getItem(ALB_KEY)); if (ac && ac.stages) { ALB.stages = ac.stages; ALB.at = ac.at || 0; } } catch (e) {}
+  var ALB_BOOKS = BOOKS.filter(function (b) { return b.albinaa; });
+
+  function albStageNum(sk) { return String(sk).replace(/\D/g, ""); }
+  function albHref(path) { return (PLAN.albinaa && PLAN.albinaa.url || "") + path; }
+
+  // محاضرات كتاب من البناء المنهجي، مرتبة بترتيب المراجع في data.js
+  function applyAlbinaa() {
+    ALB_BOOKS.forEach(function (b) {
+      var list = [], n = 0;
+      b.albGroups = [];
+      (b.albinaa || []).forEach(function (ref) {
+        var st = ALB.stages && ALB.stages[ref[0]];
+        var sub = st && (st.subjects || []).filter(function (x) { return x.key === ref[1]; })[0];
+        if (!sub) { b.albGroups.push({ stage: st ? st.name : ref[0], name: ref[1], missing: !!ALB.stages, items: [] }); return; }
+        var folder = "stage-" + albStageNum(ref[0]) + "/" + sub.key + "/";
+        var g = { stage: st.name, name: sub.name, sheikh: sub.sheikh, href: albHref(folder), items: [] };
+        (sub.lectures || []).forEach(function (l) {
+          var it = { n: ++n, id: l.id, title: l.title || ("محاضرة " + l.n), href: l.file ? albHref(folder + l.file) : null };
+          g.items.push(it); list.push(it);
+        });
+        b.albGroups.push(g);
+      });
+      b.lectures = list.length ? list : null;
+    });
+  }
+  applyAlbinaa();
+
+  function loadAlbinaa(force) {
+    if (!ALB_BOOKS.length || ALB.loading || !PLAN.albinaa) return;
+    if (!force && ALB.stages && Date.now() - ALB.at < TREE_TTL) return;
+    if (!force && ALB.error && Date.now() - (ALB.errAt || 0) < 60000) return;
+    ALB.loading = true;
+    fetch(albHref("data.js") + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http" + r.status); return r.text(); })
+      .then(function (txt) {
+        // data.js بتاع البناء بيعرّف const SITE_DATA — بنقيّمه في دالة منفصلة عشان ما يتعارضش مع SITE_DATA بتاعنا
+        var sd = new Function(txt + "\n;return SITE_DATA;")();
+        var stages = {};
+        Object.keys(sd.stages || {}).forEach(function (k) {
+          var st = sd.stages[k];
+          stages[k] = { name: st.name, subjects: (st.subjects || []).map(function (x) {
+            return { key: x.key, name: x.name, sheikh: x.sheikh, lectures: (x.lectures || []).map(function (l) { return { id: l.id, n: l.n, title: l.title, file: l.file }; }) };
+          }) };
+        });
+        ALB.stages = stages; ALB.at = Date.now(); ALB.error = null;
+        try { localStorage.setItem(ALB_KEY, JSON.stringify({ stages: stages, at: ALB.at })); } catch (e) {}
+        applyAlbinaa();
+      })
+      .catch(function (e) { ALB.error = e.message || "net"; ALB.errAt = Date.now(); })
+      .then(function () { ALB.loading = false; render(); });
+  }
+
   /* ---------------- الملخصات ---------------- */
-  var tree ={ files: null, error: null, loading: false, at: 0 };
+  var tree = { files: null, error: null, loading: false, at: 0 };
 
   function loadTreeCache() {
     try {
@@ -723,13 +782,14 @@
 
   function bookCard(b) {
     var st = peekBook(b.key);
-    var sumList = summariesFor(b);
+    var sumList = b.albinaa ? [] : summariesFor(b);
     var sums = sumList.length;
     var sumsDone = sumList.filter(function (x) { return x.done; }).length;
     return '<a class="book ' + STATUS[st.status].cls + '" href="#/book/' + b.key + '">' +
       '<span class="num">' + b.n + "</span>" +
       '<div class="book-body">' +
-        '<div class="book-title">' + esc(b.title) + (b.finish ? ' <span class="finish" title="خط النهاية للعلم ده">✅</span>' : "") + "</div>" +
+        '<div class="book-title">' + esc(b.title) + (b.finish ? ' <span class="finish" title="خط النهاية للعلم ده">✅</span>' : "") +
+          (b.albinaa ? ' <span class="alb-tag" title="من تطبيق منهجي في طلب العلم">🧭 البناء</span>' : "") + "</div>" +
         '<div class="book-meta">' + esc(b.science) + " · " + fmtHours(b.hours) +
           (b.lectures ? ' · <span class="sums">🎧 ' + st.lecDone + "/" + st.lecTotal + " محاضرة</span>"
             : sums ? ' · <span class="sums">📄 ' + sumsDone + "/" + sums + " ملخص</span>" : "") + "</div>" +
@@ -792,6 +852,7 @@
 
   function renderHome() {
     discover(false);
+    loadAlbinaa(false);
     return paceCard() + coursesStrip() + '<div class="grid2">' + logCard() + overviewCard() + "</div>" + currentCard() + booksSection();
   }
 
@@ -849,6 +910,7 @@
     var shared = others.length ? '<span class="shared" title="مادة مشتركة: نفس التقدم والملخصات">🔗 ' +
       esc(others.map(function (p) { return COURSES[p.course].title + " " + semShort(p); }).join("، ")) + "</span>" : "";
     var lec = st.lecTotal ? ' · 🎧 ' + st.lecDone + "/" + st.lecTotal : "";
+    if (b.alsoAlbinaa) shared += '<span class="alb-also" title="موجودة كمان في البناء المنهجي — المعهد هو المقدَّم">🧭 كمان في البناء</span>';
     return '<li class="citem ' + STATUS[s].cls + '">' +
       '<span class="colb col-' + pl.col + '">' + esc(colName(c, pl.col, pl.year)) + "</span>" +
       '<a class="ci-body" href="#/book/' + esc(b.key) + '">' +
@@ -938,7 +1000,8 @@
     var st = peekBook(key);
     var minutes = bookMinutes(key);
     var days = b.hours != null ? Math.ceil(b.hours * state.settings.realism / state.settings.hoursPerDay) : null;
-    var sums = summariesFor(b);
+    var sums = b.albinaa ? [] : summariesFor(b);
+    if (b.albinaa) loadAlbinaa(false);
     var html, prev, next, pagerLabel = function (x) { return x.n + ". " + esc(x.title); };
 
     if (b.course) {
@@ -965,6 +1028,7 @@
           "</div>" +
           (b.places.some(function (p) { return p.course !== b.places[0].course; }) ? '<p class="note">🔗 المادة دي في المعهدين: التقدم والملخصات واحدة، وأي تغيير هنا بيظهر في التبويبين.</p>' : "") +
           (b.note ? '<p class="note">💡 ' + esc(b.note) + "</p>" : "") +
+          (b.alsoAlbinaa ? '<p class="note">🧭 موجودة كمان في البناء المنهجي (' + esc(b.alsoAlbinaa) + ")، بس " + esc(COURSES[b.home].inst) + " هو المقدَّم في العلم ده، فتقدمها هنا.</p>" : "") +
         "</section>";
     } else {
     var idx = BOOKS.indexOf(b);
@@ -990,7 +1054,8 @@
       html += '<section class="card progress-card"><div class="card-head"><h3>تقدمك في الكتاب</h3>' + statusPill(st.status) + "</div>" +
         '<div class="lec-progress"><strong>' + st.lecDone + '</strong><span>من ' + st.lecTotal + " محاضرة</span><em>" + fmtNum(lpct, 0) + "%</em></div>" +
         bar(lpct) +
-        '<p class="muted small">النسبة بتتحسب لوحدها من المحاضرات اللي علّمت عليها «خلصت» — من صفحة الملخص، أو من زرار ✓ جنب المحاضرة في القايمة تحت.</p>' +
+        '<p class="muted small">' + (b.albinaa ? "النسبة بتتحسب لوحدها من المحاضرات اللي علّمتها «خلصت» في تطبيق «منهجي في طلب العلم» — أو من زرار ✓ تحت، وبيتزامن مع التطبيقين."
+          : "النسبة بتتحسب لوحدها من المحاضرات اللي علّمت عليها «خلصت» — من صفحة الملخص، أو من زرار ✓ جنب المحاضرة في القايمة تحت.") + "</p>" +
         "</section>";
     } else
     html += '<section class="card progress-card"><div class="card-head"><h3>تقدمك في الكتاب</h3>' + statusPill(st.status) + "</div>" +
@@ -1016,7 +1081,10 @@
       (est && minutes ? '<p class="muted small">' + timeVerdict(minutes / 60, est) + "</p>" : "") +
       "</section>";
 
-    // الملخصات
+    // الملخصات — أو محاضرات البناء المنهجي
+    if (b.albinaa) {
+      html += albinaaSection(b);
+    } else {
     var doneSums = sums.filter(function (x) { return x.done; }).length;
     html += '<section class="card summaries"><div class="card-head"><h3>' + (b.lectures ? "المحاضرات" : "الملخصات") +
       (sums.length ? ' <small class="muted">خلصت ' + doneSums + " من " + sums.length + "</small>" : "") + "</h3>" +
@@ -1043,6 +1111,7 @@
       '<a class="btn" href="' + esc(uploadHref(b)) + '" target="_blank" rel="noopener">⬆️ ارفع ملخص</a>' +
       '<a class="btn ghost" href="' + esc(folderHref(b)) + '" target="_blank" rel="noopener">افتح الفولدر</a>' +
       '<code class="path">' + esc(b.folder) + "/</code></div></section>";
+    }
 
     // ملاحظاتي
     html += '<section class="card"><div class="card-head"><h3>ملاحظاتي</h3><span class="muted small" id="notes-saved"></span></div>' +
@@ -1053,6 +1122,38 @@
       (prev ? '<a href="#/book/' + prev.key + '">→ ' + pagerLabel(prev) + "</a>" : "<span></span>") +
       (next ? '<a href="#/book/' + next.key + '">' + pagerLabel(next) + " ←</a>" : "<span></span>") +
       "</nav>";
+    return html;
+  }
+
+  function albinaaSection(b) {
+    var A = PLAN.albinaa;
+    var all = b.lectures || [];
+    var done = all.filter(function (l) { return localStorage.getItem("ilm_" + l.id) === "1"; }).length;
+    var html = '<section class="card summaries alb-sec"><div class="card-head"><h3>🧭 من ' + esc(A.name) +
+      (all.length ? ' <small class="muted">خلصت ' + done + " من " + all.length + "</small>" : "") + "</h3>" +
+      '<button class="btn chip ghost" data-alb-refresh>' + (ALB.loading ? "بيحدّث…" : "↻ تحديث") + "</button></div>";
+    (b.albGroups || []).forEach(function (g) {
+      html += '<div class="alb-group"><div class="alb-head"><strong>' + esc(g.name) + "</strong>" +
+        '<span class="muted small">' + esc(g.stage) + (g.sheikh && !/غير محدد/.test(g.sheikh) ? " · " + esc(g.sheikh) : "") + "</span>" +
+        (g.href ? '<a class="small" href="' + esc(g.href) + '" target="_blank" rel="noopener">افتح المادة ↗</a>' : "") + "</div>";
+      if (g.missing) html += '<p class="muted small">المادة دي لسه مش ظاهرة في بيانات البناء المنهجي.</p>';
+      else if (!g.items.length) html += '<p class="muted small">بيحمّل محاضرات البناء المنهجي…</p>';
+      else html += '<ol class="sum-list lec-list">' + g.items.map(function (l) {
+        var d = localStorage.getItem("ilm_" + l.id) === "1";
+        return '<li class="' + (d ? "is-done" : "") + '"><button type="button" class="lec-check' + (d ? " on" : "") + '" data-lec-toggle="' + esc(l.id) +
+          '" aria-pressed="' + d + '" title="' + (d ? "شيل علامة خلصت" : "علّم إنك خلصت المحاضرة") + '">' + (d ? "✓" : pad(l.n)) + "</button>" +
+          (l.href ? '<a class="lec-body" href="' + esc(l.href) + '" target="_blank" rel="noopener"><span class="st">' + esc(l.title) + '</span><span class="se">البناء ↗</span></a>'
+                  : '<span class="lec-body"><span class="st">' + esc(l.title) + "</span></span>") + "</li>";
+      }).join("") + "</ol>";
+      html += "</div>";
+    });
+    if (b.albinaaLater && b.albinaaLater.length) {
+      html += '<div class="alb-later"><strong>⏳ هيتضاف لما صفحاته تنزل في البناء المنهجي:</strong><ul>' +
+        b.albinaaLater.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        (all.length ? "" : '<p class="muted small">لحد ما ده يحصل، غيّر حالة الكتاب ونسبته بإيدك من فوق.</p>') + "</div>";
+    }
+    if (!ALB.stages && ALB.error) html += '<p class="muted small">⚠️ ماقدرتش أقرا بيانات البناء المنهجي دلوقتي (مشكلة اتصال) — جرّب ↻ تحديث.</p>';
+    html += '<div class="row gap"><a class="btn" href="' + esc(A.url) + '" target="_blank" rel="noopener">🧭 افتح «' + esc(A.app) + '»</a></div></section>';
     return html;
   }
 
@@ -1515,6 +1616,7 @@
       setLectureDone(lid, localStorage.getItem("ilm_" + lid) !== "1");
       return;
     }
+    if (e.target.closest("[data-alb-refresh]")) { loadAlbinaa(true); render(); return; }
     var cy = e.target.closest("[data-cycle]");
     if (cy) {
       var ckey = cy.getAttribute("data-cycle"), cb = BOOK_BY_KEY[ckey];

@@ -13,6 +13,14 @@ const PLAN = {
   subtitle: "بناء طالب علم متكامل — الفقه الحنبلي والعقيدة الأثرية",
   repo: { owner: "tayyibalmuslim-tech", name: "moad-shr3ia", branch: "main" },
 
+  // ترتيب الأولوية لما نفس المادة تكون في أكتر من مكان:
+  //   الفقه: معهد البهوتي ← البناء المنهجي ← الخطة العامة
+  //   اللغة: معهد ابن مالك ← البناء المنهجي ← الخطة العامة
+  //   الباقي: البناء المنهجي ← الخطة العامة
+  // تطبيق «منهجي في طلب العلم» (البناء المنهجي): نفس الدومين ونفس حساب المزامنة،
+  // فالكتاب اللي فيه albinaa: [[المرحلة, مفتاح المادة], …] بياخد محاضراته وتقدمه من data.js بتاعه مباشرة.
+  albinaa: { name: "البناء المنهجي", app: "منهجي في طلب العلم", url: "https://tayyibalmuslim-tech.github.io/Albinaa_Almanhaji/" },
+
   // القيم الافتراضية (تتعدّل من صفحة الإعدادات جوه التطبيق)
   defaults: { startDate: "2026-11-25", hoursPerDay: 2, realism: 1.3 },
 
@@ -32,22 +40,30 @@ const PLAN = {
     // ── مرحلة التأسيس الأولى ──
     { n: 1, key: "hifz", level: "s1l1", title: "حفظ القرآن الكريم (ورد مستمر)", science: "حفظ القرآن", hours: null, track: "قرآن", alt: "", note: "ورد يومي ثابت طول الخطة، ومش داخل في حساب الوتيرة" },
     { n: 2, key: "thalathat-usul", level: "s1l1", title: "«ثلاثة الأصول» لمحمد بن عبد الوهاب (بشرح)", science: "العقيدة", hours: 15, track: "عقيدة", alt: "", note: "" },
-    { n: 3, key: "arbain", level: "s1l1", title: "«الأربعون النووية» (بشرح)", science: "متون الحديث", hours: 30, track: "سنة", alt: "", note: "" },
+    { n: 3, key: "bn-manhaj", level: "s1l1", title: "«المنهاج من ميراث النبوة» بشرحه — البناء المنهجي", science: "متون الحديث", hours: 30, track: "سنة", alt: "", note: "بدل «الأربعين النووية»: نفس الدور (أول متن حديثي جامع)، ومحاضراته وتقدمه من تطبيق «منهجي في طلب العلم»",
+      albinaa: [["stage0", "madkhal-manhaj"], ["stage0", "qabas-wahhaj"], ["stage0", "midarasat"]],
+      albinaaLater: ["شرح المنهاج — أحمد السيد (المرحلة الثالثة)"] },
     { n: 4, key: "tuhfat-atfal", level: "s1l1", title: "«تحفة الأطفال» للجمزوري", science: "التجويد", hours: 15, track: "قرآن", alt: "", note: "مع تطبيق عملي على شيخ" },
     { n: 5, key: "jazariyyah", level: "s1l2", title: "«المقدمة الجزرية» لابن الجزري (بشرح)", science: "التجويد", hours: 25, finish: true, track: "قرآن", alt: "", note: "" },
     { n: 6, key: "usul-tafsir", level: "s1l2", title: "«مقدمة في أصول التفسير» لابن تيمية (بشرح)", science: "علوم القرآن", hours: 15, track: "قرآن", alt: "«علم التفسير» من النقاية للسيوطي", note: "" },
-    { n: 7, key: "bayquniyyah", level: "s1l2", title: "«المنظومة البيقونية» (بشرح)", science: "علوم الحديث", hours: 15, track: "سنة", alt: "«علم الحديث» من النقاية للسيوطي", note: "" },
+    { n: 7, key: "bn-bayquniyya", level: "s1l2", title: "مدخل علم الحديث و«شرح البيقونية» — البناء المنهجي", science: "علوم الحديث", hours: 15, track: "سنة", alt: "", note: "بدل «المنظومة البيقونية»: مدخل علم الحديث (المرحلة الأولى) ثم شرح البيقونية لأحمد السيد (المرحلة الثالثة)",
+      albinaa: [["stage1", "hadith"]],
+      albinaaLater: ["شرح البيقونية — أحمد السيد (المرحلة الثالثة)"] },
     { n: 8, key: "kitab-tawhid", level: "s1l2", title: "«كتاب التوحيد» لمحمد بن عبد الوهاب (بشرح)", science: "العقيدة", hours: 40, track: "عقيدة", alt: "", note: "" },
     { n: 9, key: "jalalayn", level: "s1l2", title: "«تفسير الجلالين»", science: "التفسير", hours: 120, track: "قرآن", alt: "", note: "قراءة مع الرجوع للغريب — أول مرور على تفسير القرآن كله" },
     // ── مرحلة التأسيس الثانية ──
     { n: 10, key: "qiraat-quraniyya", level: "s2l1", title: "«القراءات القرآنية» (مدخل)", science: "القراءات", hours: 30, track: "قرآن", alt: "", note: "تاريخ القراءات وثبوتها قبل متونها" },
     { n: 11, key: "mabahith-quran", level: "s2l1", title: "«مباحث في علوم القرآن» لمناع القطان", science: "علوم القرآن", hours: 50, track: "قرآن", alt: "«مقدمة تفسير ابن جزي» و«مواقع العلوم في مواقع النجوم»", note: "" },
-    { n: 12, key: "nuzhat-nazar", level: "s2l1", title: "«نخبة الفكر» بشرحها «نزهة النظر» لابن حجر", science: "علوم الحديث", hours: 60, track: "سنة", alt: "", note: "" },
+    { n: 12, key: "bn-nuzha", level: "s2l1", title: "«الشرح المطوّل على النزهة» والتأسيس الحديثي — البناء المنهجي", science: "علوم الحديث", hours: 60, track: "سنة", alt: "", note: "بدل «نخبة الفكر / نزهة النظر»: المرحلة الثالثة في البناء المنهجي. لحد ما صفحاتها تتضاف هناك، غيّر الحالة هنا بإيدك",
+      albinaa: [],
+      albinaaLater: ["التأسيس الحديثي — أحمد السيد", "الشرح المطوّل على النزهة — أحمد السيد", "المداخل الأولية لعلم الحديث — تركي الغميز", "الفكر المنهجي عند المحدثين — همام سعيد"] },
     { n: 13, key: "wasitiyyah", level: "s2l1", title: "«العقيدة الواسطية» لابن تيمية (بشرح)", science: "العقيدة", hours: 40, track: "عقيدة", alt: "", note: "" },
     { n: 14, key: "qawaid-bida", level: "s2l2", title: "«قواعد في معرفة البدع»", science: "أصول البدع", hours: 15, track: "عقيدة", alt: "", note: "" },
     { n: 15, key: "ilm-maqasid", level: "s2l2", title: "«علم المقاصد الشرعية» لنور الدين الخادمي", science: "مقاصد الشريعة", hours: 30, track: "فقه وأصوله", alt: "«مدخل إلى علم المقاصد»", note: "" },
     { n: 16, key: "sullam-wusul", level: "s2l2", title: "«سلّم الوصول» لحافظ الحكمي (بشرح)", science: "العقيدة", hours: 40, track: "عقيدة", alt: "«العقيدة الطحاوية» بشرح ابن أبي العز", note: "" },
-    { n: 17, key: "riyad", level: "s2l2", title: "«رياض الصالحين» للنووي", science: "متون الحديث", hours: 100, track: "سنة", alt: "", note: "" },
+    { n: 17, key: "bn-riyad", level: "s2l2", title: "«شرح رياض الصالحين» — البناء المنهجي", science: "متون الحديث", hours: 100, track: "سنة", alt: "", note: "بدل «رياض الصالحين» للنووي: الشرح ماشي مع كل مراحل البناء المنهجي، وبيزيد هنا لوحده كل ما تتضاف محاضرات هناك",
+      albinaa: [["stage1", "riyad-al-saliheen"], ["stage2", "riyad-al-saliheen"]],
+      albinaaLater: ["أبواب المرحلتين الثالثة والرابعة"] },
     // ── مرحلة التمكين الأولى ──
     { n: 18, key: "tawassul", level: "s3l1", title: "«قاعدة جليلة في التوسل والوسيلة» لابن تيمية", science: "العقيدة", hours: 25, track: "عقيدة", alt: "", note: "" },
     { n: 19, key: "maqasid-ibn-ashur", level: "s3l1", title: "«مقاصد الشريعة الإسلامية» لابن عاشور", science: "مقاصد الشريعة", hours: 60, track: "فقه وأصوله", alt: "", note: "" },
@@ -161,9 +177,9 @@ const PLAN = {
     { key: "risala-waladiyya", title: "الرسالة الولدية", by: "ت: عبدالحميد العيساوي، دار النور المبين", science: "البحث والمناظرة" },
     { key: "irtiyad-ulum", title: "ارتياض العلوم", by: "مشاري الشثري، آفاق المعرفة", science: "متفرقات" },
     { key: "islah-faqih", title: "إصلاح الفقيه", by: "هيثم الرومي، مركز نماء", science: "متفرقات" },
-    { key: "majariyyat", title: "الماجريات - مسلكيات", by: "إبراهيم السكران، دار الحضارة", science: "متفرقات" },
+    { key: "majariyyat", title: "الماجريات - مسلكيات", by: "إبراهيم السكران، دار الحضارة", science: "متفرقات", alsoAlbinaa: "«مسلكيات» في المرحلة الثالثة" },
     { key: "majalis-fiqhiyya", title: "المجالس الفقهية", by: "هيثم الرومي، مركز تكوين", science: "متفرقات" },
-    { key: "sultat-thaqafa", title: "سلطة الثقافة الغالبة", by: "إبراهيم السكران، دار الحضارة", science: "متفرقات" },
+    { key: "sultat-thaqafa", title: "سلطة الثقافة الغالبة", by: "إبراهيم السكران، دار الحضارة", science: "متفرقات", alsoAlbinaa: "المرحلة الرابعة" },
     { key: "ibadat-nuraniyya", title: "العبادات من القواعد النورانية الفقهية", by: "أحمد الخليل، دار ابن الجوزي (السعودية)", science: "متفرقات" },
     { key: "sinaat-tafkir", title: "صناعة التفكير الفقهي", by: "مشاري الشثري، مركز تكوين", science: "متفرقات" },
     { key: "taasil-bahth", title: "تأصيل بحث المسائل الفقهية", by: "خالد عبدالعزيز، دار الميمان", science: "متفرقات" },
@@ -255,7 +271,7 @@ const PLAN = {
 
     // ── إضافاتك من برة خطتي المعهدين (بملخصاتها) ──
     // كانوا في الخطة القديمة: ankiLevel ثابت على «مرحلة التأسيس الأولى» عشان وسوم البطاقات اللي اتستوردت ما تتغيرش.
-    { key: "ajurrumiyyah", ankiLevel: "مرحلة التأسيس الأولى", title: "الآجرومية (شرح مسموع — د. محمد حسن عثمان)", science: "النحو", track: "لغة", alt: "«التحفة السنية» شرح الآجرومية", note: "مفتاح كل العلوم",
+    { key: "ajurrumiyyah", alsoAlbinaa: "«شرح الآجرومية» في المرحلة الرابعة", ankiLevel: "مرحلة التأسيس الأولى", title: "الآجرومية (شرح مسموع — د. محمد حسن عثمان)", science: "النحو", track: "لغة", alt: "«التحفة السنية» شرح الآجرومية", note: "مفتاح كل العلوم",
       // قائمة محاضرات الشرح (الأستاذ الدكتور محمد حسن عثمان — قناة «شيخ العمود»):
       // لو الكتاب له lectures، نسبة الإنجاز بتتحسب تلقائيًا = المحاضرات اللي خلصت ÷ إجمالي المحاضرات
       // (إنجاز المحاضرة = مفتاح ilm_moad_{key}_{NN}، نفس اللي بتعلّمه صفحة الملخص أو زرار ✓ في التطبيق)
@@ -652,6 +668,7 @@ var SITE_DATA = (function () {
   PLAN.stages.forEach(function (st) { LEVEL_NAMES[st.id] = st.name; });
   var stages = {};
   PLAN.books.concat(PLAN.courseBooks).forEach(function (b) {
+    if (b.albinaa) return; // مواد البناء المنهجي ملخصاتها وبطاقاتها في تطبيقه
     var lectures = [];
     for (var i = 1; i <= 99; i++) lectures.push({ id: "moad_" + b.key + "_" + String(i).padStart(2, "0") });
     stages["moad:" + b.key] = {
